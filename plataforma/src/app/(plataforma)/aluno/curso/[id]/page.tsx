@@ -77,11 +77,9 @@ function CursoDetailContent() {
  const [loading, setLoading] = useState(true);
  const [error, setError] = useState("");
 
- // Estado da navegação
  const [activeModule, setActiveModule] = useState<number>(0);
  const [activeTab, setActiveTab] = useState<"conteudo" | "avaliacao">("conteudo");
 
- // Estado da avaliação
  const [answers, setAnswers] = useState<Record<number, number>>({});
  const [submitting, setSubmitting] = useState(false);
  const [lastResult, setLastResult] = useState<{ score: number; passed: boolean } | null>(null);
@@ -107,7 +105,6 @@ function CursoDetailContent() {
  const courseData = await res.json();
  setData(courseData);
 
- // Se já tem tentativas, mostrar a última
  if (courseData.attempts.length > 0) {
  const last = courseData.attempts[0];
  setLastResult({ score: last.score, passed: last.passed });
@@ -149,7 +146,6 @@ function CursoDetailContent() {
  score: result.attempt.score,
  passed: result.attempt.passed,
  });
- // Recarregar dados para atualizar certificado/status
  await fetchCourse();
  } else {
  const err = await res.json();
@@ -196,7 +192,6 @@ function CursoDetailContent() {
 
  return (
  <div className="min-h-screen flex flex-col bg-brand-dark">
- {/* Header */}
  <header className="sticky top-0 z-40 bg-brand-dark/95 backdrop-blur-md border-b border-brand-border">
  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[64px] flex items-center justify-between gap-4">
  <div className="flex items-center gap-3 min-w-0">
@@ -230,7 +225,6 @@ function CursoDetailContent() {
  </header>
 
  <div className="flex-1 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-0">
- {/* Sidebar — Módulos */}
  <aside className="border-r border-brand-border bg-brand-deep hidden lg:block overflow-y-auto max-h-[calc(100vh-64px)] sticky top-[64px]">
  <div className="p-4">
  <h2 className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">Módulos</h2>
@@ -276,7 +270,6 @@ function CursoDetailContent() {
  </div>
  </aside>
 
- {/* Mobile module selector */}
  <div className="lg:hidden border-b border-brand-border bg-brand-deep p-3 overflow-x-auto">
  <div className="flex gap-2 min-w-max">
  {course.modules.map((mod, idx) => (
@@ -307,7 +300,6 @@ function CursoDetailContent() {
  </div>
  </div>
 
- {/* Conteúdo Principal */}
  <main className="p-6 sm:p-8 lg:p-10 overflow-y-auto max-h-[calc(100vh-64px)]">
  {activeTab === "conteudo" && currentModule && (
  <div className="max-w-3xl">
@@ -320,7 +312,6 @@ function CursoDetailContent() {
  </h2>
  </div>
 
- {/* Conteúdo do módulo */}
  {currentModule.content && (
  <div className="prose prose-invert prose-lg max-w-none mb-8">
  <div className="text-gray-300 leading-relaxed whitespace-pre-line">
@@ -329,7 +320,6 @@ function CursoDetailContent() {
  </div>
  )}
 
- {/* PDF da apostila */}
  {currentModule.pdfUrl && (
  <div className="bg-brand-card border border-brand-border rounded-xl p-5 flex items-center gap-4 mb-8">
  <div className="w-12 h-12 rounded-lg bg-red-500/10 text-red-400 flex items-center justify-center text-xl shrink-0">
@@ -350,7 +340,6 @@ function CursoDetailContent() {
  </div>
  )}
 
- {/* Lições do módulo */}
  {currentModule.lessons.length > 0 && (
  <div className="space-y-4">
  <h3 className="font-display text-lg font-bold text-white">Aulas deste módulo</h3>
@@ -374,7 +363,6 @@ function CursoDetailContent() {
  </div>
  )}
 
- {/* Navegação entre módulos */}
  <div className="flex items-center justify-between mt-10 pt-6 border-t border-brand-border">
  <button
  onClick={() => setActiveModule(Math.max(0, activeModule - 1))}
@@ -417,7 +405,6 @@ function CursoDetailContent() {
  </p>
  </div>
 
- {/* Histórico de tentativas */}
  {attempts.length > 0 && (
  <div className="mb-8 bg-brand-card border border-brand-border rounded-xl p-5">
  <h3 className="text-sm font-semibold text-white mb-3">Histórico de tentativas</h3>
@@ -444,7 +431,6 @@ function CursoDetailContent() {
  </div>
  )}
 
- {/* Resultado da última tentativa */}
  {lastResult && (
  <div className={`mb-8 rounded-xl p-6 text-center border ${
  lastResult.passed
@@ -464,7 +450,6 @@ function CursoDetailContent() {
  </div>
  )}
 
- {/* Certificado */}
  {certificate && (
  <div className="mb-8 bg-gradient-to-br from-emerald-500/10 to-emerald-500/5 border border-emerald-500/25 rounded-xl p-6 text-center">
  <div className="text-4xl mb-3">🎓</div>
@@ -482,7 +467,6 @@ function CursoDetailContent() {
  </div>
  )}
 
- {/* Formulário de avaliação */}
  {(!lastResult || !lastResult.passed) && !certificate && (
  <div className="space-y-6">
  {assessment.questions.map((q, qIdx) => (

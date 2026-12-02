@@ -21,7 +21,6 @@ export async function POST(
  return NextResponse.json({ error: "Respostas inválidas" }, { status: 400 });
  }
 
- // Buscar avaliação com questões
  const assessment = await prisma.assessment.findUnique({
  where: { id: assessmentId },
  include: { course: true },
@@ -31,7 +30,6 @@ export async function POST(
  return NextResponse.json({ error: "Avaliação não encontrada" }, { status: 404 });
  }
 
- // Verificar matrícula ativa
  const enrollment = await prisma.enrollment.findFirst({
  where: {
  userId: session.user.id,
@@ -44,7 +42,6 @@ export async function POST(
  return NextResponse.json({ error: "Matrícula não encontrada ou inativa" }, { status: 403 });
  }
 
- // Calcular nota
  const questions = assessment.questions as Array<{ correctIndex: number }>;
  let correctCount = 0;
 
@@ -57,12 +54,10 @@ export async function POST(
  const score = Math.round((correctCount / questions.length) * 100);
  const passed = score >= assessment.minScore;
 
- // Contar tentativas anteriores
  const previousAttempts = await prisma.assessmentAttempt.count({
  where: { assessmentId, userId: session.user.id },
  });
 
- // Registrar tentativa
  const attempt = await prisma.assessmentAttempt.create({
  data: {
  assessmentId,
@@ -75,7 +70,6 @@ export async function POST(
  },
  });
 
- // Se aprovado e ainda não tem certificado, emitir automaticamente
  if (passed) {
  const existingCert = await prisma.certificate.findFirst({
  where: { userId: session.user.id, courseId: assessment.courseId },
@@ -97,7 +91,6 @@ export async function POST(
  },
  });
 
- // Atualizar status da matrícula para CONCLUIDO
  await prisma.enrollment.update({
  where: { id: enrollment.id },
  data: { status: "CONCLUIDO", completedAt: new Date() },
