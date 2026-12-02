@@ -78,4 +78,16 @@ export const authOptions: NextAuthOptions = {
  error: "/login",
  },
  secret: process.env.NEXTAUTH_SECRET,
+	useSecureCookies: true,
+	cookies: {
+		sessionToken: {
+			name: "__Secure-next-auth.session-token",
+			options: {
+				httpOnly: true,
+				sameSite: "lax",
+				path: "/",
+				secure: true,
+			},
+		},
+	},
 };
