@@ -1,0 +1,200 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ALUNO
+  ADMIN
+}
+
+enum EnrollmentStatus {
+  PENDENTE
+  ATIVO
+  CONCLUIDO
+  CANCELADO
+}
+
+enum PaymentStatus {
+  PENDENTE
+  APROVADO
+  RECUSADO
+  REEMBOLSADO
+}
+
+model User {
+  id            String    @id @default(uuid())
+  name          String
+  email         String    @unique
+  passwordHash  String
+  role          Role      @default(ALUNO)
+  phone         String?
+  cpf           String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  enrollments   Enrollment[]
+  attempts      AssessmentAttempt[]
+  certificates  Certificate[]
+
+  @@map("users")
+}
+
+model Course {
+  id          String   @id @default(uuid())
+  title       String
+  slug        String   @unique
+  description String
+  category    String
+  icon        String
+  image       String?
+  hours       Int
+  price       Decimal  @default(35.90)
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  modules     Module[]
+  assessments Assessment[]
+  enrollments Enrollment[]
+
+  @@map("courses")
+}
+
+model Module {
+  id        String   @id @default(uuid())
+  courseId  String
+  title     String
+  order     Int
+  pdfUrl    String?
+  content   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  lessons   Lesson[]
+
+  @@map("modules")
+}
+
+model Lesson {
+  id        String   @id @default(uuid())
+  moduleId  String
+  title     String
+  order     Int
+  content   String
+  type      String   @default("text")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  module    Module   @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+
+  @@map("lessons")
+}
+
+model Assessment {
+  id        String   @id @default(uuid())
+  courseId  String
+  questions Json
+  minScore  Float    @default(70)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  course    Course             @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  attempts  AssessmentAttempt[]
+
+  @@map("assessments")
+}
+
+model AssessmentAttempt {
+  id            String   @id @default(uuid())
+  assessmentId  String
+  userId        String
+  answers       Json
+  score         Float
+  passed        Boolean
+  attemptNumber Int
+  startedAt     DateTime @default(now())
+  completedAt   DateTime?
+
+  assessment    Assessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  user          User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("assessment_attempts")
+}
+
+model Enrollment {
+  id          String           @id @default(uuid())
+  userId      String
+  courseId    String
+  status      EnrollmentStatus @default(PENDENTE)
+  turmaId     String?
+  enrolledAt  DateTime         @default(now())
+  completedAt DateTime?
+  updatedAt   DateTime         @updatedAt
+
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course      Course    @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  turma       Turma?    @relation(fields: [turmaId], references: [id])
+  payments    Payment[]
+
+  @@unique([userId, courseId])
+  @@map("enrollments")
+}
+
+model Payment {
+  id           String        @id @default(uuid())
+  enrollmentId String
+  amount       Decimal
+  status       PaymentStatus @default(PENDENTE)
+  provider     String
+  externalId   String?
+  webhookData  Json?
+  paidAt       DateTime?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  enrollment   Enrollment    @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+
+  @@map("payments")
+}
+
+model Certificate {
+  id           String   @id @default(uuid())
+  userId       String
+  courseId     String
+  enrollmentId String?
+  code         String   @unique
+  studentName  String
+  courseTitle  String
+  hours        Int
+  issuedAt     DateTime @default(now())
+  contractRef  String?
+
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("certificates")
+}
+
+model Turma {
+  id          String   @id @default(uuid())
+  name        String
+  institution String?
+  contractRef String?
+  courseId    String?
+  maxStudents Int?
+  customRules Json?
+  active      Boolean  @default(true)
+  startDate   DateTime?
+  endDate     DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  enrollments Enrollment[]
+
+  @@map("turmas")
+}

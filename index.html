@@ -13,9 +13,7 @@
     <script>
       window.ADS_CONFIG = {
         GOOGLE_ADS_ID: 'AW-18578968431',
-        // Rótulo da conversão "Clique WhatsApp" (Google Ads > Metas > Conversões)
         GOOGLE_ADS_LABEL_WHATSAPP: 'SYKXCOiD1rkdEO-ekptF',
-        // ID do Pixel / conjunto de dados da Meta (Gerenciador de Eventos)
         META_PIXEL_ID: '1990491815242802'
       };
     </script>
@@ -26,11 +24,11 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'AW-18578968431'); // conta Google Ads 729-013-2258
-      gtag('config', 'AW-18546745052'); // tag antiga
+      gtag('config', 'AW-18578968431');
+      gtag('config', 'AW-18546745052');
     </script>
 
-    <!-- Meta Pixel (só carrega se META_PIXEL_ID estiver preenchido) -->
+    <!-- Meta Pixel -->
     <script>
       if (window.ADS_CONFIG.META_PIXEL_ID) {
         !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -115,7 +113,7 @@
         <div class="max-w-7xl mx-auto flex items-center justify-center">
             <p class="flex items-center gap-2 text-center">
                 <span class="relative flex h-2 w-2 shrink-0"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span></span>
-                <span><strong class="text-white font-semibold">Matrículas abertas</strong> · Qualquer curso por R$ 35,90 com certificado incluso + Kit Primeiro Emprego de bônus · Garantia de 7 dias</span>
+                <span><strong class="text-white font-semibold">Matrículas abertas</strong> · Qualquer curso por R$ 35,90 com certificado incluso</span>
             </p>
         </div>
     </div>
@@ -123,7 +121,7 @@
     <!-- CABEÇALHO -->
     <header class="sticky top-0 z-40 bg-brand-dark/90 backdrop-blur-md border-b border-brand-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
-            <a href="#" class="flex items-center gap-3 shrink-0" aria-label="Emprego Em Foco Cursos - início">
+            <a href="/" class="flex items-center gap-3 shrink-0" aria-label="Emprego Em Foco Cursos - início">
                 <div class="w-11 h-11 rounded-xl bg-gradient-brand flex items-center justify-center shadow-lg shadow-brand-orange/25">
                     <i class="fa-solid fa-graduation-cap text-white text-lg"></i>
                 </div>
@@ -140,11 +138,16 @@
                 <a href="#duvidas" class="hover:text-white transition">Dúvidas</a>
             </nav>
 
-            <a href="https://wa.me/5562992896710?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Emprego%20Em%20Foco%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20os%20cursos." target="_blank" rel="noopener" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm px-4 py-2.5 rounded-lg flex items-center gap-2 transition">
-                <i class="fa-brands fa-whatsapp text-lg"></i>
-                <span class="hidden sm:inline">Fale com a gente</span>
-                <span class="sm:hidden">WhatsApp</span>
-            </a>
+            <div class="flex items-center gap-3">
+                <a href="/login" class="hidden sm:inline-flex text-sm font-medium text-gray-300 hover:text-white transition px-3 py-2">
+                    <i class="fa-solid fa-user mr-1.5"></i> Área do Aluno
+                </a>
+                <a href="https://wa.me/5562992896710?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Emprego%20Em%20Foco%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20os%20cursos." target="_blank" rel="noopener" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm px-4 py-2.5 rounded-lg flex items-center gap-2 transition">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span class="hidden sm:inline">Fale com a gente</span>
+                    <span class="sm:hidden">WhatsApp</span>
+                </a>
+            </div>
         </div>
     </header>
 
@@ -360,14 +363,6 @@
                     <p class="px-5 pb-5 -mt-1 text-sm text-gray-400 leading-relaxed">Todos os cursos custam R$ 35,90, pagamento único por Pix. O valor já inclui a apostila completa, a avaliação final e o certificado de conclusão. Não há mensalidade nem taxa extra.</p>
                 </details>
                 <details class="group bg-brand-card border border-brand-border rounded-xl">
-                    <summary class="flex items-center justify-between gap-4 cursor-pointer list-none p-5 font-semibold text-white">O que é o Kit Primeiro Emprego?<i class="faq-icon fa-solid fa-plus text-brand-amber transition-transform"></i></summary>
-                    <p class="px-5 pb-5 -mt-1 text-sm text-gray-400 leading-relaxed">É um bônus que todo aluno recebe junto com o curso: um modelo de currículo pronto para editar (feito para quem ainda não tem experiência), um exemplo preenchido, um guia de entrevista com 12 perguntas e como responder e checklists para o dia da entrevista e para a contratação.</p>
-                </details>
-                <details class="group bg-brand-card border border-brand-border rounded-xl">
-                    <summary class="flex items-center justify-between gap-4 cursor-pointer list-none p-5 font-semibold text-white">E se eu não gostar do curso?<i class="faq-icon fa-solid fa-plus text-brand-amber transition-transform"></i></summary>
-                    <p class="px-5 pb-5 -mt-1 text-sm text-gray-400 leading-relaxed">Você tem garantia de 7 dias. Se não gostar, é só pedir pelo WhatsApp dentro desse prazo que devolvemos o valor do Pix.</p>
-                </details>
-                <details class="group bg-brand-card border border-brand-border rounded-xl">
                     <summary class="flex items-center justify-between gap-4 cursor-pointer list-none p-5 font-semibold text-white">Os cursos são presenciais ou online?<i class="faq-icon fa-solid fa-plus text-brand-amber transition-transform"></i></summary>
                     <p class="px-5 pb-5 -mt-1 text-sm text-gray-400 leading-relaxed">Todos os cursos são 100% online e autoinstrucionais. Você estuda pelo celular, tablet ou computador, no horário que preferir.</p>
                 </details>
@@ -381,7 +376,7 @@
                 </details>
                 <details class="group bg-brand-card border border-brand-border rounded-xl">
                     <summary class="flex items-center justify-between gap-4 cursor-pointer list-none p-5 font-semibold text-white">Como faço minha matrícula?<i class="faq-icon fa-solid fa-plus text-brand-amber transition-transform"></i></summary>
-                    <p class="px-5 pb-5 -mt-1 text-sm text-gray-400 leading-relaxed">Escolha o curso no catálogo e clique em “Matricular pelo WhatsApp”. Nossa equipe confirma o curso, envia a chave Pix de R$ 35,90 e, após o pagamento, libera a apostila.</p>
+                    <p class="px-5 pb-5 -mt-1 text-sm text-gray-400 leading-relaxed">Escolha o curso no catálogo e clique em "Matricular pelo WhatsApp". Nossa equipe confirma o curso, envia a chave Pix de R$ 35,90 e, após o pagamento, libera a apostila.</p>
                 </details>
                 <details class="group bg-brand-card border border-brand-border rounded-xl">
                     <summary class="flex items-center justify-between gap-4 cursor-pointer list-none p-5 font-semibold text-white">Preciso ter experiência na área?<i class="faq-icon fa-solid fa-plus text-brand-amber transition-transform"></i></summary>
@@ -428,7 +423,6 @@
                     <li><a href="#como-funciona" class="hover:text-white transition">Como funciona</a></li>
                     <li><a href="#certificado" class="hover:text-white transition">Certificado</a></li>
                     <li><a href="#duvidas" class="hover:text-white transition">Perguntas frequentes</a></li>
-                    <li><a href="politica-de-privacidade.html" class="hover:text-white transition">Política de privacidade</a></li>
                 </ul>
             </div>
             <div>
@@ -440,7 +434,7 @@
             </div>
         </div>
         <div class="border-t border-brand-border">
-            <p class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 text-xs text-gray-500">&copy; <span id="ano">2026</span> Emprego Em Foco Cursos. Todos os direitos reservados. · <a href="politica-de-privacidade.html" class="underline hover:text-white">Política de Privacidade</a></p>
+            <p class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 text-xs text-gray-500">&copy; <span id="ano">2026</span> Emprego Em Foco Cursos. Todos os direitos reservados.</p>
         </div>
     </footer>
 
@@ -692,7 +686,6 @@
                             <span class="font-display text-2xl font-extrabold text-white">${PRECO}</span>
                             <span class="text-xs text-gray-400">Pix · certificado incluso</span>
                         </div>
-                        <p class="text-xs text-emerald-400 mt-1"><i class="fa-solid fa-gift mr-1"></i>Bônus: Kit Primeiro Emprego · Garantia de 7 dias</p>
                         <div class="grid grid-cols-2 gap-2 pt-3">
                             <button type="button" data-open="${idx}" class="border border-brand-border hover:border-gray-500 text-gray-200 hover:text-white font-semibold text-sm py-2.5 rounded-lg transition">Ver detalhes</button>
                             <a href="${linkWhats(curso)}" data-curso="${curso.titulo}" target="_blank" rel="noopener" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm py-2.5 rounded-lg flex items-center justify-center gap-1.5 transition"><i class="fa-brands fa-whatsapp"></i> Matricular</a>
@@ -749,13 +742,7 @@
                         <div class="bg-brand-dark border border-brand-border rounded-lg p-3 text-center"><i class="fa-solid fa-award text-brand-amber"></i><p class="text-xs text-gray-300 mt-1">Certificado</p></div>
                     </div>
 
-                    <div class="mt-6 bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4 text-sm text-gray-200">
-                        <p class="font-semibold text-emerald-400 mb-1.5"><i class="fa-solid fa-gift mr-1.5"></i>Bônus para alunos: Kit Primeiro Emprego</p>
-                        <p>Modelo de currículo pronto para editar + guia com 12 perguntas de entrevista e como responder.</p>
-                        <p class="mt-2 text-gray-400"><i class="fa-solid fa-shield-halved mr-1.5 text-emerald-400"></i>Garantia de 7 dias: se não gostar, devolvemos o seu Pix.</p>
-                    </div>
-
-                    <div class="mt-5 flex items-baseline justify-between border-t border-brand-border pt-5">
+                    <div class="mt-6 flex items-baseline justify-between border-t border-brand-border pt-5">
                         <span class="font-display text-3xl font-extrabold text-white">${PRECO}</span>
                         <span class="text-sm text-gray-400">Pagamento único por Pix · certificado incluso</span>
                     </div>
@@ -782,8 +769,6 @@
         document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) fecharModal(); });
 
         // ===== Rastreamento de anúncios =====
-        // Guarda a origem (G = Google, M = Meta, S = site/orgânico), coloca um
-        // código curto no fim da mensagem do WhatsApp e dispara as conversões.
         function lerOrigem() {
             const p = new URLSearchParams(location.search);
             let origem = null;

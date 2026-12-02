@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+ --font-sans: "Inter", system-ui, sans-serif;
+ --font-display: "Montserrat", sans-serif;
+ --font-script: "Kaushan Script", cursive;
+
+ --color-brand-dark: #0B0D12;
+ --color-brand-deep: #08090D;
+ --color-brand-card: #12151C;
+ --color-brand-soft: #181C25;
+ --color-brand-border: #232836;
+ --color-brand-orange: #FF6A00;
+ --color-brand-amber: #FFA51F;
+}
+
+body {
+ background-color: var(--color-brand-dark);
+ color: #E8EAF0;
+}
+
+.text-gradient {
+ background: linear-gradient(90deg, #FF6A00 0%, #FFB52E 100%);
+ -webkit-background-clip: text;
+ background-clip: text;
+ -webkit-text-fill-color: transparent;
+}
+
+.bg-gradient-brand {
+ background: linear-gradient(135deg, #FF6A00 0%, #FF9A1F 100%);
+}
+
+.bg-gradient-brand:hover {
+ background: linear-gradient(135deg, #FF7A14 0%, #FFAB3A 100%);
+}
