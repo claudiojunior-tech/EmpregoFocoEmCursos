@@ -147,11 +147,11 @@ export default function AdminPage() {
           </form>
         </section>
 
-        <section className="bg-brand-card border border-brand-border rounded-2xl p-6 min-w-0">
+        <section className="bg-brand-card border border-brand-border rounded-2xl p-4 sm:p-6 min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="font-display text-xl font-extrabold text-white">Matrículas</h2>
-            <form onSubmit={(e) => { e.preventDefault(); carregar(busca); }} className="flex gap-2">
-              <input value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Buscar aluno, email ou curso" className="bg-brand-dark border border-brand-border rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-brand-orange" />
+            <form onSubmit={(e) => { e.preventDefault(); carregar(busca); }} className="flex gap-2 w-full sm:w-auto">
+              <input value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Buscar aluno, email ou curso" className="min-w-0 flex-1 bg-brand-dark border border-brand-border rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-brand-orange" />
               <button className="px-3 py-2 rounded-xl bg-brand-soft border border-brand-border text-sm text-gray-200">Buscar</button>
             </form>
           </div>
