@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import prisma from "@/lib/prisma";
+import { percentuais } from "@/lib/progresso";
 
 export async function GET() {
  const session = await getServerSession(authOptions);
@@ -28,5 +29,10 @@ export async function GET() {
  orderBy: { enrolledAt: "desc" },
  });
 
- return NextResponse.json(enrollments);
+ const mapa = await percentuais(
+ enrollments.map((e) => ({ userId: session.user.id, slug: e.course.slug }))
+ ).catch(() => new Map<string, number>());
+ return NextResponse.json(
+ enrollments.map((e) => ({ ...e, progresso: mapa.get(`${session.user.id}|${e.course.slug}`) ?? null }))
+ );
 }
