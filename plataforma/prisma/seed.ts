@@ -4,8 +4,12 @@ import bcrypt from "bcryptjs";
 const prisma = new PrismaClient();
 
 async function main() {
- // Criar usuário admin padrão
- const adminPasswordHash = await bcrypt.hash("admin123", 12);
+ // Criar usuário admin (a senha vem da variável ADMIN_PASSWORD; nunca use senha padrão)
+ const senhaAdmin = process.env.ADMIN_PASSWORD;
+ if (!senhaAdmin || senhaAdmin.length < 10) {
+ throw new Error("Defina ADMIN_PASSWORD (mínimo 10 caracteres) para rodar o seed.");
+ }
+ const adminPasswordHash = await bcrypt.hash(senhaAdmin, 12);
  await prisma.user.upsert({
  where: { email: "admin@empregofoco.com.br" },
  update: {},
@@ -18,7 +22,7 @@ async function main() {
  },
  });
 
- console.log("✅ Admin criado: admin@empregofoco.com.br / admin123");
+ console.log("✅ Admin criado: admin@empregofoco.com.br (senha definida em ADMIN_PASSWORD)");
 
  // Criar curso Auxiliar Administrativo — 50 horas
  const course = await prisma.course.upsert({
@@ -230,7 +234,7 @@ async function main() {
 
  console.log("✅ Avaliação criada com 10 questões");
  console.log("\n🎉 Seed concluído com sucesso!");
- console.log(" Admin: admin@empregofoco.com.br / admin123");
+ console.log(" Admin: admin@empregofoco.com.br");
  console.log(` Curso: ${course.title} (${course.hours}h) — 5 módulos + avaliação`);
 }
 
