@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import prisma from "@/lib/prisma";
+import { buscarApostila } from "@/lib/apostilas";
+import { CATALOGO } from "@/lib/catalogo";
 
 export async function GET(
  request: NextRequest,
@@ -76,8 +78,23 @@ export async function GET(
  },
  });
 
+ // Nunca enviar o gabarito (correctIndex) para o navegador do aluno
+ const safeCourse = {
+ ...course,
+ assessments: course.assessments.map((a) => ({
+ ...a,
+ questions: (a.questions as Array<{ question: string; options: string[] }>).map(
+ ({ question, options }) => ({ question, options })
+ ),
+ })),
+ };
+
+ const ap = await buscarApostila(course.slug).catch(() => null);
+
  return NextResponse.json({
- course,
+ avaliacaoUrl: CATALOGO.find((c) => c.slug === course.slug)?.avaliacaoUrl ?? null,
+ apostila: ap && ap.complete ? { size: Number(ap.size_bytes), uploadedAt: ap.uploaded_at } : null,
+ course: safeCourse,
  enrollment: {
  status: enrollment.status,
  enrolledAt: enrollment.enrolledAt,
