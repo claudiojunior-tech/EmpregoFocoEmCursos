@@ -1,40 +1,27 @@
 import { withAuth } from "next-auth/middleware";
 import { NextResponse } from "next/server";
+import { AUTH_SECRET, SESSION_COOKIE_NAME } from "@/lib/auth-config";
 
+// Obs.: no Next.js 16 este arquivo pode ser renomeado para "proxy.ts" (aviso de depreciação apenas).
+// Protege /aluno (qualquer usuário logado) e /admin (somente ADMIN).
 export default withAuth(
-  function middleware(req) {
+  function proxy(req) {
     const token = req.nextauth.token;
-    const pathname = req.nextUrl.pathname;
+    const { pathname } = req.nextUrl;
 
-    // Proteger rotas de admin — apenas ADMIN pode acessar
     if (pathname.startsWith("/admin") && token?.role !== "ADMIN") {
       return NextResponse.redirect(new URL("/aluno", req.url));
-    }
-
-    // Proteger rotas de aluno — qualquer usuário autenticado pode acessar
-    if (pathname.startsWith("/aluno") && !token) {
-      return NextResponse.redirect(new URL("/login", req.url));
     }
 
     return NextResponse.next();
   },
   {
+    // Mesmo segredo e mesmo cookie usados no login (ver src/lib/auth-config.ts)
+    secret: AUTH_SECRET,
+    cookies: { sessionToken: { name: SESSION_COOKIE_NAME } },
+    pages: { signIn: "/login", error: "/login" },
     callbacks: {
-      authorized: ({ token, req }) => {
-        const pathname = req.nextUrl.pathname;
-        // Rotas públicas não exigem token
-        if (
-          pathname.startsWith("/login") ||
-          pathname.startsWith("/cadastro") ||
-          pathname.startsWith("/verificar-certificado") ||
-          pathname.startsWith("/api/auth") ||
-          pathname === "/"
-        ) {
-          return true;
-        }
-        // Todas as outras rotas exigem autenticação
-        return !!token;
-      },
+      authorized: ({ token }) => !!token,
     },
   }
 );
