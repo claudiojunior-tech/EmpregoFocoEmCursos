@@ -2,6 +2,7 @@ import { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 import prisma from "./prisma";
+import { AUTH_SECRET, USE_SECURE_COOKIES, SESSION_COOKIE_NAME } from "./auth-config";
 
 declare module "next-auth" {
  interface User {
@@ -77,17 +78,17 @@ export const authOptions: NextAuthOptions = {
  signIn: "/login",
  error: "/login",
  },
- secret: process.env.NEXTAUTH_SECRET || "empregofoco-nextauth-fallback-secret-2026-production",
-	useSecureCookies: true,
-	cookies: {
-		sessionToken: {
-			name: "__Secure-next-auth.session-token",
-			options: {
-				httpOnly: true,
-				sameSite: "lax",
-				path: "/",
-				secure: true,
-			},
-		},
-	},
+ secret: AUTH_SECRET,
+ useSecureCookies: USE_SECURE_COOKIES,
+ cookies: {
+  sessionToken: {
+   name: SESSION_COOKIE_NAME,
+   options: {
+    httpOnly: true,
+    sameSite: "lax",
+    path: "/",
+    secure: USE_SECURE_COOKIES,
+   },
+  },
+ },
 };
