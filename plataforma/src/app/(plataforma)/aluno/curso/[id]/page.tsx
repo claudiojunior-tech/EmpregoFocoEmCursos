@@ -51,6 +51,7 @@ interface Certificate {
 interface CourseData {
  course: {
  id: string;
+ slug: string;
  title: string;
  hours: number;
  category: string;
@@ -65,6 +66,8 @@ interface CourseData {
  };
  attempts: Attempt[];
  certificate: Certificate | null;
+ apostila: { size: number; uploadedAt: string } | null;
+ avaliacaoUrl: string | null;
 }
 
 function CursoDetailContent() {
@@ -76,6 +79,7 @@ function CursoDetailContent() {
  const [data, setData] = useState<CourseData | null>(null);
  const [loading, setLoading] = useState(true);
  const [error, setError] = useState("");
+ const [progresso, setProgresso] = useState<{ percentual: number; totalPaginas: number; paginasConcluidas: number; minutosRestantes: number } | null>(null);
 
  const [activeModule, setActiveModule] = useState<number>(0);
  const [activeTab, setActiveTab] = useState<"conteudo" | "avaliacao">("conteudo");
@@ -104,6 +108,7 @@ function CursoDetailContent() {
  }
  const courseData = await res.json();
  setData(courseData);
+ fetch(`/api/aluno/progresso/${courseData.course.slug}`).then((r) => (r.ok ? r.json() : null)).then((p) => p && setProgresso(p)).catch(() => {});
 
  if (courseData.attempts.length > 0) {
  const last = courseData.attempts[0];
@@ -224,10 +229,10 @@ function CursoDetailContent() {
  </div>
  </header>
 
- <div className="flex-1 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-0">
- <aside className="border-r border-brand-border bg-brand-deep hidden lg:block overflow-y-auto max-h-[calc(100vh-64px)] sticky top-[64px]">
+ <div className={`flex-1 max-w-7xl mx-auto w-full grid grid-cols-1 gap-0 ${course.modules.length > 0 || assessment ? "lg:grid-cols-[280px_1fr]" : ""}`}>
+ <aside className={`border-r border-brand-border bg-brand-deep hidden ${course.modules.length > 0 || assessment ? "lg:block" : ""} overflow-y-auto max-h-[calc(100vh-64px)] sticky top-[64px]`}>
  <div className="p-4">
- <h2 className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">Módulos</h2>
+ {course.modules.length > 0 && <h2 className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">Módulos</h2>}
  <nav className="space-y-1">
  {course.modules.map((mod, idx) => (
  <button
@@ -270,7 +275,7 @@ function CursoDetailContent() {
  </div>
  </aside>
 
- <div className="lg:hidden border-b border-brand-border bg-brand-deep p-3 overflow-x-auto">
+ <div className={`lg:hidden border-b border-brand-border bg-brand-deep p-3 overflow-x-auto ${course.modules.length > 0 || assessment ? "" : "hidden"}`}>
  <div className="flex gap-2 min-w-max">
  {course.modules.map((mod, idx) => (
  <button
@@ -301,6 +306,75 @@ function CursoDetailContent() {
  </div>
 
  <main className="p-6 sm:p-8 lg:p-10 overflow-y-auto max-h-[calc(100vh-64px)]">
+ {activeTab === "conteudo" && (
+ <div className="max-w-3xl mb-8 bg-gradient-to-br from-brand-card to-brand-deep border border-brand-orange/40 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-5">
+ <div className="w-14 h-14 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center text-2xl shrink-0">
+ 📕
+ </div>
+ <div className="flex-1 min-w-0">
+ <p className="text-xs font-semibold uppercase tracking-wider text-brand-orange">Material do curso</p>
+ <h2 className="font-display text-lg font-extrabold text-white mt-1">Apostila completa em PDF</h2>
+ <p className="text-sm text-gray-400 mt-1">
+ {data.apostila
+ ? `Todo o conteúdo do curso de ${course.title}, com módulos, atividades de fixação e orientações para a avaliação final.`
+ : "A apostila deste curso está sendo preparada e aparecerá aqui em breve."}
+ </p>
+ {data.apostila && progresso && progresso.totalPaginas > 0 && (
+ <div className="mt-3">
+ <div className="flex justify-between text-xs text-gray-300 mb-1">
+ <span>Progresso de estudo · {progresso.paginasConcluidas} de {progresso.totalPaginas} páginas</span>
+ <b className="text-brand-amber">{progresso.percentual}%</b>
+ </div>
+ <div className="h-2 rounded-full bg-white/10 overflow-hidden"><div className="h-full bg-gradient-brand" style={{ width: `${progresso.percentual}%` }} /></div>
+ <p className="text-[11px] text-gray-500 mt-1">
+ {progresso.percentual >= 100 ? "Leitura concluída! Você já pode fazer a avaliação final." : `Faltam cerca de ${progresso.minutosRestantes} min de leitura. O progresso conta apenas a leitura feita na plataforma.`}
+ </p>
+ </div>
+ )}
+ </div>
+ {data.apostila && (
+ <div className="flex sm:flex-col gap-2 shrink-0">
+ <Link
+ href={`/aluno/apostila/${course.slug}`}
+ className="bg-gradient-brand text-white font-semibold text-sm px-5 py-2.5 rounded-xl text-center shadow-lg shadow-brand-orange/25"
+ >
+ {progresso && progresso.percentual > 0 ? "Continuar estudando" : "Começar a estudar"}
+ </Link>
+ <a
+ href={`/api/aluno/apostila/${course.slug}?baixar=1`}
+ className="border border-brand-border text-gray-200 hover:text-white text-sm px-5 py-2.5 rounded-xl text-center"
+ >
+ Baixar PDF
+ </a>
+ </div>
+ )}
+ </div>
+ )}
+
+ {activeTab === "conteudo" && !assessment && (
+ <div className="max-w-3xl mb-8 bg-brand-card border border-brand-border rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-5">
+ <div className="w-14 h-14 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-2xl shrink-0">📝</div>
+ <div className="flex-1 min-w-0">
+ <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400">Etapa final</p>
+ <h2 className="font-display text-lg font-extrabold text-white mt-1">Avaliação final</h2>
+ <p className="text-sm text-gray-400 mt-1">
+ {data.avaliacaoUrl
+ ? "10 questões de múltipla escolha. Nota mínima: 7 pontos (70%). Use no formulário o mesmo nome e e-mail da sua matrícula; após a aprovação, a equipe emite o seu certificado."
+ : "Ao concluir os estudos, solicite o link da avaliação final pelo WhatsApp (62) 99289-6710."}
+ </p>
+ </div>
+ {data.avaliacaoUrl ? (
+ <a href={data.avaliacaoUrl} target="_blank" rel="noopener" className="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm px-5 py-2.5 rounded-xl text-center">
+ Fazer avaliação
+ </a>
+ ) : (
+ <a href={`https://wa.me/5562992896710?text=${encodeURIComponent(`Olá! Concluí os estudos do curso de ${course.title} e quero o link da avaliação final.`)}`} target="_blank" rel="noopener" className="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm px-5 py-2.5 rounded-xl text-center">
+ Pedir link no WhatsApp
+ </a>
+ )}
+ </div>
+ )}
+
  {activeTab === "conteudo" && currentModule && (
  <div className="max-w-3xl">
  <div className="mb-6">
