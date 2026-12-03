@@ -33,7 +33,7 @@ function LoginForm() {
  });
 
  if (result?.error) {
- setError("Email ou senha incorretos");
+ setError(result.error === "BLOQUEADO" ? "Muitas tentativas de acesso. Por segurança, aguarde 15 minutos e tente novamente." : "Email ou senha incorretos");
  setLoading(false);
  return;
  }
@@ -112,8 +112,8 @@ function LoginForm() {
 
  <p className="text-center text-sm text-gray-400 mt-6">
  Ainda não tem conta?{" "}
- <Link href="/cadastro" className="text-brand-orange hover:text-brand-amber font-semibold transition">
- Cadastre-se gratuitamente
+ <Link href={`/cadastro${searchParams.get("callbackUrl") ? `?next=${encodeURIComponent(searchParams.get("callbackUrl") || "")}` : ""}`} className="text-brand-orange hover:text-brand-amber font-semibold transition">
+ Crie sua conta
  </Link>
  </p>
 
