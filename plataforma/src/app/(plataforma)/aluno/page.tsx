@@ -69,7 +69,7 @@ export default function AlunoPage() {
  <div className="min-h-screen flex flex-col">
  {/* Header da Área do Aluno */}
  <header className="sticky top-0 z-40 bg-brand-dark/90 backdrop-blur-md border-b border-brand-border">
- <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
+ <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[64px] py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
  <Link href="/aluno" className="flex items-center gap-3 shrink-0">
  <div className="w-11 h-11 rounded-xl bg-gradient-brand flex items-center justify-center shadow-lg shadow-brand-orange/25">
  <span className="text-white text-lg font-bold">🎓</span>
@@ -82,20 +82,21 @@ export default function AlunoPage() {
  </div>
  </Link>
 
- <div className="flex items-center gap-4">
+ <div className="flex flex-wrap items-center gap-1 sm:gap-4">
  <div className="hidden sm:block text-right">
  <p className="text-sm font-medium text-white">{session?.user?.name}</p>
  <p className="text-xs text-gray-400">{session?.user?.email}</p>
  </div>
- <Link href="/aluno/senha" className="text-sm text-gray-400 hover:text-white transition px-3 py-2">Minha senha</Link>
+ <Link href="/#cursos" className="text-xs sm:text-sm text-gray-300 hover:text-white transition px-2 sm:px-3 py-2">Cursos</Link>
+ <Link href="/aluno/senha" className="text-xs sm:text-sm text-gray-400 hover:text-white transition px-2 sm:px-3 py-2">Minha senha</Link>
  {session?.user?.role === "ADMIN" && (
- <Link href="/admin" className="text-sm font-semibold text-brand-orange hover:text-brand-amber transition px-3 py-2">
+ <Link href="/admin" className="text-xs sm:text-sm font-semibold text-brand-orange hover:text-brand-amber transition px-2 sm:px-3 py-2">
  Painel admin
  </Link>
  )}
  <button
  onClick={() => signOut({ callbackUrl: "/" })}
- className="text-sm font-medium text-gray-400 hover:text-white transition px-3 py-2"
+ className="text-xs sm:text-sm font-medium text-gray-400 hover:text-white transition px-2 sm:px-3 py-2"
  >
  Sair
  </button>
