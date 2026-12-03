@@ -1,0 +1,172 @@
+import prisma from "./prisma";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Integração com o Asaas (gateway de pagamento).
+// Variáveis de ambiente (Vercel → Settings → Environment Variables):
+//   ASAAS_API_KEY        chave de API do Asaas (obrigatória)
+//   ASAAS_WEBHOOK_TOKEN  token de autenticação do webhook (obrigatório)
+//   ASAAS_AMBIENTE       "sandbox" para testes (opcional; padrão produção)
+// O aluno paga na página segura do próprio Asaas (Pix, cartão ou boleto):
+// nenhum dado de cartão passa pelo nosso site.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export const SITE_URL = "https://empregofocoemcursos.vercel.app";
+
+function baseUrl() {
+  if (process.env.ASAAS_API_URL) return process.env.ASAAS_API_URL;
+  return process.env.ASAAS_AMBIENTE === "sandbox" ? "https://api-sandbox.asaas.com/v3" : "https://api.asaas.com/v3";
+}
+
+export class AsaasErro extends Error {}
+
+export function asaasConfigurado() {
+  return !!process.env.ASAAS_API_KEY;
+}
+
+async function chamar<T>(path: string, init?: { method?: string; body?: unknown }): Promise<T> {
+  const key = process.env.ASAAS_API_KEY;
+  if (!key) throw new AsaasErro("Pagamento on-line ainda não configurado (ASAAS_API_KEY).");
+  const r = await fetch(baseUrl() + path, {
+    method: init?.method ?? "GET",
+    headers: { "Content-Type": "application/json", "User-Agent": "EmpregoEmFocoCursos/1.0", access_token: key },
+    body: init?.body ? JSON.stringify(init.body) : undefined,
+    cache: "no-store",
+  });
+  const txt = await r.text();
+  let data: { errors?: { description?: string }[] } & Record<string, unknown> = {};
+  try { data = JSON.parse(txt); } catch {}
+  if (!r.ok) {
+    const msg = data.errors?.[0]?.description || `Erro ${r.status} no gateway de pagamento`;
+    throw new AsaasErro(msg);
+  }
+  return data as T;
+}
+
+export interface CobrancaAsaas {
+  id: string;
+  status: string;
+  value: number;
+  invoiceUrl?: string;
+  externalReference?: string | null;
+  deleted?: boolean;
+  paymentDate?: string | null;
+  confirmedDate?: string | null;
+  billingType?: string;
+}
+
+export const STATUS_PAGO = ["CONFIRMED", "RECEIVED", "RECEIVED_IN_CASH"];
+export const STATUS_ESTORNO = ["REFUNDED", "REFUND_REQUESTED", "REFUND_IN_PROGRESS", "CHARGEBACK_REQUESTED", "CHARGEBACK_DISPUTE", "AWAITING_CHARGEBACK_REVERSAL"];
+
+let tabela: Promise<void> | null = null;
+function garantirTabelas() {
+  if (!tabela) {
+    tabela = (async () => {
+      await prisma.$executeRawUnsafe(`
+        CREATE TABLE IF NOT EXISTS asaas_clientes (
+          user_id TEXT PRIMARY KEY, customer_id TEXT NOT NULL, criado_em TIMESTAMPTZ NOT NULL DEFAULT NOW())`);
+      await prisma.$executeRawUnsafe(`
+        CREATE TABLE IF NOT EXISTS asaas_eventos (
+          id TEXT PRIMARY KEY, evento TEXT, recebido_em TIMESTAMPTZ NOT NULL DEFAULT NOW())`);
+    })().catch((e) => { tabela = null; throw e; });
+  }
+  return tabela;
+}
+
+/** Retorna o id de cliente do Asaas do usuário, criando se necessário. */
+export async function clienteAsaas(u: { id: string; name: string; email: string; cpf: string; phone?: string | null }) {
+  await garantirTabelas();
+  const r = await prisma.$queryRaw<{ customer_id: string }[]>`SELECT customer_id FROM asaas_clientes WHERE user_id = ${u.id}`;
+  if (r[0]) return r[0].customer_id;
+  const c = await chamar<{ id: string }>("/customers", {
+    method: "POST",
+    body: {
+      name: u.name,
+      cpfCnpj: u.cpf.replace(/\D/g, ""),
+      email: u.email,
+      mobilePhone: u.phone?.replace(/\D/g, "") || undefined,
+      externalReference: u.id,
+    },
+  });
+  await prisma.$executeRaw`INSERT INTO asaas_clientes (user_id, customer_id) VALUES (${u.id}, ${c.id}) ON CONFLICT (user_id) DO NOTHING`;
+  return c.id;
+}
+
+function vencimento(dias: number) {
+  const d = new Date(Date.now() + dias * 86400000);
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(d); // YYYY-MM-DD
+}
+
+export async function criarCobranca(opts: { customer: string; valor: number; descricao: string; referencia: string }) {
+  const base = {
+    customer: opts.customer,
+    billingType: "UNDEFINED", // o aluno escolhe Pix, cartão ou boleto na página do Asaas
+    value: opts.valor,
+    dueDate: vencimento(2),
+    description: opts.descricao.slice(0, 500),
+    externalReference: opts.referencia,
+  };
+  try {
+    return await chamar<CobrancaAsaas>("/payments", {
+      method: "POST",
+      body: { ...base, callback: { successUrl: `${SITE_URL}/aluno?pagamento=ok`, autoRedirect: true } },
+    });
+  } catch (e) {
+    // Se o domínio de retorno não estiver cadastrado na conta Asaas, cria sem redirecionamento
+    if (e instanceof AsaasErro && /callback|successUrl|dom[ií]nio|site/i.test(e.message)) {
+      return chamar<CobrancaAsaas>("/payments", { method: "POST", body: base });
+    }
+    throw e;
+  }
+}
+
+export function consultarCobranca(id: string) {
+  return chamar<CobrancaAsaas>(`/payments/${encodeURIComponent(id)}`);
+}
+
+/** Registra o evento do webhook; retorna false se já foi processado (duplicado). */
+export async function registrarEvento(id: string, evento: string) {
+  await garantirTabelas();
+  const r = await prisma.$queryRaw<{ id: string }[]>`
+    INSERT INTO asaas_eventos (id, evento) VALUES (${id}, ${evento}) ON CONFLICT (id) DO NOTHING RETURNING id`;
+  return r.length > 0;
+}
+
+/**
+ * Consulta a cobrança DIRETAMENTE no Asaas (fonte oficial) e atualiza
+ * pagamento + matrícula. Nunca confia apenas no conteúdo do webhook.
+ */
+export async function sincronizarCobranca(asaasId: string) {
+  const cob = await consultarCobranca(asaasId);
+  const pagamento = await prisma.payment.findFirst({
+    where: { provider: "asaas", OR: [{ externalId: cob.id }, ...(cob.externalReference ? [{ id: cob.externalReference }] : [])] },
+    include: { enrollment: true },
+  });
+  if (!pagamento) return { ok: false, motivo: "cobrança não pertence a este site" };
+
+  if (STATUS_PAGO.includes(cob.status) && !cob.deleted) {
+    if (Number(cob.value) + 0.001 < Number(pagamento.amount)) return { ok: false, motivo: "valor pago menor que o devido" };
+    await prisma.$transaction([
+      prisma.payment.update({
+        where: { id: pagamento.id },
+        data: { status: "APROVADO", paidAt: new Date(cob.confirmedDate || cob.paymentDate || Date.now()), externalId: cob.id, webhookData: { status: cob.status, billingType: cob.billingType ?? null, invoiceUrl: cob.invoiceUrl ?? null } },
+      }),
+      prisma.enrollment.update({
+        where: { id: pagamento.enrollmentId },
+        data: { status: pagamento.enrollment.status === "CONCLUIDO" ? "CONCLUIDO" : "ATIVO" },
+      }),
+    ]);
+    return { ok: true, status: "APROVADO" };
+  }
+  if (STATUS_ESTORNO.includes(cob.status)) {
+    await prisma.$transaction([
+      prisma.payment.update({ where: { id: pagamento.id }, data: { status: "REEMBOLSADO", webhookData: { status: cob.status } } }),
+      prisma.enrollment.update({ where: { id: pagamento.enrollmentId }, data: { status: "CANCELADO" } }),
+    ]);
+    return { ok: true, status: "REEMBOLSADO" };
+  }
+  if (cob.deleted) {
+    await prisma.payment.update({ where: { id: pagamento.id }, data: { status: "RECUSADO", webhookData: { status: "DELETED" } } });
+    return { ok: true, status: "CANCELADA" };
+  }
+  return { ok: true, status: cob.status, invoiceUrl: cob.invoiceUrl };
+}
