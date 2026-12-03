@@ -120,13 +120,13 @@
 
     <!-- CABEÇALHO -->
     <header class="sticky top-0 z-40 bg-brand-dark/90 backdrop-blur-md border-b border-brand-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
-            <a href="/" class="flex items-center gap-3 shrink-0" aria-label="Emprego Em Foco Cursos - início">
-                <div class="w-11 h-11 rounded-xl bg-gradient-brand flex items-center justify-center shadow-lg shadow-brand-orange/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-2">
+            <a href="/" class="flex items-center gap-2 sm:gap-3 min-w-0" aria-label="Emprego Em Foco Cursos - início">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-xl bg-gradient-brand flex items-center justify-center shadow-lg shadow-brand-orange/25">
                     <i class="fa-solid fa-graduation-cap text-white text-lg"></i>
                 </div>
                 <div class="leading-none">
-                    <span class="block font-display text-lg sm:text-xl font-black tracking-tight text-white">EMPREGO <span class="font-script text-brand-amber font-normal text-xl sm:text-2xl">Em Foco</span></span>
+                    <span class="block font-display text-[15px] sm:text-xl font-black whitespace-nowrap tracking-tight text-white">EMPREGO <span class="font-script text-brand-amber font-normal text-lg sm:text-2xl">Em Foco</span></span>
                     <span class="block text-[10px] font-semibold tracking-[0.35em] text-gray-400 uppercase mt-0.5">Cursos</span>
                 </div>
             </a>
@@ -138,17 +138,35 @@
                 <a href="#duvidas" class="hover:text-white transition">Dúvidas</a>
             </nav>
 
-            <div class="flex items-center gap-3">
-                <a href="/login" class="hidden sm:inline-flex text-sm font-medium text-gray-300 hover:text-white transition px-3 py-2">
-                    <i class="fa-solid fa-user mr-1.5"></i> Área do Aluno
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <a href="/login" class="inline-flex items-center text-sm font-medium text-gray-200 hover:text-white transition px-2.5 sm:px-3 py-2 rounded-lg border border-brand-border sm:border-0" aria-label="Área do Aluno">
+                    <i class="fa-solid fa-user sm:mr-1.5"></i><span class="hidden sm:inline"> Área do Aluno</span><span class="sm:hidden ml-1.5">Entrar</span>
                 </a>
-                <a href="https://wa.me/5562992896710?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Emprego%20Em%20Foco%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20os%20cursos." target="_blank" rel="noopener" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm px-4 py-2.5 rounded-lg flex items-center gap-2 transition">
+                <a href="https://wa.me/5562992896710?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Emprego%20Em%20Foco%20e%20tenho%20uma%20d%C3%BAvida%20sobre%20os%20cursos." target="_blank" rel="noopener" class="hidden sm:flex bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm px-4 py-2.5 rounded-lg items-center gap-2 transition">
                     <i class="fa-brands fa-whatsapp text-lg"></i>
-                    <span class="hidden sm:inline">Fale com a gente</span>
-                    <span class="sm:hidden">WhatsApp</span>
+                    <span>Tirar dúvidas</span>
                 </a>
+                <button type="button" id="menuBtn" class="lg:hidden w-10 h-10 rounded-lg border border-brand-border text-white flex items-center justify-center" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuMobile">
+                    <i class="fa-solid fa-bars text-lg" id="menuIcon"></i>
+                </button>
             </div>
         </div>
+
+        <!-- MENU CELULAR -->
+        <nav id="menuMobile" class="lg:hidden hidden border-t border-brand-border bg-brand-dark" aria-label="Menu">
+            <div class="max-w-7xl mx-auto px-4 py-4 grid gap-1 text-base">
+                <a href="#cursos" class="menu-link flex items-center gap-3 px-3 py-3 rounded-lg text-gray-200 hover:bg-white/5"><i class="fa-solid fa-book-open w-5 text-brand-orange"></i> Cursos</a>
+                <a href="#como-funciona" class="menu-link flex items-center gap-3 px-3 py-3 rounded-lg text-gray-200 hover:bg-white/5"><i class="fa-solid fa-list-check w-5 text-brand-orange"></i> Como funciona</a>
+                <a href="#certificado" class="menu-link flex items-center gap-3 px-3 py-3 rounded-lg text-gray-200 hover:bg-white/5"><i class="fa-solid fa-award w-5 text-brand-orange"></i> Certificado</a>
+                <a href="#duvidas" class="menu-link flex items-center gap-3 px-3 py-3 rounded-lg text-gray-200 hover:bg-white/5"><i class="fa-solid fa-circle-question w-5 text-brand-orange"></i> Perguntas frequentes</a>
+                <a href="/verificar-certificado" class="flex items-center gap-3 px-3 py-3 rounded-lg text-gray-200 hover:bg-white/5"><i class="fa-solid fa-shield-halved w-5 text-brand-orange"></i> Verificar certificado</a>
+                <div class="grid grid-cols-2 gap-2 mt-3">
+                    <a href="/login" class="text-center font-semibold px-3 py-3 rounded-lg border border-brand-border text-white">Entrar</a>
+                    <a href="/cadastro" class="text-center font-semibold px-3 py-3 rounded-lg bg-gradient-brand text-white">Criar conta</a>
+                </div>
+                <a href="https://wa.me/5562992896710?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Emprego%20Em%20Foco%20e%20tenho%20uma%20d%C3%BAvida%20sobre%20os%20cursos." target="_blank" rel="noopener" class="mt-2 flex items-center justify-center gap-2 px-3 py-3 rounded-lg bg-emerald-600 text-white font-semibold"><i class="fa-brands fa-whatsapp text-lg"></i> Tirar dúvidas no WhatsApp</a>
+            </div>
+        </nav>
     </header>
 
     <main>
@@ -423,6 +441,10 @@
                     <li><a href="#como-funciona" class="hover:text-white transition">Como funciona</a></li>
                     <li><a href="#certificado" class="hover:text-white transition">Certificado</a></li>
                     <li><a href="#duvidas" class="hover:text-white transition">Perguntas frequentes</a></li>
+                    <li><a href="/login" class="hover:text-white transition">Área do Aluno (entrar)</a></li>
+                    <li><a href="/cadastro" class="hover:text-white transition">Criar conta</a></li>
+                    <li><a href="/verificar-certificado" class="hover:text-white transition">Verificar certificado</a></li>
+                    <li><a href="/politica-de-privacidade.html" class="hover:text-white transition">Política de privacidade</a></li>
                 </ul>
             </div>
             <div>
@@ -460,6 +482,15 @@
         </div>
     </div>
 
+    <script>
+        (function(){
+            const b=document.getElementById('menuBtn'),m=document.getElementById('menuMobile'),ic=document.getElementById('menuIcon');
+            if(!b||!m) return;
+            function set(o){m.classList.toggle('hidden',!o);b.setAttribute('aria-expanded',o);ic.className='fa-solid '+(o?'fa-xmark':'fa-bars')+' text-lg';}
+            b.addEventListener('click',()=>set(m.classList.contains('hidden')));
+            m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));
+        })();
+    </script>
     <script>
         const WHATSAPP_NUMBER = "5562992896710";
         const PRECO = "R$ 35,90";
