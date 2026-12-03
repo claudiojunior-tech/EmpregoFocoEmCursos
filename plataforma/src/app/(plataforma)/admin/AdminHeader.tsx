@@ -34,11 +34,17 @@ export function AdminHeader() {
             </Link>
           ))}
           <Link href="/aluno" className="text-sm px-3 py-2 rounded-lg text-gray-400 hover:text-white">Área do aluno</Link>
+          <Link href="/aluno/senha" className="text-sm px-3 py-2 rounded-lg text-gray-400 hover:text-white">Minha senha</Link>
           <button onClick={() => signOut({ callbackUrl: "/login" })} className="text-sm px-3 py-2 text-gray-400 hover:text-white">
             Sair{session?.user?.name ? ` (${session.user.name.split(" ")[0]})` : ""}
           </button>
         </nav>
       </div>
+      {session?.user?.senhaFraca && (
+        <div className="bg-red-600 text-white text-sm text-center px-4 py-2">
+          ⚠️ Sua senha de administradora é a senha padrão e não é segura. <Link href="/aluno/senha" className="underline font-semibold">Troque agora</Link>.
+        </div>
+      )}
     </header>
   );
 }

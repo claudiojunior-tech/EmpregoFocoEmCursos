@@ -1,11 +1,15 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { Suspense, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { signIn } from "next-auth/react";
 import Link from "next/link";
 
-export default function CadastroPage() {
+function CadastroForm() {
  const router = useRouter();
+ const searchParams = useSearchParams();
+ const nextParam = searchParams.get("next");
+ const destino = nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : "/aluno";
  const [name, setName] = useState("");
  const [email, setEmail] = useState("");
  const [phone, setPhone] = useState("");
@@ -32,8 +36,13 @@ export default function CadastroPage() {
  return;
  }
 
- // Após registro bem-sucedido, redirecionar para login
- router.push("/login?registered=true");
+ // Conta criada: entra automaticamente e segue para o destino (ex.: compra do curso)
+ const login = await signIn("credentials", { email, password, redirect: false });
+ if (login?.error) {
+ router.push(`/login?registered=true&callbackUrl=${encodeURIComponent(destino)}`);
+ return;
+ }
+ window.location.href = destino;
  } catch {
  setError("Erro de conexão. Tente novamente.");
  setLoading(false);
@@ -111,11 +120,11 @@ export default function CadastroPage() {
  id="password"
  type="password"
  required
- minLength={6}
+ minLength={8}
  value={password}
  onChange={(e) => setPassword(e.target.value)}
  className="w-full bg-brand-dark border border-brand-border focus:border-brand-orange rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 outline-none transition"
- placeholder="Mínimo 6 caracteres"
+ placeholder="Mínimo 8 caracteres, com letras e números"
  />
  </div>
 
@@ -130,7 +139,7 @@ export default function CadastroPage() {
 
  <p className="text-center text-sm text-gray-400 mt-6">
  Já tem conta?{" "}
- <Link href="/login" className="text-brand-orange hover:text-brand-amber font-semibold transition">
+ <Link href={`/login${nextParam ? `?callbackUrl=${encodeURIComponent(destino)}` : ""}`} className="text-brand-orange hover:text-brand-amber font-semibold transition">
  Entrar
  </Link>
  </p>
@@ -140,5 +149,13 @@ export default function CadastroPage() {
  </p>
  </div>
  </div>
+ );
+}
+
+export default function CadastroPage() {
+ return (
+ <Suspense fallback={<div className="min-h-screen" />}>
+ <CadastroForm />
+ </Suspense>
  );
 }
