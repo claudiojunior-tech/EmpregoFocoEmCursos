@@ -17,6 +17,7 @@ interface Enrollment {
  image: string | null;
  };
  completedAt: string | null;
+ progresso: number | null;
 }
 
 export default function AlunoPage() {
@@ -83,6 +84,11 @@ export default function AlunoPage() {
  <p className="text-sm font-medium text-white">{session?.user?.name}</p>
  <p className="text-xs text-gray-400">{session?.user?.email}</p>
  </div>
+ {session?.user?.role === "ADMIN" && (
+ <Link href="/admin" className="text-sm font-semibold text-brand-orange hover:text-brand-amber transition px-3 py-2">
+ Painel admin
+ </Link>
+ )}
  <button
  onClick={() => signOut({ callbackUrl: "/" })}
  className="text-sm font-medium text-gray-400 hover:text-white transition px-3 py-2"
@@ -157,6 +163,12 @@ export default function AlunoPage() {
  <span>⏱ {enrollment.course.hours} horas</span>
  <span>📜 Certificado</span>
  </div>
+ {enrollment.progresso !== null && enrollment.status !== "PENDENTE" && (
+ <div className="mt-4">
+ <div className="flex justify-between text-[11px] text-gray-400 mb-1"><span>Progresso de estudo</span><b className="text-brand-amber">{enrollment.progresso}%</b></div>
+ <div className="h-1.5 rounded-full bg-white/10 overflow-hidden"><div className="h-full bg-gradient-brand" style={{ width: `${enrollment.progresso}%` }} /></div>
+ </div>
+ )}
  <div className="mt-4 pt-4 border-t border-brand-border flex items-center justify-between">
  <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${
  enrollment.status === "ATIVO"
@@ -181,7 +193,7 @@ export default function AlunoPage() {
  {/* Footer */}
  <footer className="bg-brand-deep border-t border-brand-border text-sm text-gray-400 mt-auto">
  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center">
- <p>© 2026 Emprego Em Foco Cursos. Todos os direitos reservados.</p>
+ <p>© 2026 Emprego Em Foco Cursos · CNPJ 70.376.613/0001-03. Todos os direitos reservados.</p>
  </div>
  </footer>
  </div>
