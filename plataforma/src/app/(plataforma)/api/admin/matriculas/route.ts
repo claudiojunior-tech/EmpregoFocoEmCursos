@@ -1,0 +1,126 @@
+import { NextRequest, NextResponse } from "next/server";
+import bcrypt from "bcryptjs";
+import { z } from "zod";
+import prisma from "@/lib/prisma";
+import { exigirAdmin } from "@/lib/sessao";
+import { garantirCursos } from "@/lib/cursos-sync";
+import { percentuais } from "@/lib/progresso";
+
+// GET: últimas matrículas (com busca por nome/email)
+export async function GET(request: NextRequest) {
+  if (!(await exigirAdmin())) {
+    return NextResponse.json({ error: "Acesso restrito à administração." }, { status: 403 });
+  }
+  const q = request.nextUrl.searchParams.get("q")?.trim();
+  const matriculas = await prisma.enrollment.findMany({
+    where: q
+      ? {
+          OR: [
+            { user: { name: { contains: q, mode: "insensitive" } } },
+            { user: { email: { contains: q, mode: "insensitive" } } },
+            { course: { title: { contains: q, mode: "insensitive" } } },
+          ],
+        }
+      : undefined,
+    orderBy: { updatedAt: "desc" },
+    take: 100,
+    include: {
+      user: { select: { name: true, email: true, phone: true } },
+      course: { select: { title: true, slug: true } },
+      payments: { select: { status: true, amount: true, provider: true, paidAt: true }, orderBy: { createdAt: "desc" }, take: 1 },
+    },
+  });
+  const mapa = await percentuais(matriculas.map((m) => ({ userId: m.userId, slug: m.course.slug }))).catch(
+    () => new Map<string, number>()
+  );
+  return NextResponse.json(
+    matriculas.map((m) => ({ ...m, progresso: mapa.get(`${m.userId}|${m.course.slug}`) ?? null }))
+  );
+}
+
+const liberarSchema = z.object({
+  email: z.string().email("Email inválido"),
+  nome: z.string().trim().optional(),
+  telefone: z.string().trim().optional(),
+  senha: z.string().optional(),
+  slug: z.string().min(2, "Escolha o curso"),
+});
+
+// POST: libera o curso para um aluno após o pagamento confirmado (WhatsApp/Pix).
+// Cria a conta do aluno se ainda não existir. Nunca duplica matrícula.
+export async function POST(request: NextRequest) {
+  const admin = await exigirAdmin();
+  if (!admin) {
+    return NextResponse.json({ error: "Acesso restrito à administração." }, { status: 403 });
+  }
+  try {
+    const body = liberarSchema.parse(await request.json());
+    await garantirCursos();
+
+    const email = body.email.toLowerCase().trim();
+    const course = await prisma.course.findUnique({ where: { slug: body.slug } });
+    if (!course || !course.active) return NextResponse.json({ error: "Curso não encontrado." }, { status: 404 });
+
+    let user = await prisma.user.findUnique({ where: { email } });
+    let contaCriada = false;
+    if (!user) {
+      if (!body.nome || body.nome.length < 3) {
+        return NextResponse.json({ error: "Aluno novo: informe o nome completo." }, { status: 400 });
+      }
+      if (!body.senha || body.senha.length < 6) {
+        return NextResponse.json({ error: "Aluno novo: informe uma senha provisória (mínimo 6 caracteres)." }, { status: 400 });
+      }
+      user = await prisma.user.create({
+        data: {
+          name: body.nome,
+          email,
+          phone: body.telefone || null,
+          passwordHash: await bcrypt.hash(body.senha, 12),
+          role: "ALUNO",
+        },
+      });
+      contaCriada = true;
+    }
+
+    const existente = await prisma.enrollment.findUnique({
+      where: { userId_courseId: { userId: user.id, courseId: course.id } },
+      include: { payments: { where: { status: "APROVADO" }, take: 1 } },
+    });
+
+    const enrollment = existente
+      ? await prisma.enrollment.update({
+          where: { id: existente.id },
+          data: { status: existente.status === "CONCLUIDO" ? "CONCLUIDO" : "ATIVO" },
+        })
+      : await prisma.enrollment.create({
+          data: { userId: user.id, courseId: course.id, status: "ATIVO" },
+        });
+
+    if (!existente || existente.payments.length === 0) {
+      await prisma.payment.create({
+        data: {
+          enrollmentId: enrollment.id,
+          amount: course.price,
+          status: "APROVADO",
+          provider: "whatsapp_pix_manual",
+          paidAt: new Date(),
+          webhookData: { liberadoPor: admin.user.email },
+        },
+      });
+    }
+
+    return NextResponse.json({
+      ok: true,
+      contaCriada,
+      jaMatriculado: !!existente,
+      aluno: { nome: user.name, email: user.email },
+      curso: course.title,
+    });
+  } catch (error) {
+    if (error instanceof z.ZodError) {
+      return NextResponse.json({ error: error.issues[0]?.message || "Dados inválidos" }, { status: 400 });
+    }
+    console.error("Erro ao liberar curso:", error);
+    return NextResponse.json({ error: "Erro interno ao liberar o curso." }, { status: 500 });
+  }
+}

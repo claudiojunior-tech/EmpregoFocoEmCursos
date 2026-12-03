@@ -1,0 +1,258 @@
+// Catálogo oficial de cursos da plataforma (gerado a partir do site público).
+// A plataforma sincroniza esta lista com o banco automaticamente (ver cursos-sync.ts).
+// Para adicionar um curso: inclua um item aqui com um slug único.
+
+export interface CursoCatalogo {
+  slug: string;
+  title: string;
+  category: string;
+  icon: string;
+  image: string;
+  hours: number;
+  description: string;
+  // Link da avaliação final no Google Forms (null = ainda não definido)
+  avaliacaoUrl: string | null;
+}
+
+export const CATALOGO: CursoCatalogo[] = [
+  {
+    "slug": "assistente-financeiro",
+    "title": "Assistente Financeiro",
+    "category": "Finanças e Contabilidade",
+    "icon": "fa-chart-line",
+    "image": "/img/cursos/assistente-financeiro.jpg",
+    "hours": 100,
+    "description": "Aprenda a controlar fluxo de caixa, contas a pagar e receber, conciliação bancária e gestão de tesouraria, e esteja preparado para atuar como Assistente Financeiro.",
+    "avaliacaoUrl": "https://forms.gle/GoKJDay8ZetaqrjP9"
+  },
+  {
+    "slug": "assistente-contabil",
+    "title": "Assistente Contábil",
+    "category": "Finanças e Contabilidade",
+    "icon": "fa-calculator",
+    "image": "/img/cursos/assistente-contabil.jpg",
+    "hours": 100,
+    "description": "Aprenda a organizar rotinas financeiras, conciliação, lançamentos, tributos e documentos, e esteja preparado para atuar como Assistente Contábil.",
+    "avaliacaoUrl": "https://forms.gle/asvcd8pLW4rDVZub7"
+  },
+  {
+    "slug": "assistente-rh",
+    "title": "Assistente de RH",
+    "category": "Recursos Humanos",
+    "icon": "fa-id-card",
+    "image": "/img/cursos/assistente-rh.jpg",
+    "hours": 100,
+    "description": "Aprenda sobre processos de admissão, demissão, folha de pagamento, recrutamento e seleção, e esteja preparado para atuar como Assistente de RH.",
+    "avaliacaoUrl": "https://forms.gle/4HALHCLYs4ghvhGs7"
+  },
+  {
+    "slug": "recrutamento-selecao",
+    "title": "Recrutamento e Seleção",
+    "category": "Recursos Humanos",
+    "icon": "fa-users-viewfinder",
+    "image": "/img/cursos/recrutamento-selecao.jpg",
+    "hours": 100,
+    "description": "Capacite-se em triagem de currículos, condução de entrevistas por competências, dinâmicas de grupo e atração de talentos.",
+    "avaliacaoUrl": "https://forms.gle/1fiF9Dh4TiwT3SA47"
+  },
+  {
+    "slug": "auxiliar-administrativo",
+    "title": "Auxiliar Administrativo",
+    "category": "Administração",
+    "icon": "fa-briefcase",
+    "image": "/img/cursos/auxiliar-administrativo.jpg",
+    "hours": 50,
+    "description": "Prepare-se para uma das áreas que mais contratam no Brasil: gestão de documentos, organização de escritório e processos internos.",
+    "avaliacaoUrl": "https://forms.gle/nK3aLs41U3dspQG1A"
+  },
+  {
+    "slug": "recepcionista",
+    "title": "Recepcionista",
+    "category": "Atendimento e Vendas",
+    "icon": "fa-bell-concierge",
+    "image": "/img/cursos/recepcionista.jpg",
+    "hours": 100,
+    "description": "Qualificação profissional para atuar na recepção de empresas, clínicas, hotéis e escritórios, com foco em atendimento e organização.",
+    "avaliacaoUrl": "https://forms.gle/kuomKNK1zqeS4vsa8"
+  },
+  {
+    "slug": "atendimento-cliente",
+    "title": "Atendimento ao Cliente de Excelência",
+    "category": "Atendimento e Vendas",
+    "icon": "fa-headset",
+    "image": "/img/cursos/atendimento-cliente.jpg",
+    "hours": 100,
+    "description": "Aprenda técnicas de comunicação assertiva, fidelização, resolução de conflitos e atendimento presencial e digital de alto padrão.",
+    "avaliacaoUrl": "https://forms.gle/3CFiEhEtt6TufyRA7"
+  },
+  {
+    "slug": "operador-caixa",
+    "title": "Operador de Caixa",
+    "category": "Atendimento e Vendas",
+    "icon": "fa-cash-register",
+    "image": "/img/cursos/operador-caixa.jpg",
+    "hours": 100,
+    "description": "Domine abertura e fechamento de caixa, registro de produtos, meios de pagamento, sangria e atendimento ágil no ponto de venda.",
+    "avaliacaoUrl": "https://forms.gle/Lserynr3VVNeTNDMA"
+  },
+  {
+    "slug": "excel",
+    "title": "Excel do Básico ao Intermediário",
+    "category": "Informática",
+    "icon": "fa-file-excel",
+    "image": "/img/cursos/excel.jpg",
+    "hours": 100,
+    "description": "Aprenda a criar planilhas inteligentes, fórmulas, funções, gráficos e formatações passo a passo, e domine a principal ferramenta do escritório.",
+    "avaliacaoUrl": "https://forms.gle/5G3MmRuzJDqM8X5H7"
+  },
+  {
+    "slug": "word",
+    "title": "Microsoft Word do Básico ao Intermediário",
+    "category": "Informática",
+    "icon": "fa-file-word",
+    "image": "/img/cursos/word.jpg",
+    "hours": 100,
+    "description": "Aprenda a criar documentos profissionais, relatórios, tabelas e formatações passo a passo, e domine a ferramenta essencial do escritório.",
+    "avaliacaoUrl": "https://forms.gle/so9Pox1wrsqahm3Y7"
+  },
+  {
+    "slug": "cuidador-idosos",
+    "title": "Cuidador de Idosos",
+    "category": "Saúde e Cuidados",
+    "icon": "fa-hand-holding-heart",
+    "image": "/img/cursos/cuidador-idosos.jpg",
+    "hours": 100,
+    "description": "Formação humanizada sobre cuidados diários, saúde, alimentação, medicamentos, prevenção de quedas e qualidade de vida na terceira idade.",
+    "avaliacaoUrl": "https://forms.gle/CCi66T6t5xXxBYqA9"
+  },
+  {
+    "slug": "auxiliar-farmacia",
+    "title": "Auxiliar de Farmácia",
+    "category": "Saúde e Cuidados",
+    "icon": "fa-prescription-bottle-medical",
+    "image": "/img/cursos/auxiliar-farmacia.jpg",
+    "hours": 100,
+    "description": "Aprenda rotinas de atendimento, dispensação de medicamentos, controle de estoque, organização e noções farmacológicas para atuar como Auxiliar de Farmácia.",
+    "avaliacaoUrl": "https://forms.gle/m1L1XajTTACnpB3t9"
+  },
+  {
+    "slug": "porteiro",
+    "title": "Porteiro e Controlador de Acesso",
+    "category": "Operações e Segurança",
+    "icon": "fa-building-shield",
+    "image": "/img/cursos/porteiro.jpg",
+    "hours": 100,
+    "description": "Aprenda as técnicas essenciais de vigilância, atendimento e controle de acesso para atuar com profissionalismo em condomínios e empresas.",
+    "avaliacaoUrl": "https://forms.gle/LoDE99wEcRPkCQf18"
+  },
+  {
+    "slug": "apontador-obras",
+    "title": "Apontador de Obras",
+    "category": "Operações e Segurança",
+    "icon": "fa-helmet-safety",
+    "image": "/img/cursos/apontador-obras.jpg",
+    "hours": 100,
+    "description": "Aprenda a controlar mão de obra, materiais, serviços e registros da obra, e esteja preparado para atuar como Apontador de Obras.",
+    "avaliacaoUrl": "https://forms.gle/MsrfJLV2jmNDZJiMA"
+  },
+  {
+    "slug": "auxiliar-logistica",
+    "title": "Auxiliar de Logística",
+    "category": "Operações e Segurança",
+    "icon": "fa-boxes-stacked",
+    "image": "/img/cursos/auxiliar-logistica.jpg",
+    "hours": 100,
+    "description": "Aprenda controle de estoque, armazenamento, expedição, recebimento de mercadorias, inventário e cadeia de suprimentos.",
+    "avaliacaoUrl": "https://forms.gle/z9M2CeVB5XnWAF8t9"
+  },
+  {
+    "slug": "suporte-ti",
+    "title": "Assistente de Suporte Técnico de TI",
+    "category": "Informática",
+    "icon": "fa-screwdriver-wrench",
+    "image": "/img/cursos/suporte-ti.jpg",
+    "hours": 100,
+    "description": "Aprenda a instalar, configurar e manter computadores, redes e sistemas operacionais, prestando suporte técnico presencial e remoto em empresas.",
+    "avaliacaoUrl": "https://forms.gle/kdsxStupEthGBZ8E9"
+  },
+  {
+    "slug": "garcom",
+    "title": "Garçom",
+    "category": "Gastronomia",
+    "icon": "fa-wine-glass",
+    "image": "/img/cursos/garcom.jpg",
+    "hours": 100,
+    "description": "Formação completa em atendimento de mesa, etiqueta profissional, harmonização básica, serviço de bebidas e técnicas para atuar em restaurantes, bares e eventos.",
+    "avaliacaoUrl": "https://forms.gle/ySGSYRKTTnN3msgT9"
+  },
+  {
+    "slug": "manobrista",
+    "title": "Manobrista e Controlador de Estacionamento",
+    "category": "Trânsito e Transporte",
+    "icon": "fa-car-side",
+    "image": "/img/cursos/manobrista.jpg",
+    "hours": 100,
+    "description": "Aprenda técnicas de manobra segura, direção defensiva, atendimento ao cliente e controle de fluxo em estacionamentos, shoppings e valet services.",
+    "avaliacaoUrl": "https://forms.gle/mcDYeLVM7aoaLgih7"
+  },
+  {
+    "slug": "auxiliar-ecommerce",
+    "title": "Auxiliar de E-commerce",
+    "category": "E-commerce e Digital",
+    "icon": "fa-store",
+    "image": "/img/cursos/auxiliar-ecommerce.jpg",
+    "hours": 100,
+    "description": "Capacite-se para gerenciar lojas virtuais, cadastrar produtos, atender clientes online, processar pedidos e apoiar operações de vendas digitais.",
+    "avaliacaoUrl": "https://forms.gle/XeJkQPiGCLcniYcp7"
+  },
+  {
+    "slug": "teste-disc",
+    "title": "Avaliação Comportamental – Teste de DISC",
+    "category": "Recursos Humanos",
+    "icon": "fa-brain",
+    "image": "/img/cursos/teste-disc.jpg",
+    "hours": 100,
+    "description": "Aprenda a aplicar e interpretar o teste DISC para identificar perfis comportamentais, melhorar processos seletivos, desenvolvimento de equipes e autoconhecimento profissional.",
+    "avaliacaoUrl": "https://forms.gle/DgMaDBuDw2cNmLwdA"
+  },
+  {
+    "slug": "assistente-dp",
+    "title": "Assistente de Departamento Pessoal",
+    "category": "Administração",
+    "icon": "fa-file-contract",
+    "image": "/img/cursos/assistente-dp.jpg",
+    "hours": 100,
+    "description": "Domine rotinas de admissão, folha de pagamento, benefícios, rescisão, eSocial e legislação trabalhista para atuar como Assistente de DP.",
+    "avaliacaoUrl": "https://forms.gle/eR6Xq9uHPL9YuQ8S6"
+  },
+  {
+    "slug": "secretaria",
+    "title": "Secretária",
+    "category": "Administração",
+    "icon": "fa-user-tie",
+    "image": "/img/cursos/secretaria.jpg",
+    "hours": 100,
+    "description": "Formação completa para atuar como Secretária: atendimento ao público, redação empresarial, gestão de agenda, organização de reuniões e eventos, arquivo e rotinas administrativas.",
+    "avaliacaoUrl": "https://forms.gle/LVqZV4Z8peozBhhE9"
+  },
+  {
+    "slug": "vigia",
+    "title": "Vigia",
+    "category": "Operações e Segurança",
+    "icon": "fa-eye",
+    "image": "/img/cursos/vigia.jpg",
+    "hours": 100,
+    "description": "Aprenda técnicas de vigilância patrimonial, rondas, monitoramento, prevenção de perdas e procedimentos de segurança para atuar como Vigia profissional.",
+    "avaliacaoUrl": "https://forms.gle/JxhHeZuAxTnbizsG6"
+  },
+  {
+    "slug": "vendedor",
+    "title": "Vendedor(a)",
+    "category": "Atendimento e Vendas",
+    "icon": "fa-handshake",
+    "image": "/img/cursos/vendedor.jpg",
+    "hours": 100,
+    "description": "Aprenda técnicas de vendas, atendimento consultivo, negociação, fechamento e pós-venda para atuar como Vendedor(a) no comércio e em empresas.",
+    "avaliacaoUrl": "https://forms.gle/3h81LGUKrLChK2jq5"
+  }
+];

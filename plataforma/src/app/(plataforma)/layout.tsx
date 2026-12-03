@@ -17,6 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
  <html lang="pt-BR" className={`${inter.variable} ${montserrat.variable} ${kaushan.variable}`}>
  <head>
  <meta name="theme-color" content="#0B0D12" />
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
  </head>
  <body className="antialiased font-sans selection:bg-brand-orange selection:text-white">
  <Providers>{children}</Providers>

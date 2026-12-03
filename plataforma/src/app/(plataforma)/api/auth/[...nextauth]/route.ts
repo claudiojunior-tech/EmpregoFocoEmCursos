@@ -1,10 +1,9 @@
 import NextAuth from "next-auth";
 import { authOptions } from "@/lib/auth";
 
-// NextAuth v4 exige NEXTAUTH_URL definido antes da criação do handler.
-// Em ambientes serverless (Vercel), process.env pode não estar disponível
-// no momento da importação do módulo, então definimos aqui como fallback.
-if (!process.env.NEXTAUTH_URL) {
+// Na Vercel, garante a URL pública caso NEXTAUTH_URL não esteja definido.
+// Em desenvolvimento local (fora da Vercel) o NextAuth detecta a URL sozinho.
+if (!process.env.NEXTAUTH_URL && process.env.VERCEL) {
   process.env.NEXTAUTH_URL = "https://empregofocoemcursos.vercel.app";
 }
 

@@ -10,9 +10,15 @@ function LoginForm() {
  const searchParams = useSearchParams();
  const [email, setEmail] = useState("");
  const [password, setPassword] = useState("");
+ const errorParam = searchParams.get("error");
  const [error, setError] = useState(
- searchParams.get("error") === "CredentialsSignin" ? "Email ou senha incorretos" : ""
+ errorParam === "CredentialsSignin"
+ ? "Email ou senha incorretos"
+ : errorParam
+ ? "Não foi possível acessar sua conta agora. Tente novamente em instantes."
+ : ""
  );
+ const registered = searchParams.get("registered") === "true";
  const [loading, setLoading] = useState(false);
 
  async function handleSubmit(e: React.FormEvent) {
@@ -32,8 +38,10 @@ function LoginForm() {
  return;
  }
 
- router.push("/aluno");
- router.refresh();
+ // Navegação completa para o proxy já receber o cookie de sessão
+ const callbackUrl = searchParams.get("callbackUrl");
+ const destino = callbackUrl && callbackUrl.startsWith("/") ? callbackUrl : "/aluno";
+ window.location.href = destino;
  }
 
  return (
@@ -56,6 +64,11 @@ function LoginForm() {
  </div>
 
  <form onSubmit={handleSubmit} className="bg-brand-card border border-brand-border rounded-2xl p-6 sm:p-8 space-y-5">
+ {registered && !error && (
+ <div className="bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm rounded-lg px-4 py-3">
+ Conta criada com sucesso! Entre com seu email e senha.
+ </div>
+ )}
  {error && (
  <div className="bg-red-500/10 border border-red-500/30 text-red-400 text-sm rounded-lg px-4 py-3">
  {error}

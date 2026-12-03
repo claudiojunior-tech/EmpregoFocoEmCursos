@@ -1,8 +1,6 @@
-import fs from "fs";
-import path from "path";
-
+// Layout raiz "transparente": o <html>/<body> da plataforma fica em
+// src/app/(plataforma)/layout.tsx. A rota "/" é servida pelo site estático
+// (public/index.html) através do rewrite em next.config.ts.
 export default function RootLayout({ children }: { children: React.ReactNode }) {
- // Se há children (rotas da plataforma), renderiza normalmente
- // Se não há children (rota /), o page.tsx da raiz serve o HTML estático
- return <>{children}</>;
+  return children;
 }
