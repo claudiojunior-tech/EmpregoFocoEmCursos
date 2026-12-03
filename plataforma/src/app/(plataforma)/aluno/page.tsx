@@ -15,6 +15,7 @@ interface Enrollment {
  category: string;
  icon: string;
  image: string | null;
+ slug: string;
  };
  completedAt: string | null;
  progresso: number | null;
@@ -39,6 +40,8 @@ export default function AlunoPage() {
 
  async function fetchEnrollments() {
  try {
+ // Confere no gateway se algum pagamento pendente já foi confirmado (caso o aviso automático atrase)
+ await fetch("/api/pagamentos/sincronizar", { method: "POST" }).catch(() => {});
  const res = await fetch("/api/aluno/enrollments");
  if (res.ok) {
  const data = await res.json();
@@ -84,6 +87,7 @@ export default function AlunoPage() {
  <p className="text-sm font-medium text-white">{session?.user?.name}</p>
  <p className="text-xs text-gray-400">{session?.user?.email}</p>
  </div>
+ <Link href="/aluno/senha" className="text-sm text-gray-400 hover:text-white transition px-3 py-2">Minha senha</Link>
  {session?.user?.role === "ADMIN" && (
  <Link href="/admin" className="text-sm font-semibold text-brand-orange hover:text-brand-amber transition px-3 py-2">
  Painel admin
@@ -113,15 +117,15 @@ export default function AlunoPage() {
  </div>
  <h2 className="font-display text-xl font-bold text-white">Nenhum curso matriculado</h2>
  <p className="text-gray-400 mt-2 max-w-md mx-auto">
- Você ainda não está matriculado em nenhum curso. Escolha um curso no catálogo e faça sua matrícula pelo WhatsApp ou pagamento automático.
+ Você ainda não está matriculado em nenhum curso. Escolha um curso no catálogo e faça a compra direto pelo site (Pix, cartão ou boleto). O acesso é liberado automaticamente.
  </p>
  <a
- href="https://wa.me/5562992896710?text=Olá! Vim pela plataforma da Emprego Em Foco e gostaria de me matricular em um curso."
+ href="/#cursos"
  target="_blank"
  rel="noopener"
  className="mt-6 inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-6 py-3 rounded-xl transition"
  >
- 💬 Falar com a equipe
+ Ver catálogo de cursos
  </a>
  </div>
  ) : (
@@ -129,7 +133,7 @@ export default function AlunoPage() {
  {enrollments.map((enrollment) => (
  <Link
  key={enrollment.id}
- href={`/aluno/curso/${enrollment.course.id}`}
+ href={enrollment.status === "PENDENTE" || enrollment.status === "CANCELADO" ? `/comprar/${enrollment.course.slug}` : `/aluno/curso/${enrollment.course.id}`}
  className="group bg-brand-card border border-brand-border rounded-2xl overflow-hidden hover:border-brand-orange/50 transition-all duration-300 hover:shadow-lg hover:shadow-brand-orange/10"
  >
  <div className="aspect-video bg-brand-soft relative overflow-hidden">
@@ -177,10 +181,10 @@ export default function AlunoPage() {
  ? "bg-emerald-500/15 text-emerald-400"
  : "bg-gray-500/15 text-gray-400"
  }`}>
- {enrollment.status === "ATIVO" ? "Em andamento" : enrollment.status === "CONCLUIDO" ? "Concluído" : "Pendente"}
+ {enrollment.status === "ATIVO" ? "Em andamento" : enrollment.status === "CONCLUIDO" ? "Concluído" : enrollment.status === "CANCELADO" ? "Acesso encerrado" : "Aguardando pagamento"}
  </span>
  <span className="text-brand-orange text-sm font-semibold group-hover:translate-x-1 transition-transform">
- Acessar →
+ {enrollment.status === "PENDENTE" ? "Concluir pagamento →" : "Acessar →"}
  </span>
  </div>
  </div>
