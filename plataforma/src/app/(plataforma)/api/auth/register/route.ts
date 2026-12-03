@@ -2,16 +2,26 @@ import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import prisma from "@/lib/prisma";
+import { consumirLimite, ipDoCliente } from "@/lib/seguranca";
 
 const registerSchema = z.object({
-  name: z.string().min(3, "Nome deve ter pelo menos 3 caracteres"),
-  email: z.string().email("Email inválido"),
-  password: z.string().min(6, "Senha deve ter pelo menos 6 caracteres"),
-  phone: z.string().optional(),
+  name: z.string().trim().min(3, "Nome deve ter pelo menos 3 caracteres").max(120, "Nome muito longo"),
+  email: z.string().trim().max(200).email("Email inválido"),
+  password: z
+    .string()
+    .min(8, "A senha precisa ter pelo menos 8 caracteres")
+    .max(100)
+    .regex(/[A-Za-z]/, "A senha precisa ter letras")
+    .regex(/\d/, "A senha precisa ter números"),
+  phone: z.string().max(20).optional(),
 });
 
 export async function POST(request: NextRequest) {
   try {
+    // Limite: 5 cadastros por IP a cada hora (evita criação de contas em massa)
+    if (!(await consumirLimite(`cadastro:${ipDoCliente(request.headers)}`, 5, 3600))) {
+      return NextResponse.json({ error: "Muitas tentativas. Tente novamente mais tarde." }, { status: 429 });
+    }
     const body = await request.json();
     const data = registerSchema.parse(body);
 
@@ -21,7 +31,7 @@ export async function POST(request: NextRequest) {
 
     if (existingUser) {
       return NextResponse.json(
-        { error: "Este email já está cadastrado" },
+        { error: "Este email já está cadastrado. Faça login ou recupere sua senha." },
         { status: 409 }
       );
     }
