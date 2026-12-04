@@ -38,6 +38,12 @@ function LoginForm() {
  return;
  }
 
+ // Pede ao navegador para salvar o login (Chrome/Edge/Android mostram "Salvar senha?").
+ try {
+ const PC = (window as unknown as { PasswordCredential?: new (d: { id: string; password: string; name?: string }) => Credential }).PasswordCredential;
+ if (PC && navigator.credentials?.store) await navigator.credentials.store(new PC({ id: email, password, name: email }));
+ } catch {}
+
  // Navegação completa para o proxy já receber o cookie de sessão
  const callbackUrl = searchParams.get("callbackUrl");
  const destino = callbackUrl && callbackUrl.startsWith("/") ? callbackUrl : "/aluno";
@@ -63,7 +69,7 @@ function LoginForm() {
  <p className="text-sm text-gray-400 mt-2">Acesse seus cursos, apostilas e certificado.</p>
  </div>
 
- <form onSubmit={handleSubmit} className="bg-brand-card border border-brand-border rounded-2xl p-6 sm:p-8 space-y-5">
+ <form autoComplete="on" onSubmit={handleSubmit} className="bg-brand-card border border-brand-border rounded-2xl p-6 sm:p-8 space-y-5">
  {registered && !error && (
  <div className="bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm rounded-lg px-4 py-3">
  Conta criada com sucesso! Entre com seu email e senha.
@@ -79,7 +85,10 @@ function LoginForm() {
  <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-1.5">Email</label>
  <input
  id="email"
+ name="email"
  type="email"
+ autoComplete="username"
+ inputMode="email"
  required
  value={email}
  onChange={(e) => setEmail(e.target.value)}
@@ -92,7 +101,9 @@ function LoginForm() {
  <label htmlFor="password" className="block text-sm font-medium text-gray-300 mb-1.5">Senha</label>
  <input
  id="password"
+ name="password"
  type="password"
+ autoComplete="current-password"
  required
  value={password}
  onChange={(e) => setPassword(e.target.value)}
@@ -100,6 +111,8 @@ function LoginForm() {
  placeholder="Sua senha"
  />
  </div>
+
+ <p className="text-xs text-gray-500 -mt-1">Seu acesso fica salvo neste aparelho por 30 dias. Use "Sair" em computadores compartilhados.</p>
 
  <button
  type="submit"
