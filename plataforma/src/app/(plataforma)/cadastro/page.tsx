@@ -79,6 +79,8 @@ function CadastroForm() {
  <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-1.5">Nome completo</label>
  <input
  id="name"
+ name="name"
+ autoComplete="name"
  type="text"
  required
  minLength={3}
@@ -93,6 +95,8 @@ function CadastroForm() {
  <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-1.5">Email</label>
  <input
  id="email"
+ name="email"
+ autoComplete="username"
  type="email"
  required
  value={email}
@@ -106,6 +110,8 @@ function CadastroForm() {
  <label htmlFor="phone" className="block text-sm font-medium text-gray-300 mb-1.5">Telefone / WhatsApp <span className="text-gray-500">(opcional)</span></label>
  <input
  id="phone"
+ name="phone"
+ autoComplete="tel"
  type="tel"
  value={phone}
  onChange={(e) => setPhone(e.target.value)}
@@ -118,6 +124,8 @@ function CadastroForm() {
  <label htmlFor="password" className="block text-sm font-medium text-gray-300 mb-1.5">Senha</label>
  <input
  id="password"
+ name="password"
+ autoComplete="new-password"
  type="password"
  required
  minLength={8}

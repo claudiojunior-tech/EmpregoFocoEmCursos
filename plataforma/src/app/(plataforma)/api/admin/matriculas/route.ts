@@ -44,6 +44,7 @@ const liberarSchema = z.object({
   telefone: z.string().trim().optional(),
   senha: z.string().optional(),
   slug: z.string().min(2, "Escolha o curso"),
+  cortesia: z.boolean().optional(), // acesso gratuito (equipe, revisão): não conta como venda
 });
 
 // POST: libera o curso para um aluno após o pagamento confirmado (WhatsApp/Pix).
@@ -100,9 +101,9 @@ export async function POST(request: NextRequest) {
       await prisma.payment.create({
         data: {
           enrollmentId: enrollment.id,
-          amount: course.price,
+          amount: body.cortesia ? 0 : course.price,
           status: "APROVADO",
-          provider: "whatsapp_pix_manual",
+          provider: body.cortesia ? "cortesia" : "whatsapp_pix_manual",
           paidAt: new Date(),
           webhookData: { liberadoPor: admin.user.email },
         },
