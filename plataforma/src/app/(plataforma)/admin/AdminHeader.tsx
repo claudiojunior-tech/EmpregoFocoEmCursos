@@ -11,6 +11,7 @@ export function AdminHeader() {
     { href: "/admin", label: "Liberar acesso e matrículas" },
     { href: "/admin/apostilas", label: "Apostilas (PDF)" },
     { href: "/admin/provas", label: "Provas e certificados" },
+    { href: "/admin/reembolsos", label: "Garantia 7 dias" },
   ];
   return (
     <header className="sticky top-0 z-40 bg-brand-dark/95 backdrop-blur-md border-b border-brand-border">
