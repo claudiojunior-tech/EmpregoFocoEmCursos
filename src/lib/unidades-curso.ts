@@ -1,0 +1,2408 @@
+// Divisão de cada apostila em unidades de estudo (páginas do PDF, começando em 1).
+// Gerado a partir do Sumário / cabeçalhos dos módulos das apostilas revisadas.
+// Módulos longos são divididos em partes de até ~12 páginas, para o estudo não ficar cansativo.
+// Se a apostila enviada tiver outro número de páginas, a plataforma divide em partes de ~8 páginas.
+export interface UnidadeEstudo {
+  titulo: string;
+  de: number;
+  ate: number;
+  tipo: "intro" | "modulo" | "encerramento";
+  horas?: string | null;
+}
+
+export const UNIDADES: Record<string, { paginas: number; unidades: UnidadeEstudo[] }> = {
+ "apontador-obras": {
+  "paginas": 82,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 8,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Introdução à Profissão de Apontador de Obras",
+    "de": 9,
+    "ate": 13,
+    "tipo": "modulo",
+    "horas": "5 horas"
+   },
+   {
+    "titulo": "Módulo 02 – A Construção Civil: Etapas, Serviços e Equipe da Obra",
+    "de": 14,
+    "ate": 18,
+    "tipo": "modulo",
+    "horas": "8 horas"
+   },
+   {
+    "titulo": "Módulo 03 – Ética, Postura e Comunicação no Canteiro de Obras",
+    "de": 19,
+    "ate": 23,
+    "tipo": "modulo",
+    "horas": "5 horas"
+   },
+   {
+    "titulo": "Módulo 04 – Matemática Aplicada à Obra",
+    "de": 24,
+    "ate": 28,
+    "tipo": "modulo",
+    "horas": "8 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Noções de Leitura e Interpretação de Projetos",
+    "de": 29,
+    "ate": 33,
+    "tipo": "modulo",
+    "horas": "7 horas"
+   },
+   {
+    "titulo": "Módulo 06 – Apontamento de Mão de Obra e Controle de Frequência",
+    "de": 34,
+    "ate": 38,
+    "tipo": "modulo",
+    "horas": "8 horas"
+   },
+   {
+    "titulo": "Módulo 07 – Noções de Legislação Trabalhista para o Apontador",
+    "de": 39,
+    "ate": 43,
+    "tipo": "modulo",
+    "horas": "6 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Controle de Materiais, Recebimento e Almoxarifado",
+    "de": 44,
+    "ate": 48,
+    "tipo": "modulo",
+    "horas": "8 horas"
+   },
+   {
+    "titulo": "Módulo 09 – Controle de Equipamentos, Máquinas e Ferramentas",
+    "de": 49,
+    "ate": 52,
+    "tipo": "modulo",
+    "horas": "5 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Medição de Serviços e Apropriação de Custos",
+    "de": 53,
+    "ate": 57,
+    "tipo": "modulo",
+    "horas": "8 horas"
+   },
+   {
+    "titulo": "Módulo 11 – Diário de Obra, Relatórios e Registros",
+    "de": 58,
+    "ate": 62,
+    "tipo": "modulo",
+    "horas": "6 horas"
+   },
+   {
+    "titulo": "Módulo 12 – Segurança do Trabalho na Construção Civil",
+    "de": 63,
+    "ate": 67,
+    "tipo": "modulo",
+    "horas": "8 horas"
+   },
+   {
+    "titulo": "Módulo 13 – Informática e Planilhas Aplicadas ao Apontamento",
+    "de": 68,
+    "ate": 72,
+    "tipo": "modulo",
+    "horas": "8 horas"
+   },
+   {
+    "titulo": "Módulo 14 – Meio Ambiente, Resíduos e Organização do Canteiro",
+    "de": 73,
+    "ate": 76,
+    "tipo": "modulo",
+    "horas": "4 horas"
+   },
+   {
+    "titulo": "Módulo 15 – Preparação para o Mercado de Trabalho",
+    "de": 77,
+    "ate": 81,
+    "tipo": "modulo",
+    "horas": "6 horas"
+   },
+   {
+    "titulo": "Considerações finais e referências",
+    "de": 82,
+    "ate": 82,
+    "tipo": "encerramento"
+   }
+  ]
+ },
+ "assistente-contabil": {
+  "paginas": 118,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 8,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Introdução à Contabilidade",
+    "de": 9,
+    "ate": 19,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Princípios e Fundamentos Contábeis",
+    "de": 20,
+    "ate": 29,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 03 – Plano de Contas e Lançamentos Contábeis",
+    "de": 30,
+    "ate": 39,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 04 – Escrituração Contábil",
+    "de": 40,
+    "ate": 50,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Rotinas do Departamento Contábil",
+    "de": 51,
+    "ate": 60,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 06 – Noções de Contabilidade Fiscal e Tributária",
+    "de": 61,
+    "ate": 73,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 07 – Contabilidade Aplicada à Folha de Pagamento",
+    "de": 74,
+    "ate": 82,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Demonstrações Contábeis",
+    "de": 83,
+    "ate": 92,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 09 – Excel e Sistemas Contábeis",
+    "de": 93,
+    "ate": 102,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Prática Profissional do Assistente Contábil",
+    "de": 103,
+    "ate": 115,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Considerações finais e referências",
+    "de": 116,
+    "ate": 118,
+    "tipo": "encerramento"
+   }
+  ]
+ },
+ "assistente-dp": {
+  "paginas": 82,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 8,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Introdução ao Departamento Pessoal",
+    "de": 9,
+    "ate": 13,
+    "tipo": "modulo",
+    "horas": "5 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Fundamentos da Legislação Trabalhista",
+    "de": 14,
+    "ate": 18,
+    "tipo": "modulo",
+    "horas": "5 horas"
+   },
+   {
+    "titulo": "Módulo 03 – Ética, Sigilo, LGPD e Atendimento ao Colaborador",
+    "de": 19,
+    "ate": 23,
+    "tipo": "modulo",
+    "horas": "5 horas"
+   },
+   {
+    "titulo": "Módulo 04 – Matemática e Planilhas Aplicadas ao DP",
+    "de": 24,
+    "ate": 28,
+    "tipo": "modulo",
+    "horas": "8 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Admissão de Funcionários",
+    "de": 29,
+    "ate": 34,
+    "tipo": "modulo",
+    "horas": "8 horas"
+   },
+   {
+    "titulo": "Módulo 06 – Contratos de Trabalho e Alterações Contratuais",
+    "de": 35,
+    "ate": 39,
+    "tipo": "modulo",
+    "horas": "6 horas"
+   },
+   {
+    "titulo": "Módulo 07 – eSocial, DCTFWeb e FGTS Digital",
+    "de": 40,
+    "ate": 44,
+    "tipo": "modulo",
+    "horas": "7 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Jornada de Trabalho e Controle de Ponto",
+    "de": 45,
+    "ate": 49,
+    "tipo": "modulo",
+    "horas": "8 horas"
+   },
+   {
+    "titulo": "Módulo 09 – Folha de Pagamento: Salário e Proventos",
+    "de": 50,
+    "ate": 53,
+    "tipo": "modulo",
+    "horas": "8 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Descontos, Encargos e Tributos sobre a Folha",
+    "de": 54,
+    "ate": 58,
+    "tipo": "modulo",
+    "horas": "8 horas"
+   },
+   {
+    "titulo": "Módulo 11 – Férias",
+    "de": 59,
+    "ate": 62,
+    "tipo": "modulo",
+    "horas": "6 horas"
+   },
+   {
+    "titulo": "Módulo 12 – 13º Salário e Benefícios",
+    "de": 63,
+    "ate": 66,
+    "tipo": "modulo",
+    "horas": "6 horas"
+   },
+   {
+    "titulo": "Módulo 13 – Afastamentos, Licenças e Estabilidades",
+    "de": 67,
+    "ate": 71,
+    "tipo": "modulo",
+    "horas": "6 horas"
+   },
+   {
+    "titulo": "Módulo 14 – Rescisão do Contrato de Trabalho",
+    "de": 72,
+    "ate": 76,
+    "tipo": "modulo",
+    "horas": "8 horas"
+   },
+   {
+    "titulo": "Módulo 15 – Rotinas do DP, Saúde e Segurança e Mercado de Trabalho",
+    "de": 77,
+    "ate": 81,
+    "tipo": "modulo",
+    "horas": "6 horas"
+   },
+   {
+    "titulo": "Considerações finais e referências",
+    "de": 82,
+    "ate": 82,
+    "tipo": "encerramento"
+   }
+  ]
+ },
+ "assistente-financeiro": {
+  "paginas": 87,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 5,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Fundamentos e organização financeira",
+    "de": 6,
+    "ate": 14,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Matemática financeira aplicada",
+    "de": 15,
+    "ate": 21,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 03 – Contas a pagar",
+    "de": 22,
+    "ate": 29,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 04 – Contas a receber e cobrança",
+    "de": 30,
+    "ate": 36,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Fluxo de caixa",
+    "de": 37,
+    "ate": 44,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 06 – Conciliação bancária",
+    "de": 45,
+    "ate": 52,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 07 – Documentos e controles",
+    "de": 53,
+    "ate": 60,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Excel aplicado ao financeiro",
+    "de": 61,
+    "ate": 68,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 09 – Orçamento e indicadores",
+    "de": 69,
+    "ate": 76,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Simulações e rotina profissional",
+    "de": 77,
+    "ate": 87,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   }
+  ]
+ },
+ "assistente-rh": {
+  "paginas": 67,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 8,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Fundamentos da Gestão de Pessoas",
+    "de": 9,
+    "ate": 14,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Comunicação, Ética e LGPD no RH",
+    "de": 15,
+    "ate": 20,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 03 – Recrutamento",
+    "de": 21,
+    "ate": 26,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 04 – Seleção e Entrevistas",
+    "de": 27,
+    "ate": 32,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Admissão e Contratos de Trabalho",
+    "de": 33,
+    "ate": 38,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 06 – Legislação Trabalhista e Jornada de Trabalho",
+    "de": 39,
+    "ate": 44,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 07 – Departamento Pessoal e Controle de Ponto",
+    "de": 45,
+    "ate": 50,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Folha de Pagamento, Encargos e Benefícios",
+    "de": 51,
+    "ate": 55,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 09 – Férias, 13º Salário, Afastamentos e Rescisão",
+    "de": 56,
+    "ate": 60,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Treinamento, Desempenho, Indicadores e Rotina Profissional",
+    "de": 61,
+    "ate": 66,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Considerações finais e referências",
+    "de": 67,
+    "ate": 67,
+    "tipo": "encerramento"
+   }
+  ]
+ },
+ "atendimento-cliente": {
+  "paginas": 57,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 6,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Fundamentos do Atendimento de Excelência",
+    "de": 7,
+    "ate": 9,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 02 – Perfil, Necessidades e Comportamento do Cliente",
+    "de": 10,
+    "ate": 12,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 03 – Comunicação Profissional e Linguagem Positiva",
+    "de": 13,
+    "ate": 15,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 04 – Escuta Ativa, Empatia e Inteligência Emocional",
+    "de": 16,
+    "ate": 18,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 05 – Atendimento Presencial",
+    "de": 19,
+    "ate": 21,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 06 – Telefone, WhatsApp, Chat, E-mail e Redes Sociais",
+    "de": 22,
+    "ate": 24,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 07 – Experiência e Jornada do Cliente",
+    "de": 25,
+    "ate": 27,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 08 – Reclamações, Conflitos e Clientes Difíceis",
+    "de": 28,
+    "ate": 30,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 09 – Solução de Problemas e Tomada de Decisão",
+    "de": 31,
+    "ate": 33,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 10 – Vendas, Fidelização e Pós-venda",
+    "de": 34,
+    "ate": 36,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 11 – Qualidade, Indicadores e Melhoria Contínua",
+    "de": 37,
+    "ate": 39,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 12 – Ética, Privacidade, LGPD e Atendimento Inclusivo",
+    "de": 40,
+    "ate": 42,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 13 – Rotinas, Scripts e Padronização",
+    "de": 43,
+    "ate": 45,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 14 – Prática Profissional e Estudos de Caso",
+    "de": 46,
+    "ate": 57,
+    "tipo": "modulo"
+   }
+  ]
+ },
+ "auxiliar-administrativo": {
+  "paginas": 39,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 6,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – A profissão de Auxiliar Administrativo",
+    "de": 7,
+    "ate": 7,
+    "tipo": "modulo",
+    "horas": "3 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Estrutura da empresa e relacionamento entre setores",
+    "de": 8,
+    "ate": 8,
+    "tipo": "modulo",
+    "horas": "3 horas"
+   },
+   {
+    "titulo": "Módulo 03 – Organização da rotina e gestão de prioridades",
+    "de": 9,
+    "ate": 10,
+    "tipo": "modulo",
+    "horas": "4 horas"
+   },
+   {
+    "titulo": "Módulo 04 – Documentos, protocolo, arquivo e correspondências",
+    "de": 11,
+    "ate": 12,
+    "tipo": "modulo",
+    "horas": "4 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Atendimento ao público, clientes e fornecedores",
+    "de": 13,
+    "ate": 14,
+    "tipo": "modulo",
+    "horas": "3 horas"
+   },
+   {
+    "titulo": "Módulo 06 – Comunicação empresarial na rotina administrativa",
+    "de": 15,
+    "ate": 16,
+    "tipo": "modulo",
+    "horas": "3 horas"
+   },
+   {
+    "titulo": "Módulo 07 – Agenda, reuniões, compromissos e apoio à gestão",
+    "de": 17,
+    "ate": 18,
+    "tipo": "modulo",
+    "horas": "2 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Rotinas financeiras administrativas",
+    "de": 19,
+    "ate": 20,
+    "tipo": "modulo",
+    "horas": "3 horas"
+   },
+   {
+    "titulo": "Módulo 09 – Compras, cotações e relacionamento com fornecedores",
+    "de": 21,
+    "ate": 22,
+    "tipo": "modulo",
+    "horas": "3 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Estoque, materiais e patrimônio",
+    "de": 23,
+    "ate": 24,
+    "tipo": "modulo",
+    "horas": "3 horas"
+   },
+   {
+    "titulo": "Módulo 11 – Cadastros e atualização de informações",
+    "de": 25,
+    "ate": 25,
+    "tipo": "modulo",
+    "horas": "2 horas"
+   },
+   {
+    "titulo": "Módulo 12 – Apoio ao RH e Departamento Pessoal",
+    "de": 26,
+    "ate": 27,
+    "tipo": "modulo",
+    "horas": "3 horas"
+   },
+   {
+    "titulo": "Módulo 13 – Ética, sigilo, proteção de informações e postura",
+    "de": 28,
+    "ate": 29,
+    "tipo": "modulo",
+    "horas": "3 horas"
+   },
+   {
+    "titulo": "Módulo 14 – Resolução de problemas, conflitos e imprevistos",
+    "de": 30,
+    "ate": 30,
+    "tipo": "modulo",
+    "horas": "3 horas"
+   },
+   {
+    "titulo": "Módulo 15 – Qualidade, produtividade e melhoria das rotinas",
+    "de": 31,
+    "ate": 31,
+    "tipo": "modulo",
+    "horas": "2 horas"
+   },
+   {
+    "titulo": "Módulo 16 – Simulações completas da função",
+    "de": 32,
+    "ate": 33,
+    "tipo": "modulo",
+    "horas": "4 horas"
+   },
+   {
+    "titulo": "Módulo 17 – Preparação para atuar na função e revisão final",
+    "de": 34,
+    "ate": 35,
+    "tipo": "modulo",
+    "horas": "2 horas"
+   },
+   {
+    "titulo": "Caderno de casos práticos e revisão geral",
+    "de": 36,
+    "ate": 39,
+    "tipo": "encerramento"
+   }
+  ]
+ },
+ "auxiliar-ecommerce": {
+  "paginas": 135,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 11,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Fundamentos do Comércio Eletrônico",
+    "de": 12,
+    "ate": 22,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Plataformas de E-commerce e Marketplaces",
+    "de": 23,
+    "ate": 33,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 03 – Cadastro de Produtos, Catálogos e Anúncios",
+    "de": 34,
+    "ate": 44,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 04 – Atendimento Digital, Vendas e Negociação",
+    "de": 45,
+    "ate": 56,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Gerenciamento de Pedidos e Sistemas ERP",
+    "de": 57,
+    "ate": 66,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 06 – Controle de Estoque, Logística e Expedição",
+    "de": 67,
+    "ate": 77,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 07 – Marketing Digital e Estratégias de Vendas On-line",
+    "de": 78,
+    "ate": 87,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Inteligência Artificial e Ferramentas Digitais Aplicadas ao E-commerce",
+    "de": 88,
+    "ate": 97,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 09 – Excel, Precificação e Indicadores de Desempenho",
+    "de": 98,
+    "ate": 109,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Legislação, Segurança Digital e Prática Profissional + Projeto Prático Final (parte 1 de 2)",
+    "de": 110,
+    "ate": 121,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 10 – Legislação, Segurança Digital e Prática Profissional + Projeto Prático Final (parte 2 de 2)",
+    "de": 122,
+    "ate": 132,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Considerações finais e referências",
+    "de": 133,
+    "ate": 135,
+    "tipo": "encerramento"
+   }
+  ]
+ },
+ "auxiliar-farmacia": {
+  "paginas": 86,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 8,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Introdução à Profissão de Auxiliar de Farmácia",
+    "de": 9,
+    "ate": 17,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Noções de Anatomia e Fisiologia Humana",
+    "de": 18,
+    "ate": 24,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 03 – Introdução à Farmacologia",
+    "de": 25,
+    "ate": 31,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 04 – Classificação e Identificação de Medicamentos",
+    "de": 32,
+    "ate": 39,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Atendimento ao Cliente em Farmácias",
+    "de": 40,
+    "ate": 46,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 06 – Organização e Armazenamento de Medicamentos",
+    "de": 47,
+    "ate": 53,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 07 – Controle de Estoque e Rotinas Administrativas",
+    "de": 54,
+    "ate": 60,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Legislação Farmacêutica e Vigilância Sanitária",
+    "de": 61,
+    "ate": 68,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 09 – Biossegurança e Segurança no Ambiente Farmacêutico",
+    "de": 69,
+    "ate": 76,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Prática Profissional do Auxiliar de Farmácia",
+    "de": 77,
+    "ate": 84,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Considerações finais e referências",
+    "de": 85,
+    "ate": 86,
+    "tipo": "encerramento"
+   }
+  ]
+ },
+ "auxiliar-logistica": {
+  "paginas": 74,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 6,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Introdução à Logística e Cadeia de Suprimentos",
+    "de": 7,
+    "ate": 10,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 02 – Processos e Fluxos Logísticos",
+    "de": 11,
+    "ate": 15,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 03 – Recebimento e Conferência",
+    "de": 16,
+    "ate": 19,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 04 – Gestão e Controle de Estoques",
+    "de": 20,
+    "ate": 24,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 05 – Inventário",
+    "de": 25,
+    "ate": 28,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 06 – Armazenagem e Endereçamento",
+    "de": 29,
+    "ate": 32,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 07 – Movimentação de Materiais e Segurança",
+    "de": 33,
+    "ate": 36,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 08 – Picking, Packing e Expedição",
+    "de": 37,
+    "ate": 40,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 09 – Transporte e Distribuição",
+    "de": 41,
+    "ate": 44,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 10 – Documentos e Registros",
+    "de": 45,
+    "ate": 48,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 11 – Sistemas e Tecnologia",
+    "de": 49,
+    "ate": 52,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 12 – Logística Reversa e Sustentabilidade",
+    "de": 53,
+    "ate": 56,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 13 – Indicadores, Qualidade e Melhoria Contínua",
+    "de": 57,
+    "ate": 60,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 14 – Comunicação, Ética e Empregabilidade",
+    "de": 61,
+    "ate": 74,
+    "tipo": "modulo"
+   }
+  ]
+ },
+ "cuidador-idosos": {
+  "paginas": 37,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 5,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Introdução à profissão de cuidador",
+    "de": 6,
+    "ate": 8,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 02 – Envelhecimento e necessidades da pessoa idosa",
+    "de": 9,
+    "ate": 11,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 03 – Ética, direitos e cuidado humanizado",
+    "de": 12,
+    "ate": 14,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 04 – Higiene, banho e cuidados com a pele",
+    "de": 15,
+    "ate": 17,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 05 – Alimentação, hidratação e nutrição",
+    "de": 18,
+    "ate": 20,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 06 – Mobilidade, posicionamento e prevenção de quedas",
+    "de": 21,
+    "ate": 23,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 07 – Condições de saúde comuns na velhice",
+    "de": 24,
+    "ate": 26,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 08 – Medicamentos e acompanhamento da saúde",
+    "de": 27,
+    "ate": 29,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 09 – Primeiros socorros e emergências",
+    "de": 30,
+    "ate": 32,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 10 – Saúde emocional e comunicação",
+    "de": 33,
+    "ate": 34,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 11 – Cuidados domiciliares, rotina e registros",
+    "de": 35,
+    "ate": 37,
+    "tipo": "modulo"
+   }
+  ]
+ },
+ "excel": {
+  "paginas": 113,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 8,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Introdução ao Microsoft Excel",
+    "de": 9,
+    "ate": 19,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Formatação e Organização de Planilhas",
+    "de": 20,
+    "ate": 30,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 03 – Cálculos e Fórmulas Básicas",
+    "de": 31,
+    "ate": 40,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 04 – Funções Essenciais do Excel",
+    "de": 41,
+    "ate": 50,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Organização e Tratamento de Dados",
+    "de": 51,
+    "ate": 60,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 06 – Funções Intermediárias",
+    "de": 61,
+    "ate": 71,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 07 – Gráficos e Apresentação de Dados",
+    "de": 72,
+    "ate": 82,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Tabelas e Tabelas Dinâmicas",
+    "de": 83,
+    "ate": 92,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 09 – Excel Aplicado ao Mercado de Trabalho",
+    "de": 93,
+    "ate": 102,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Projeto Prático de Excel",
+    "de": 103,
+    "ate": 111,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Considerações finais e referências",
+    "de": 112,
+    "ate": 113,
+    "tipo": "encerramento"
+   }
+  ]
+ },
+ "garcom": {
+  "paginas": 167,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 14,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Introdução à profissão de garçom",
+    "de": 15,
+    "ate": 28,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Atendimento ao cliente, comunicação e inteligência emocional",
+    "de": 29,
+    "ate": 40,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 03 – Organização do salão, mise en place e montagem de mesas",
+    "de": 41,
+    "ate": 54,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 04 – Técnicas de serviço de alimentos e utilização de bandejas",
+    "de": 55,
+    "ate": 67,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Cardápios, gastronomia e conhecimento de alimentos",
+    "de": 68,
+    "ate": 79,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 06 – Serviço de bebidas, cafés e noções de vinhos",
+    "de": 80,
+    "ate": 91,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 07 – Higiene, segurança alimentar e prevenção de acidentes",
+    "de": 92,
+    "ate": 103,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Técnicas de vendas, comandas, sistemas e fechamento de contas (parte 1 de 2)",
+    "de": 104,
+    "ate": 111,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 08 – Técnicas de vendas, comandas, sistemas e fechamento de contas (parte 2 de 2)",
+    "de": 112,
+    "ate": 118,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 09 – Etiqueta profissional, hotelaria, buffets e eventos",
+    "de": 119,
+    "ate": 129,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Rotina profissional, legislação e preparação para o mercado de trabalho (com Projeto Prático Final) (parte 1 de 3)",
+    "de": 130,
+    "ate": 141,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 10 – Rotina profissional, legislação e preparação para o mercado de trabalho (com Projeto Prático Final) (parte 2 de 3)",
+    "de": 142,
+    "ate": 153,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 10 – Rotina profissional, legislação e preparação para o mercado de trabalho (com Projeto Prático Final) (parte 3 de 3)",
+    "de": 154,
+    "ate": 164,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Considerações finais e referências",
+    "de": 165,
+    "ate": 167,
+    "tipo": "encerramento"
+   }
+  ]
+ },
+ "manobrista": {
+  "paginas": 161,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 12,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Introdução à profissão de manobrista e controlador de estacionamento",
+    "de": 13,
+    "ate": 25,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Atendimento ao cliente, comunicação e inteligência emocional (parte 1 de 2)",
+    "de": 26,
+    "ate": 33,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 02 – Atendimento ao cliente, comunicação e inteligência emocional (parte 2 de 2)",
+    "de": 34,
+    "ate": 41,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 03 – Conhecimentos automotivos e identificação de veículos",
+    "de": 42,
+    "ate": 54,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 04 – Veículos manuais, automáticos, híbridos e elétricos",
+    "de": 55,
+    "ate": 66,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Técnicas de manobra, estacionamento e direção defensiva",
+    "de": 67,
+    "ate": 79,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 06 – Recebimento, vistoria, controle de chaves e entrega de veículos",
+    "de": 80,
+    "ate": 92,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 07 – Controle operacional de estacionamentos, sistemas e tecnologia",
+    "de": 93,
+    "ate": 104,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Operação de caixa, cobranças, tickets e controles financeiros",
+    "de": 105,
+    "ate": 116,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 09 – Segurança, prevenção de acidentes, legislação e responsabilidade profissional",
+    "de": 117,
+    "ate": 129,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Rotina profissional, inteligência artificial e preparação para o mercado de trabalho (parte 1 de 3)",
+    "de": 130,
+    "ate": 139,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 10 – Rotina profissional, inteligência artificial e preparação para o mercado de trabalho (parte 2 de 3)",
+    "de": 140,
+    "ate": 149,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 10 – Rotina profissional, inteligência artificial e preparação para o mercado de trabalho (parte 3 de 3)",
+    "de": 150,
+    "ate": 159,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Considerações finais e referências",
+    "de": 160,
+    "ate": 161,
+    "tipo": "encerramento"
+   }
+  ]
+ },
+ "operador-caixa": {
+  "paginas": 56,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 7,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Profissão e ambiente de trabalho",
+    "de": 8,
+    "ate": 11,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 02 – Atendimento ao cliente",
+    "de": 12,
+    "ate": 16,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 03 – Matemática comercial aplicada",
+    "de": 17,
+    "ate": 22,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 04 – Equipamentos, PDV e registro de vendas",
+    "de": 23,
+    "ate": 27,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 05 – Meios de pagamento",
+    "de": 28,
+    "ate": 31,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 06 – Abertura, sangria, suprimento e fechamento",
+    "de": 32,
+    "ate": 36,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 07 – Fiscal, documentos e noções de defesa do consumidor",
+    "de": 37,
+    "ate": 40,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 08 – Prevenção de perdas, fraudes e segurança",
+    "de": 41,
+    "ate": 44,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 09 – Ética, dados e trabalho em equipe",
+    "de": 45,
+    "ate": 48,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 10 – Empregabilidade e prática profissional",
+    "de": 49,
+    "ate": 56,
+    "tipo": "modulo"
+   }
+  ]
+ },
+ "porteiro": {
+  "paginas": 51,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 6,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Profissão e responsabilidades",
+    "de": 7,
+    "ate": 10,
+    "tipo": "modulo",
+    "horas": "6 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Ética e postura profissional",
+    "de": 11,
+    "ate": 13,
+    "tipo": "modulo",
+    "horas": "6 horas"
+   },
+   {
+    "titulo": "Módulo 03 – Comunicação e atendimento",
+    "de": 14,
+    "ate": 16,
+    "tipo": "modulo",
+    "horas": "7 horas"
+   },
+   {
+    "titulo": "Módulo 04 – Controle de acesso de pessoas",
+    "de": 17,
+    "ate": 19,
+    "tipo": "modulo",
+    "horas": "8 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Controle de veículos",
+    "de": 20,
+    "ate": 22,
+    "tipo": "modulo",
+    "horas": "7 horas"
+   },
+   {
+    "titulo": "Módulo 06 – Encomendas e correspondências",
+    "de": 23,
+    "ate": 24,
+    "tipo": "modulo",
+    "horas": "6 horas"
+   },
+   {
+    "titulo": "Módulo 07 – Registros e passagem de turno",
+    "de": 25,
+    "ate": 27,
+    "tipo": "modulo",
+    "horas": "7 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Equipamentos de portaria",
+    "de": 28,
+    "ate": 30,
+    "tipo": "modulo",
+    "horas": "7 horas"
+   },
+   {
+    "titulo": "Módulo 09 – Prevenção e percepção de riscos",
+    "de": 31,
+    "ate": 33,
+    "tipo": "modulo",
+    "horas": "7 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Emergências e evacuação",
+    "de": 34,
+    "ate": 36,
+    "tipo": "modulo",
+    "horas": "8 horas"
+   },
+   {
+    "titulo": "Módulo 11 – Noções de primeiros socorros",
+    "de": 37,
+    "ate": 39,
+    "tipo": "modulo",
+    "horas": "7 horas"
+   },
+   {
+    "titulo": "Módulo 12 – Proteção de dados e LGPD",
+    "de": 40,
+    "ate": 42,
+    "tipo": "modulo",
+    "horas": "6 horas"
+   },
+   {
+    "titulo": "Módulo 13 – Rotinas em condomínios e empresas",
+    "de": 43,
+    "ate": 45,
+    "tipo": "modulo",
+    "horas": "7 horas"
+   },
+   {
+    "titulo": "Módulo 14 – Situações difíceis e resolução de conflitos",
+    "de": 46,
+    "ate": 47,
+    "tipo": "modulo",
+    "horas": "6 horas"
+   },
+   {
+    "titulo": "Módulo 15 – Empregabilidade e prática integrada",
+    "de": 48,
+    "ate": 51,
+    "tipo": "modulo",
+    "horas": "5 horas"
+   }
+  ]
+ },
+ "recepcionista": {
+  "paginas": 91,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 8,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Introdução à Profissão de Recepcionista",
+    "de": 9,
+    "ate": 14,
+    "tipo": "modulo",
+    "horas": "5 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Ética, Postura e Apresentação Profissional",
+    "de": 15,
+    "ate": 19,
+    "tipo": "modulo",
+    "horas": "6 horas"
+   },
+   {
+    "titulo": "Módulo 03 – Atendimento ao Público e Excelência no Atendimento",
+    "de": 20,
+    "ate": 25,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 04 – Comunicação Verbal, Escrita e Corporal",
+    "de": 26,
+    "ate": 32,
+    "tipo": "modulo",
+    "horas": "8 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Atendimento Telefônico e Comunicação Digital",
+    "de": 33,
+    "ate": 38,
+    "tipo": "modulo",
+    "horas": "8 horas"
+   },
+   {
+    "titulo": "Módulo 06 – Técnicas de Recepção e Acolhimento de Visitantes",
+    "de": 39,
+    "ate": 43,
+    "tipo": "modulo",
+    "horas": "8 horas"
+   },
+   {
+    "titulo": "Módulo 07 – Organização de Agendas e Compromissos",
+    "de": 44,
+    "ate": 48,
+    "tipo": "modulo",
+    "horas": "7 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Rotinas Administrativas e Organização de Documentos",
+    "de": 49,
+    "ate": 54,
+    "tipo": "modulo",
+    "horas": "8 horas"
+   },
+   {
+    "titulo": "Módulo 09 – Informática Aplicada à Recepção",
+    "de": 55,
+    "ate": 59,
+    "tipo": "modulo",
+    "horas": "8 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Atendimento Humanizado, Inclusão e Acessibilidade",
+    "de": 60,
+    "ate": 65,
+    "tipo": "modulo",
+    "horas": "6 horas"
+   },
+   {
+    "titulo": "Módulo 11 – Gestão de Conflitos e Situações Difíceis",
+    "de": 66,
+    "ate": 70,
+    "tipo": "modulo",
+    "horas": "6 horas"
+   },
+   {
+    "titulo": "Módulo 12 – Recepção em Empresas, Clínicas, Hotéis e Consultórios",
+    "de": 71,
+    "ate": 75,
+    "tipo": "modulo",
+    "horas": "8 horas"
+   },
+   {
+    "titulo": "Módulo 13 – LGPD, Sigilo e Proteção de Informações",
+    "de": 76,
+    "ate": 80,
+    "tipo": "modulo",
+    "horas": "5 horas"
+   },
+   {
+    "titulo": "Módulo 14 – Organização do Ambiente e Produtividade",
+    "de": 81,
+    "ate": 85,
+    "tipo": "modulo",
+    "horas": "4 horas"
+   },
+   {
+    "titulo": "Módulo 15 – Preparação para o Mercado de Trabalho",
+    "de": 86,
+    "ate": 90,
+    "tipo": "modulo",
+    "horas": "3 horas"
+   },
+   {
+    "titulo": "Considerações finais e referências",
+    "de": 91,
+    "ate": 91,
+    "tipo": "encerramento"
+   }
+  ]
+ },
+ "recrutamento-selecao": {
+  "paginas": 77,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 7,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Fundamentos do Recrutamento e Seleção",
+    "de": 8,
+    "ate": 12,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 02 – Planejamento e alinhamento da vaga",
+    "de": 13,
+    "ate": 17,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 03 – Atração de talentos e divulgação",
+    "de": 18,
+    "ate": 22,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 04 – Triagem estratégica de currículos",
+    "de": 23,
+    "ate": 31,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 05 – Entrevistas: preparação e condução",
+    "de": 32,
+    "ate": 35,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 06 – Entrevista por competências e STAR",
+    "de": 36,
+    "ate": 39,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 07 – Avaliação técnica e ferramentas de seleção",
+    "de": 40,
+    "ate": 43,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 08 – DISC aplicado ao processo seletivo",
+    "de": 44,
+    "ate": 47,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 09 – Diversidade, inclusão, vieses e acessibilidade",
+    "de": 48,
+    "ate": 51,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 10 – Ética, LGPD e tratamento de dados",
+    "de": 52,
+    "ate": 55,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 11 – Parecer profissional e decisão",
+    "de": 56,
+    "ate": 59,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 12 – Feedback, proposta e experiência do candidato",
+    "de": 60,
+    "ate": 62,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 13 – Indicadores e melhoria contínua",
+    "de": 63,
+    "ate": 66,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 14 – Recrutamento para diferentes níveis",
+    "de": 67,
+    "ate": 69,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 15 – Projeto prático de R&S",
+    "de": 70,
+    "ate": 77,
+    "tipo": "modulo"
+   }
+  ]
+ },
+ "secretaria": {
+  "paginas": 53,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 8,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – A Profissão de Secretária: Perfil, Atribuições e Ética",
+    "de": 9,
+    "ate": 13,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Comunicação Profissional e Atendimento ao Público",
+    "de": 14,
+    "ate": 18,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 03 – Redação Empresarial e Correspondências",
+    "de": 19,
+    "ate": 23,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 04 – Língua Portuguesa Aplicada ao Secretariado",
+    "de": 24,
+    "ate": 28,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Gestão de Agenda, Tempo e Prioridades",
+    "de": 29,
+    "ate": 32,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 06 – Organização de Reuniões, Eventos e Viagens",
+    "de": 33,
+    "ate": 36,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 07 – Arquivo, Gestão de Documentos e Proteção de Dados",
+    "de": 37,
+    "ate": 40,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Rotinas Administrativas e Noções Financeiras",
+    "de": 41,
+    "ate": 44,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 09 – Informática e Ferramentas Digitais para Secretaria",
+    "de": 45,
+    "ate": 48,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Etiqueta, Imagem Profissional e Carreira",
+    "de": 49,
+    "ate": 52,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Considerações finais e referências",
+    "de": 53,
+    "ate": 53,
+    "tipo": "encerramento"
+   }
+  ]
+ },
+ "suporte-ti": {
+  "paginas": 217,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 13,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Fundamentos de Tecnologia da Informação e Suporte Técnico",
+    "de": 14,
+    "ate": 25,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Hardware, Componentes e Manutenção de Computadores (parte 1 de 2)",
+    "de": 26,
+    "ate": 33,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 02 – Hardware, Componentes e Manutenção de Computadores (parte 2 de 2)",
+    "de": 34,
+    "ate": 40,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 03 – Sistemas Operacionais, Windows e Instalação de Softwares (parte 1 de 2)",
+    "de": 41,
+    "ate": 48,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 03 – Sistemas Operacionais, Windows e Instalação de Softwares (parte 2 de 2)",
+    "de": 49,
+    "ate": 55,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 04 – Redes de Computadores, Internet e Conectividade",
+    "de": 56,
+    "ate": 69,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Help Desk, Service Desk, ITIL e Gerenciamento de Chamados",
+    "de": 70,
+    "ate": 83,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 06 – Suporte Remoto, Ferramentas Corporativas e Atendimento ao Usuário",
+    "de": 84,
+    "ate": 97,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 07 – Segurança da Informação, Backup e Proteção de Dados",
+    "de": 98,
+    "ate": 109,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Diagnóstico e Resolução de Problemas Técnicos (parte 1 de 3)",
+    "de": 110,
+    "ate": 118,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 08 – Diagnóstico e Resolução de Problemas Técnicos (parte 2 de 3)",
+    "de": 119,
+    "ate": 127,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 08 – Diagnóstico e Resolução de Problemas Técnicos (parte 3 de 3)",
+    "de": 128,
+    "ate": 135,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 09 – Inteligência Artificial, Excel e Produtividade Aplicados ao Suporte Técnico",
+    "de": 136,
+    "ate": 148,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Infraestrutura Corporativa, Rotina Profissional e Preparação para o Mercado de Trabalho (inclui Projeto Prático Final) (parte 1 de 6)",
+    "de": 149,
+    "ate": 159,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 10 – Infraestrutura Corporativa, Rotina Profissional e Preparação para o Mercado de Trabalho (inclui Projeto Prático Final) (parte 2 de 6)",
+    "de": 160,
+    "ate": 170,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 10 – Infraestrutura Corporativa, Rotina Profissional e Preparação para o Mercado de Trabalho (inclui Projeto Prático Final) (parte 3 de 6)",
+    "de": 171,
+    "ate": 181,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 10 – Infraestrutura Corporativa, Rotina Profissional e Preparação para o Mercado de Trabalho (inclui Projeto Prático Final) (parte 4 de 6)",
+    "de": 182,
+    "ate": 192,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 10 – Infraestrutura Corporativa, Rotina Profissional e Preparação para o Mercado de Trabalho (inclui Projeto Prático Final) (parte 5 de 6)",
+    "de": 193,
+    "ate": 203,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 10 – Infraestrutura Corporativa, Rotina Profissional e Preparação para o Mercado de Trabalho (inclui Projeto Prático Final) (parte 6 de 6)",
+    "de": 204,
+    "ate": 214,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Considerações finais e referências",
+    "de": 215,
+    "ate": 217,
+    "tipo": "encerramento"
+   }
+  ]
+ },
+ "teste-disc": {
+  "paginas": 104,
+  "unidades": [
+   {
+    "titulo": "Apresentação e objetivos da formação",
+    "de": 1,
+    "ate": 7,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Sobre a Análise DISC, sua história e aplicações",
+    "de": 8,
+    "ate": 12,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Os fatores DISC: Dominância, Influência, Estabilidade e Conformidade",
+    "de": 13,
+    "ate": 25,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Leitura dos gráficos Natural e Ajustado",
+    "de": 26,
+    "ate": 35,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Tipos de perfis, fatores altos e baixos e aplicação da análise",
+    "de": 36,
+    "ate": 42,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Competências, descrição de cargo, motivadores e gerenciamento de perfis",
+    "de": 43,
+    "ate": 54,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo A – Fundamentos revisados, ética e LGPD",
+    "de": 55,
+    "ate": 58,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo B – Comunicação e adaptação por perfil",
+    "de": 59,
+    "ate": 61,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo C – Perfis combinados e perfis especiais",
+    "de": 62,
+    "ate": 64,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo D – DISC no recrutamento e seleção",
+    "de": 65,
+    "ate": 69,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo E – Liderança, equipes e conflitos",
+    "de": 70,
+    "ate": 72,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo F – Leitura de gráficos e estudos de caso",
+    "de": 73,
+    "ate": 76,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo G – Projeto final: parecer comportamental",
+    "de": 77,
+    "ate": 78,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo H – Revisão, simulado e glossário (parte 1 de 3)",
+    "de": 79,
+    "ate": 87,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo H – Revisão, simulado e glossário (parte 2 de 3)",
+    "de": 88,
+    "ate": 96,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo H – Revisão, simulado e glossário (parte 3 de 3)",
+    "de": 97,
+    "ate": 104,
+    "tipo": "modulo"
+   }
+  ]
+ },
+ "vendedor": {
+  "paginas": 152,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 11,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Introdução à profissão de vendedor(a)",
+    "de": 12,
+    "ate": 23,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Comunicação, atendimento e inteligência emocional",
+    "de": 24,
+    "ate": 35,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 03 – Comportamento do consumidor e psicologia das vendas",
+    "de": 36,
+    "ate": 44,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 04 – Técnicas de vendas e prospecção de clientes",
+    "de": 45,
+    "ate": 56,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Negociação, objeções e fechamento de vendas",
+    "de": 57,
+    "ate": 69,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 06 – Vendas digitais, WhatsApp Business e redes sociais",
+    "de": 70,
+    "ate": 81,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 07 – Rotinas comerciais, sistemas CRM e organização de clientes",
+    "de": 82,
+    "ate": 91,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Metas, comissões, indicadores e Excel aplicado às vendas",
+    "de": 92,
+    "ate": 103,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 09 – Inteligência artificial, marketing e produtividade em vendas",
+    "de": 104,
+    "ate": 114,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Pós-venda, fidelização, legislação e prática profissional (inclui o projeto prático final) (parte 1 de 3)",
+    "de": 115,
+    "ate": 126,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 10 – Pós-venda, fidelização, legislação e prática profissional (inclui o projeto prático final) (parte 2 de 3)",
+    "de": 127,
+    "ate": 138,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Módulo 10 – Pós-venda, fidelização, legislação e prática profissional (inclui o projeto prático final) (parte 3 de 3)",
+    "de": 139,
+    "ate": 149,
+    "tipo": "modulo"
+   },
+   {
+    "titulo": "Considerações finais e referências",
+    "de": 150,
+    "ate": 152,
+    "tipo": "encerramento"
+   }
+  ]
+ },
+ "vigia": {
+  "paginas": 82,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 8,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Introdução à Segurança Patrimonial",
+    "de": 9,
+    "ate": 15,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Legislação e Ética Profissional",
+    "de": 16,
+    "ate": 23,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 03 – Controle de Acesso e Identificação",
+    "de": 24,
+    "ate": 31,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 04 – Segurança de Instalações e Prevenção de Riscos",
+    "de": 32,
+    "ate": 38,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Monitoramento e Sistemas Eletrônicos",
+    "de": 39,
+    "ate": 45,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 06 – Comunicação e Atendimento Profissional",
+    "de": 46,
+    "ate": 52,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 07 – Prevenção de Conflitos e Gerenciamento de Riscos",
+    "de": 53,
+    "ate": 59,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Prevenção de Incêndios e Emergências",
+    "de": 60,
+    "ate": 66,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 09 – Primeiros Socorros e Segurança Pessoal",
+    "de": 67,
+    "ate": 72,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Rotinas Operacionais e Prática Profissional",
+    "de": 73,
+    "ate": 79,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Considerações finais e referências",
+    "de": 80,
+    "ate": 82,
+    "tipo": "encerramento"
+   }
+  ]
+ },
+ "word": {
+  "paginas": 37,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 4,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Teclado e primeiros contatos",
+    "de": 5,
+    "ate": 8,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Abrindo e conhecendo o Word",
+    "de": 9,
+    "ate": 11,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 03 – Digitação e correção",
+    "de": 12,
+    "ate": 14,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 04 – Salvar e organizar arquivos",
+    "de": 15,
+    "ate": 17,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Formatação de letras",
+    "de": 18,
+    "ate": 21,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 06 – Parágrafos e organização",
+    "de": 22,
+    "ate": 24,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 07 – Páginas e documentos",
+    "de": 25,
+    "ate": 26,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Tabelas, imagens e elementos",
+    "de": 27,
+    "ate": 29,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 09 – Documentos profissionais",
+    "de": 30,
+    "ate": 32,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Recursos intermediários e projeto",
+    "de": 33,
+    "ate": 37,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   }
+  ]
+ }
+};
+
+export function unidadesDoCurso(slug: string, totalPaginas: number | null): UnidadeEstudo[] {
+  const u = UNIDADES[slug];
+  if (u && (!totalPaginas || u.paginas === totalPaginas)) return u.unidades;
+  if (!totalPaginas) return [];
+  // Apostila com poucas páginas a mais ou a menos (ex.: versão antiga): ajusta o mapa.
+  if (u && Math.abs(u.paginas - totalPaginas) <= 4) {
+    const lista = u.unidades.filter((x) => x.de <= totalPaginas).map((x) => ({ ...x }));
+    if (lista.length) {
+      lista[lista.length - 1].ate = totalPaginas;
+      return lista;
+    }
+  }
+  const brutas = Math.max(1, Math.round(totalPaginas / 8));
+  const tam = Math.ceil(totalPaginas / brutas);
+  const faixas: [number, number][] = [];
+  for (let de = 1; de <= totalPaginas; de += tam) faixas.push([de, Math.min(totalPaginas, de + tam - 1)]);
+  return faixas.map(([de, ate], i) => ({ titulo: `Parte ${i + 1} de ${faixas.length}`, de, ate, tipo: "modulo" as const }));
+}
