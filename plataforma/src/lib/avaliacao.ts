@@ -1,12 +1,10 @@
 import { randomInt } from "crypto";
 import prisma from "./prisma";
-import { buscarApostila } from "./apostilas";
 import { resumoProgresso } from "./progresso";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Regras da avaliação final e do certificado.
-//  • A prova só é liberada quando o aluno conclui 100% da leitura da apostila
-//    na plataforma (o controle de progresso não conta páginas apenas roladas).
+//  • A prova fica disponível junto com a apostila assim que o curso é adquirido.
 //  • Reprovado: nova tentativa após ESPERA_MINUTOS (evita "chute" repetido).
 //  • Aprovado: o próprio aluno emite o certificado, que recebe um código único
 //    verificável publicamente em /verificar-certificado.
@@ -46,24 +44,11 @@ export async function situacaoProva(opts: {
     return { ...base, liberada: false, motivo: "A avaliação deste curso ainda não foi cadastrada.", percentualEstudo: null };
   }
 
-  // Estudo da apostila
+  // A prova fica disponível junto com a apostila assim que a matrícula está ativa
+  // (curso adquirido). O progresso de leitura é apenas informativo.
   let percentualEstudo: number | null = null;
-  if (opts.role !== "ADMIN") {
-    const ap = await buscarApostila(opts.slug).catch(() => null);
-    if (!ap || !ap.complete) {
-      return { ...base, liberada: false, motivo: "A apostila deste curso ainda não foi publicada.", percentualEstudo };
-    }
-    const r = await resumoProgresso(opts.userId, opts.slug, false).catch(() => null);
-    percentualEstudo = r ? r.percentual : 0;
-    if (percentualEstudo < 100) {
-      return {
-        ...base,
-        liberada: false,
-        motivo: `Conclua a leitura da apostila na plataforma para liberar a avaliação (você está em ${percentualEstudo}%).`,
-        percentualEstudo,
-      };
-    }
-  }
+  const r = await resumoProgresso(opts.userId, opts.slug, false).catch(() => null);
+  if (r) percentualEstudo = r.percentual;
 
   if (aprovado) return { ...base, liberada: true, motivo: null, percentualEstudo };
 
