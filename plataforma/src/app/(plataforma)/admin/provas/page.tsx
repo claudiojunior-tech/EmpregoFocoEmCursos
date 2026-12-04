@@ -32,6 +32,95 @@ interface Cert {
 
 const LETRAS = "ABCDEF";
 
+function AssinaturaCertificado() {
+  const [info, setInfo] = useState<{ nome: string; cargo: string; preview: string; atualizadoEm: string } | null>(null);
+  const [nome, setNome] = useState("");
+  const [cargo, setCargo] = useState("");
+  const [arquivo, setArquivo] = useState<File | null>(null);
+  const [msg, setMsg] = useState("");
+  const [enviando, setEnviando] = useState(false);
+
+  const carregar = useCallback(async () => {
+    const r = await fetch("/api/admin/assinatura");
+    if (!r.ok) return;
+    const d = await r.json();
+    setInfo(d.assinatura);
+    if (d.assinatura) {
+      setNome(d.assinatura.nome);
+      setCargo(d.assinatura.cargo);
+    }
+  }, []);
+  useEffect(() => { carregar(); }, [carregar]);
+
+  async function salvar(e: React.FormEvent) {
+    e.preventDefault();
+    setMsg("");
+    setEnviando(true);
+    const fd = new FormData();
+    fd.set("nome", nome);
+    fd.set("cargo", cargo);
+    if (arquivo) fd.set("imagem", arquivo);
+    const r = await fetch("/api/admin/assinatura", { method: "POST", body: fd });
+    const d = await r.json().catch(() => ({}));
+    setEnviando(false);
+    setMsg(r.ok ? "Assinatura salva. Ela já sai nos certificados emitidos e baixados a partir de agora." : d.error || "Erro ao salvar.");
+    if (r.ok) { setArquivo(null); carregar(); }
+  }
+
+  async function remover() {
+    if (!confirm("Remover a assinatura dos certificados?")) return;
+    await fetch("/api/admin/assinatura", { method: "DELETE" });
+    setInfo(null);
+    setMsg("Assinatura removida.");
+  }
+
+  return (
+    <section className="bg-brand-card border border-brand-border rounded-2xl p-4 sm:p-6">
+      <h2 className="font-display text-xl font-extrabold text-white">Assinatura do certificado</h2>
+      <p className="text-gray-400 text-sm mt-1">
+        Envie a imagem da sua assinatura (PNG com fundo transparente fica melhor; JPG com fundo branco também funciona, até 1 MB).
+        Ela é impressa acima da linha da instituição em todos os certificados. O certificado também tem uma linha para a assinatura do aluno.
+      </p>
+      <form onSubmit={salvar} className="mt-4 grid gap-4 sm:grid-cols-2">
+        <div className="space-y-3">
+          <div>
+            <label className="block text-sm font-medium text-gray-300 mb-1.5">Nome de quem assina</label>
+            <input value={nome} onChange={(e) => setNome(e.target.value)} required maxLength={120} placeholder="Ex.: Maria da Silva" className="w-full bg-brand-dark border border-brand-border rounded-xl px-3 py-2.5 text-sm text-white" />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-300 mb-1.5">Cargo</label>
+            <input value={cargo} onChange={(e) => setCargo(e.target.value)} maxLength={120} placeholder="Ex.: Diretora / Coordenação Pedagógica" className="w-full bg-brand-dark border border-brand-border rounded-xl px-3 py-2.5 text-sm text-white" />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-300 mb-1.5">Imagem da assinatura {info ? "(opcional, para trocar)" : ""}</label>
+            <input type="file" accept="image/png,image/jpeg" onChange={(e) => setArquivo(e.target.files?.[0] ?? null)} className="block w-full text-sm text-gray-300 file:mr-3 file:rounded-lg file:border-0 file:bg-brand-orange file:px-3 file:py-2 file:text-white" />
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button type="submit" disabled={enviando} className="bg-gradient-brand text-white font-semibold text-sm px-5 py-2.5 rounded-xl disabled:opacity-50">{enviando ? "Salvando…" : "Salvar assinatura"}</button>
+            <a href="/api/admin/assinatura?exemplo=1" target="_blank" className="border border-brand-border text-gray-200 text-sm px-5 py-2.5 rounded-xl">Ver certificado de exemplo</a>
+            {info && <button type="button" onClick={remover} className="text-sm text-red-400 px-3 py-2.5">Remover</button>}
+          </div>
+          {msg && <p className="text-sm text-gray-300">{msg}</p>}
+        </div>
+        <div className="bg-white rounded-xl p-4 flex flex-col items-center justify-center min-h-[140px]">
+          {info ? (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={info.preview} alt="Assinatura" className="max-h-24 max-w-full object-contain" />
+              <div className="w-56 border-t border-gray-800 mt-1 pt-1 text-center">
+                <p className="text-xs font-bold text-gray-900">{info.nome}</p>
+                <p className="text-[11px] text-gray-500">{info.cargo}</p>
+              </div>
+            </>
+          ) : (
+            <p className="text-sm text-gray-500">Nenhuma assinatura enviada ainda.</p>
+          )}
+        </div>
+      </form>
+    </section>
+  );
+}
+
 export default function ProvasPage() {
   const [cursos, setCursos] = useState<Curso[]>([]);
   const [certs, setCerts] = useState<Cert[]>([]);
@@ -83,6 +172,8 @@ export default function ProvasPage() {
             Provas finais de cada curso (as mesmas dos formulários). A correção é automática; o aluno aprovado emite o próprio certificado.
           </p>
         </div>
+
+        <AssinaturaCertificado />
 
         <section className="bg-brand-card border border-brand-border rounded-2xl p-4 sm:p-6">
           <label className="block text-sm font-medium text-gray-300 mb-1.5">Curso</label>

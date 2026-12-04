@@ -5,6 +5,7 @@ import prisma from "@/lib/prisma";
 import { dadosExtraCertificado } from "@/lib/avaliacao";
 import { gerarCertificadoPdf } from "@/lib/certificado-pdf";
 import { CONTEUDO_PROGRAMATICO } from "@/lib/conteudo-programatico";
+import { buscarAssinatura } from "@/lib/assinatura";
 
 // Baixa o certificado em PDF (somente o dono do certificado ou a administração).
 export async function GET(_req: NextRequest, { params }: { params: Promise<{ code: string }> }) {
@@ -18,6 +19,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ cod
   }
   const extra = await dadosExtraCertificado(code);
   const curso = await prisma.course.findUnique({ where: { id: cert.courseId }, select: { slug: true } });
+  const assinatura = await buscarAssinatura().catch(() => null);
 
   const pdf = await gerarCertificadoPdf({
     nome: cert.studentName,
@@ -30,6 +32,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ cod
     emissao: cert.issuedAt,
     codigo: cert.code,
     modulos: curso ? CONTEUDO_PROGRAMATICO[curso.slug] : undefined,
+    assinatura: assinatura ? { imagem: new Uint8Array(assinatura.imagem), mime: assinatura.mime, nome: assinatura.nome, cargo: assinatura.cargo } : null,
   });
 
   const nomeArquivo = `certificado-${cert.courseTitle}-${cert.studentName}`

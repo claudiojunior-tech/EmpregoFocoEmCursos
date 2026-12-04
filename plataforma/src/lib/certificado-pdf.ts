@@ -20,6 +20,8 @@ export interface DadosCertificado {
   emissao: Date;
   codigo: string;
   modulos?: { titulo: string; horas: string | null }[];
+  /** Assinatura da instituição (imagem PNG/JPG + quem assina). */
+  assinatura?: { imagem: Uint8Array; mime: "image/png" | "image/jpeg"; nome: string; cargo: string } | null;
 }
 
 const LARANJA = rgb(1, 0.416, 0);
@@ -163,12 +165,34 @@ export async function gerarCertificadoPdf(d: DadosCertificado): Promise<Uint8Arr
 
   // Rodapé: local/data, assinatura, QR
   const yRod = 70;
-  page.drawText(`${EMPRESA.cidade}, ${dataExtenso(d.emissao)}.`, { x: 60, y: yRod + 62, size: 10.5, font: reg, color: TEXTO });
+  page.drawText(`${EMPRESA.cidade}, ${dataExtenso(d.emissao)}.`, { x: 60, y: yRod + 88, size: 10.5, font: reg, color: TEXTO });
 
+  // Assinatura da instituição (imagem) e espaço para a assinatura do aluno
+  const yLinha = yRod + 26;
   const xAss = 60;
-  page.drawLine({ start: { x: xAss, y: yRod + 28 }, end: { x: xAss + 250, y: yRod + 28 }, thickness: 0.8, color: TEXTO });
-  page.drawText(EMPRESA.nome, { x: xAss, y: yRod + 14, size: 10.5, font: neg, color: TEXTO });
-  page.drawText(`CNPJ ${EMPRESA.cnpj} · Coordenação de Cursos`, { x: xAss, y: yRod + 1, size: 9, font: reg, color: CINZA });
+  const lAss = 215;
+  if (d.assinatura) {
+    const img = d.assinatura.mime === "image/png" ? await pdf.embedPng(d.assinatura.imagem) : await pdf.embedJpg(d.assinatura.imagem);
+    const maxW = lAss - 20;
+    const maxH = 44;
+    const esc = Math.min(maxW / img.width, maxH / img.height);
+    const w = img.width * esc;
+    const h = img.height * esc;
+    page.drawImage(img, { x: xAss + (lAss - w) / 2, y: yLinha - 4, width: w, height: h });
+  }
+  page.drawLine({ start: { x: xAss, y: yLinha }, end: { x: xAss + lAss, y: yLinha }, thickness: 0.8, color: TEXTO });
+  const quem = d.assinatura?.nome || EMPRESA.nome;
+  const cargo = d.assinatura?.cargo ? `${d.assinatura.cargo} · ${EMPRESA.nome}` : "Coordenação de Cursos";
+  page.drawText(quem, { x: xAss, y: yLinha - 13, size: 9.5, font: neg, color: TEXTO });
+  page.drawText(cargo, { x: xAss, y: yLinha - 24, size: 8, font: reg, color: CINZA });
+  page.drawText(`CNPJ ${EMPRESA.cnpj}`, { x: xAss, y: yLinha - 34, size: 8, font: reg, color: CINZA });
+
+  const xAluno = xAss + lAss + 30;
+  page.drawLine({ start: { x: xAluno, y: yLinha }, end: { x: xAluno + lAss, y: yLinha }, thickness: 0.8, color: TEXTO });
+  page.drawText("Assinatura do(a) aluno(a)", { x: xAluno, y: yLinha - 13, size: 9.5, font: neg, color: TEXTO });
+  let nomeAluno = d.nome;
+  while (reg.widthOfTextAtSize(nomeAluno, 8) > lAss && nomeAluno.length > 10) nomeAluno = nomeAluno.slice(0, -2);
+  page.drawText(nomeAluno, { x: xAluno, y: yLinha - 24, size: 8, font: reg, color: CINZA });
 
   const url = `${EMPRESA.site}/verificar-certificado?code=${encodeURIComponent(d.codigo)}`;
   const qrPng = await QRCode.toBuffer(url, { errorCorrectionLevel: "M", margin: 1, width: 300, color: { dark: "#0B0D12", light: "#FFFFFF" } });
