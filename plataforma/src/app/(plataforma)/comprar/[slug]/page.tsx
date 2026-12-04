@@ -100,7 +100,7 @@ function Comprar() {
                     {enviando ? "Gerando pagamento…" : `Pagar ${brl(curso.price)} com segurança`}
                   </button>
                   <p className="text-[11px] text-gray-500 text-center">
-                    Você será levado à página segura do Asaas para pagar com Pix, cartão ou boleto. O acesso à apostila e à avaliação final é liberado automaticamente assim que o pagamento for confirmado. Garantia de 7 dias: se não gostar, cancele pela área do aluno e receba 100% de volta.
+                    Você será levado à página segura do Asaas para pagar com Pix, cartão ou boleto. O acesso à apostila e à avaliação final é liberado automaticamente assim que o pagamento for confirmado. Compra protegida com garantia de 7 dias.
                   </p>
                 </form>
               )}

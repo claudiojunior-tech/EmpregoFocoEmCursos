@@ -3,7 +3,7 @@
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { unidadesDoCurso, type UnidadeEstudo } from "@/lib/unidades-curso";
+import { aulasDoCurso, modulosDoCurso, tituloAula, type UnidadeEstudo } from "@/lib/unidades-curso";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // LEITOR DE APOSTILA COM CONTROLE DE ESTUDO
@@ -51,7 +51,9 @@ function LeitorApostila() {
   const [estado, setEstado] = useState<"lendo" | "aguardando" | "pausado" | "oculto">("aguardando");
   const [segPagina, setSegPagina] = useState<Record<number, number>>({});
 
-  const unidades: UnidadeEstudo[] = numPages ? unidadesDoCurso(slug, numPages) : [];
+  const unidades: UnidadeEstudo[] = numPages ? aulasDoCurso(slug, numPages) : [];
+  const modulos = numPages ? modulosDoCurso(slug, numPages) : [];
+  const moduloDaAula = (i: number) => modulos.find((m) => m.aulas.includes(i));
   const idxUnidade = Math.min(Math.max(Number(busca.get("u") ?? 0) || 0, 0), Math.max(unidades.length - 1, 0));
   const unidade = unidades[idxUnidade];
   const paginasDaUnidade = unidade ? Array.from({ length: unidade.ate - unidade.de + 1 }, (_, i) => unidade.de + i) : [];
@@ -244,7 +246,11 @@ function LeitorApostila() {
 
   const ListaUnidades = (
     <nav className="space-y-0.5">
-      {unidades.map((u, i) => {
+      {modulos.map((m) => (
+      <div key={m.numero} className="pb-1">
+      <p className="px-3 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-teal-700">Módulo {m.numero}{m.horas ? ` · ${m.horas}h` : ""}</p>
+      {m.aulas.map((i) => {
+        const u = unidades[i];
         const p = progressoUnidade(u);
         const ok = p.feitas === p.total;
         const ativa = i === idxUnidade;
@@ -259,13 +265,15 @@ function LeitorApostila() {
                 {ok ? "✓" : i + 1}
               </span>
               <span className="min-w-0 flex-1">
-                <span className={`block text-[13px] leading-snug ${ativa ? "text-teal-900 font-semibold" : "text-slate-700"}`}>{u.titulo}</span>
-                <span className="block text-[11px] text-slate-500 mt-0.5">{p.feitas} de {p.total} páginas{u.horas ? ` · ${u.horas}` : ""}</span>
+                <span className={`block text-[13px] leading-snug ${ativa ? "text-teal-900 font-semibold" : "text-slate-700"}`}>{tituloAula(u.titulo)}</span>
+                <span className="block text-[11px] text-slate-500 mt-0.5">{p.feitas} de {p.total} páginas</span>
               </span>
             </div>
           </button>
         );
       })}
+      </div>
+      ))}
       <div className="pt-2 mt-2 border-t border-slate-100 space-y-0.5">
         <Link href={`${cursoUrl}?aba=avaliacao`} className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 hover:bg-slate-50">
           <span className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] ${tudoLido ? "bg-amber-100 text-amber-700" : "bg-slate-100 text-slate-400"}`}><i className={`fa-solid ${tudoLido ? "fa-pen" : "fa-lock"}`}></i></span>
@@ -292,8 +300,8 @@ function LeitorApostila() {
           <Link href={cursoUrl} className="shrink-0 w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500" title="Voltar ao curso"><i className="fa-solid fa-arrow-left"></i></Link>
           <button onClick={() => setMenuAberto((v) => !v)} className="lg:hidden shrink-0 text-xs font-semibold text-slate-700 border border-slate-200 rounded-lg px-2.5 py-1.5"><i className="fa-solid fa-list-ul mr-1"></i>Aulas</button>
           <div className="min-w-0 flex-1">
-            <p className="text-[11px] text-slate-500 truncate">{dados?.curso.title ?? "Apostila"} · Aula {unidades.length ? idxUnidade + 1 : "…"} de {unidades.length || "…"}</p>
-            <p className="text-slate-800 font-semibold text-sm truncate">{unidade?.titulo ?? "Carregando…"}</p>
+            <p className="text-[11px] text-slate-500 truncate">{dados?.curso.title ?? "Apostila"}{moduloDaAula(idxUnidade) ? ` · Módulo ${moduloDaAula(idxUnidade)!.numero} de ${modulos.length}` : ""}</p>
+            <p className="text-slate-800 font-semibold text-sm truncate">{unidade ? tituloAula(unidade.titulo) : "Carregando…"}</p>
           </div>
           <div className="hidden sm:block w-56 shrink-0">
             <div className="flex justify-between text-[11px] text-slate-500 mb-1"><span>{unidadesConcluidas}/{unidades.length} aulas</span><b className="text-teal-700">{pct}%</b></div>
@@ -315,10 +323,10 @@ function LeitorApostila() {
         <main className="py-4 sm:py-6 min-w-0">
           {unidade && (
             <div className="max-w-[860px] mx-auto mb-4 rounded-2xl bg-white border border-slate-200 p-4 sm:p-5">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-teal-700">Aula {idxUnidade + 1} de {unidades.length}</p>
-              <h1 className="font-display text-lg sm:text-xl font-bold text-slate-800 mt-1">{unidade.titulo}</h1>
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-teal-700">Módulo {moduloDaAula(idxUnidade)?.numero ?? "…"} de {modulos.length} · Aula {(moduloDaAula(idxUnidade)?.aulas.indexOf(idxUnidade) ?? 0) + 1}</p>
+              <h1 className="font-display text-lg sm:text-xl font-bold text-slate-800 mt-1">{tituloAula(unidade.titulo)}</h1>
               <p className="text-xs text-slate-500 mt-1">
-                {paginasDaUnidade.length} páginas{unidade.horas ? ` · carga horária ${unidade.horas}` : ""} · {progressoUnidade(unidade).feitas} concluídas
+                {paginasDaUnidade.length} páginas · {progressoUnidade(unidade).feitas} concluídas
               </p>
             </div>
           )}

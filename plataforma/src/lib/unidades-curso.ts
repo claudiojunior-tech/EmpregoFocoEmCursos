@@ -2406,3 +2406,93 @@ export function unidadesDoCurso(slug: string, totalPaginas: number | null): Unid
   for (let de = 1; de <= totalPaginas; de += tam) faixas.push([de, Math.min(totalPaginas, de + tam - 1)]);
   return faixas.map(([de, ate], i) => ({ titulo: `Parte ${i + 1} de ${faixas.length}`, de, ate, tipo: "modulo" as const }));
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Estrutura de estudo: 5 módulos por curso.
+// Cada aula é um capítulo inteiro da apostila (partes de um mesmo capítulo são
+// juntadas de volta), e cada módulo reúne capítulos inteiros — assim nenhum
+// módulo termina no meio de um assunto. A apresentação entra no 1º módulo e as
+// considerações finais no último.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export const TOTAL_MODULOS = 5;
+const PARTE = /\s*\(parte \d+ de \d+\)\s*$/i;
+
+/** Título do capítulo sem o "Módulo 03 – " da apostila. */
+export function tituloAula(t: string): string {
+  return t.replace(/^m[óo]dulo\s+\d+\s*[–—-]\s*/i, "").trim();
+}
+
+/** Aulas do curso: um capítulo inteiro da apostila por aula. */
+export function aulasDoCurso(slug: string, totalPaginas: number | null): UnidadeEstudo[] {
+  const out: UnidadeEstudo[] = [];
+  for (const u of unidadesDoCurso(slug, totalPaginas)) {
+    const base = u.titulo.replace(PARTE, "");
+    const ult = out[out.length - 1];
+    if (ult && PARTE.test(u.titulo) && ult.titulo === base && ult.ate + 1 === u.de) ult.ate = u.ate;
+    else out.push({ ...u, titulo: base });
+  }
+  return out;
+}
+
+export interface ModuloCurso {
+  numero: number;
+  topicos: string[]; // títulos das aulas, na ordem
+  aulas: number[]; // índices em aulasDoCurso()
+  horas: number | null;
+  paginas: number;
+}
+
+/** Divide as aulas em até 5 módulos com tamanho parecido, sem quebrar capítulos. */
+export function modulosDoCurso(slug: string, totalPaginas: number | null, horasCurso?: number): ModuloCurso[] {
+  const aulas = aulasDoCurso(slug, totalPaginas);
+  if (!aulas.length) return [];
+  const pag = (i: number) => aulas[i].ate - aulas[i].de + 1;
+
+  // Blocos indivisíveis: a apresentação gruda no 1º capítulo e o encerramento no último.
+  const blocos: number[][] = [];
+  let pendente: number[] = [];
+  aulas.forEach((a, i) => {
+    if (a.tipo === "intro") { pendente.push(i); return; }
+    if (a.tipo === "encerramento" && blocos.length) { blocos[blocos.length - 1].push(...pendente, i); pendente = []; return; }
+    blocos.push([...pendente, i]);
+    pendente = [];
+  });
+  if (pendente.length) {
+    if (blocos.length) blocos[blocos.length - 1].push(...pendente);
+    else blocos.push(pendente);
+  }
+
+  // Partição contígua em K grupos que minimiza o maior grupo (em páginas).
+  const K = Math.min(TOTAL_MODULOS, blocos.length);
+  const tam = blocos.map((b) => b.reduce((s, i) => s + pag(i), 0));
+  const n = tam.length;
+  const pre = [0];
+  for (const t of tam) pre.push(pre[pre.length - 1] + t);
+  const INF = Number.MAX_SAFE_INTEGER;
+  const dp: number[][] = Array.from({ length: K + 1 }, () => Array(n + 1).fill(INF));
+  const corte: number[][] = Array.from({ length: K + 1 }, () => Array(n + 1).fill(0));
+  dp[0][0] = 0;
+  for (let k = 1; k <= K; k++) {
+    for (let j = k; j <= n; j++) {
+      for (let i = k - 1; i < j; i++) {
+        if (dp[k - 1][i] === INF) continue;
+        const v = Math.max(dp[k - 1][i], pre[j] - pre[i]);
+        if (v < dp[k][j]) { dp[k][j] = v; corte[k][j] = i; }
+      }
+    }
+  }
+  const limites: [number, number][] = [];
+  let j = n;
+  for (let k = K; k >= 1; k--) { const i = corte[k][j]; limites.unshift([i, j]); j = i; }
+
+  const totalPag = aulas.reduce((s, _, i) => s + pag(i), 0);
+  return limites.map(([i, f], m) => {
+    const idx = blocos.slice(i, f).flat();
+    const paginas = idx.reduce((s, x) => s + pag(x), 0);
+    const hs = idx.filter((x) => aulas[x].tipo === "modulo").map((x) => parseInt(aulas[x].horas ?? "", 10));
+    let horas: number | null = hs.length && hs.every((h) => h > 0) ? hs.reduce((a, b) => a + b, 0) : null;
+    if (horas === null && horasCurso) horas = Math.max(1, Math.round((horasCurso * paginas) / totalPag));
+    return { numero: m + 1, topicos: idx.map((x) => tituloAula(aulas[x].titulo)), aulas: idx, horas, paginas };
+  });
+}
