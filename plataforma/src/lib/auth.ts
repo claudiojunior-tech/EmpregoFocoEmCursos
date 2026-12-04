@@ -74,7 +74,7 @@ export const authOptions: NextAuthOptions = {
  },
  }),
  ],
- session: { strategy: "jwt", maxAge: 7 * 24 * 60 * 60 },
+ session: { strategy: "jwt", maxAge: 30 * 24 * 60 * 60, updateAge: 24 * 60 * 60 }, // login fica salvo por 30 dias (renovado a cada acesso)
  callbacks: {
  jwt({ token, user, trigger }) {
  if (user) {

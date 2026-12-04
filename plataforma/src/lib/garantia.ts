@@ -63,6 +63,9 @@ export async function situacaoGarantia(userId: string, courseId: string): Promis
   if (!enr || !pag || !pag.paidAt) {
     return { elegivel: false, motivo: "A garantia vale para compras pagas pelo site.", prazoAte: null, pedido: pedidoInfo };
   }
+  if (pag.provider === "cortesia" || Number(pag.amount) === 0) {
+    return { elegivel: false, motivo: "Curso liberado como cortesia.", prazoAte: null, pedido: pedidoInfo };
+  }
   const prazo = new Date(pag.paidAt.getTime() + DIAS_GARANTIA * 86400000);
   const base = { prazoAte: prazo.toISOString(), pedido: pedidoInfo };
   if (pedido && ["solicitado", "reembolsado"].includes(pedido.status)) {
