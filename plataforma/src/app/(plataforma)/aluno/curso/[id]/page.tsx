@@ -5,7 +5,7 @@ import { useSession } from "next-auth/react";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { unidadesDoCurso, type UnidadeEstudo } from "@/lib/unidades-curso";
+import { aulasDoCurso, modulosDoCurso, tituloAula, type UnidadeEstudo } from "@/lib/unidades-curso";
 
 interface Lesson {
  id: string;
@@ -81,23 +81,10 @@ interface CourseData {
 }
 
 interface Grupo {
- titulo: string;
- tipo: UnidadeEstudo["tipo"];
- horas?: string;
+ numero: number;
+ topicos: string[];
+ horas: number | null;
  aulas: { idx: number; u: UnidadeEstudo }[];
-}
-
-/** Junta as partes de um mesmo módulo ("… (parte 1 de 2)") numa só unidade. */
-function agrupar(unidades: UnidadeEstudo[]): Grupo[] {
- const grupos: Grupo[] = [];
- unidades.forEach((u, idx) => {
- const parte = /\s*\(parte \d+ de \d+\)\s*$/i;
- const base = u.titulo.replace(parte, "");
- const ult = grupos[grupos.length - 1];
- if (ult && parte.test(u.titulo) && ult.titulo === base) ult.aulas.push({ idx, u });
- else grupos.push({ titulo: base, tipo: u.tipo, horas: u.horas ?? undefined, aulas: [{ idx, u }] });
- });
- return grupos;
 }
 
 function Anel({ feito, total, tamanho = 64 }: { feito: number; total: number; tamanho?: number }) {
@@ -303,8 +290,13 @@ function CursoDetailContent() {
  const certUrl = certificate ? `/api/aluno/certificado/${encodeURIComponent(certificate.code)}` : "";
 
  const temApostila = !!data.apostila;
- const unidades = unidadesDoCurso(course.slug, progresso?.totalPaginas || null);
- const grupos = agrupar(unidades);
+ const unidades = aulasDoCurso(course.slug, progresso?.totalPaginas || null);
+ const grupos: Grupo[] = modulosDoCurso(course.slug, progresso?.totalPaginas || null, course.hours).map((m) => ({
+ numero: m.numero,
+ topicos: m.topicos,
+ horas: m.horas,
+ aulas: m.aulas.map((idx) => ({ idx, u: unidades[idx] })),
+ }));
  const feitas = new Set((progresso?.paginas ?? []).filter((x) => x.done).map((x) => x.page));
  const prog = (u: UnidadeEstudo) => { let f = 0; for (let n = u.de; n <= u.ate; n++) if (feitas.has(n)) f++; return { f, t: u.ate - u.de + 1 }; };
  const concluida = (u: UnidadeEstudo) => { const p = prog(u); return p.f >= p.t; };
@@ -317,7 +309,6 @@ function CursoDetailContent() {
  const linkAula = (i: number) => `/aluno/apostila/${course.slug}?u=${i}`;
  const grupoAtual = grupos.findIndex((g) => g.aulas.some((a) => a.idx === proxima));
  const aberto = (gi: number) => abertos[gi] ?? gi === grupoAtual;
- const numeroUnidade = (gi: number) => grupos.slice(0, gi + 1).filter((g) => g.tipo === "modulo").length;
 
  const IconeStatus = ({ ok, andamento, n }: { ok: boolean; andamento: boolean; n: number | string }) => (
  <span className={`w-7 h-7 shrink-0 rounded-full flex items-center justify-center text-[11px] font-bold ${ok ? "bg-teal-600 text-white" : andamento ? "bg-teal-50 text-teal-700 ring-2 ring-teal-500" : "bg-slate-100 text-slate-500"}`}>
@@ -382,7 +373,7 @@ function CursoDetailContent() {
  <button onClick={() => setActiveTab("conteudo")} className={`mt-3 w-full flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold ${activeTab === "conteudo" ? "bg-teal-50 text-teal-800" : "text-slate-600 hover:bg-slate-50"}`}>
  <i className="fa-solid fa-list-ul"></i> Visão geral do curso
  </button>
- <p className="mt-4 mb-1.5 px-3 text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Unidades</p>
+ <p className="mt-4 mb-1.5 px-3 text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Módulos</p>
  <nav className="space-y-0.5">
  {grupos.map((g, gi) => {
  const ok = g.aulas.every((a) => concluida(a.u));
@@ -390,7 +381,10 @@ function CursoDetailContent() {
  return (
  <Link key={gi} href={temApostila ? linkAula(g.aulas.find((a) => !concluida(a.u))?.idx ?? g.aulas[0].idx) : "#"} className="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-slate-700 hover:bg-slate-50 transition">
  <IconeStatus ok={ok} andamento={and} n={gi + 1} />
- <span className="flex-1 min-w-0 leading-snug line-clamp-2">{g.titulo}</span>
+ <span className="flex-1 min-w-0">
+ <span className="block font-semibold leading-snug">Módulo {g.numero}</span>
+ <span className="block text-[11px] text-slate-500 leading-snug line-clamp-1">{g.topicos.filter((t) => !/^apresenta|considera/i.test(t))[0] ?? g.topicos[0]}</span>
+ </span>
  </Link>
  );
  })}
@@ -443,7 +437,7 @@ function CursoDetailContent() {
  </div>
  </div>
 
- {/* Unidades (acordeão) */}
+ {/* Módulos (acordeão) */}
  {grupos.map((g, gi) => {
  const ok = g.aulas.every((a) => concluida(a.u));
  const feitasG = g.aulas.filter((a) => concluida(a.u)).length;
@@ -453,14 +447,17 @@ function CursoDetailContent() {
  <button onClick={() => setAbertos({ ...abertos, [gi]: !isOpen })} className="w-full flex items-center gap-3 px-4 sm:px-5 py-3.5 text-left hover:bg-slate-50">
  <IconeStatus ok={ok} andamento={!ok && feitasG > 0} n={gi + 1} />
  <span className="flex-1 min-w-0">
- <span className="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold">{g.tipo === "intro" ? "Introdução" : g.tipo === "encerramento" ? "Encerramento" : `Unidade ${numeroUnidade(gi)}`}{g.horas ? ` · ${g.horas}` : ""}</span>
- <span className="block text-sm sm:text-[15px] font-semibold text-slate-800 leading-snug">{g.titulo}</span>
+ <span className="block text-[11px] uppercase tracking-wider text-teal-700 font-semibold">Módulo {g.numero} de {grupos.length}{g.horas ? ` · ${g.horas} horas` : ""}</span>
+ <span className="block text-sm sm:text-[15px] font-semibold text-slate-800 leading-snug">{g.topicos.filter((t) => !/^apresenta|considera/i.test(t)).join(" · ") || g.topicos.join(" · ")}</span>
  </span>
  <span className="shrink-0 text-xs text-slate-500">{feitasG}/{g.aulas.length}</span>
  <i className={`fa-solid fa-chevron-down text-xs text-slate-400 transition ${isOpen ? "rotate-180" : ""}`}></i>
  </button>
  {isOpen && (
  <div className="border-t border-slate-100 divide-y divide-slate-100">
+ <div className="px-4 sm:px-5 py-3 sm:pl-14 bg-slate-50 text-xs text-slate-600 leading-relaxed">
+ <span className="font-semibold text-slate-700">Neste módulo você vai estudar:</span> {g.topicos.join("; ")}.
+ </div>
  {g.aulas.map(({ idx, u }, ai) => {
  const p = prog(u);
  const okA = p.f >= p.t;
@@ -468,7 +465,8 @@ function CursoDetailContent() {
  <div key={idx} className="flex items-center gap-3 px-4 sm:px-5 py-3 pl-6 sm:pl-14">
  <span className={`w-8 h-8 shrink-0 rounded-lg flex items-center justify-center ${okA ? "bg-teal-50 text-teal-600" : "bg-slate-100 text-slate-500"}`}><i className="fa-solid fa-book-open text-xs"></i></span>
  <span className="flex-1 min-w-0">
- <span className="block text-sm font-medium text-slate-700">{g.aulas.length > 1 ? `Aula ${ai + 1} de ${g.aulas.length}` : "Aula"} · leitura da apostila</span>
+ <span className="block text-[11px] text-slate-400 font-semibold uppercase tracking-wider">Aula {ai + 1}</span>
+ <span className="block text-sm font-medium text-slate-700 leading-snug">{tituloAula(u.titulo)}</span>
  <span className="block text-xs text-slate-500">{p.t} páginas · {okA ? "concluída" : p.f > 0 ? `${p.f} de ${p.t} lidas` : "não iniciada"}</span>
  </span>
  {temApostila ? (
@@ -531,14 +529,17 @@ function CursoDetailContent() {
  {garantia.pedido
  ? `Pedido de cancelamento ${garantia.pedido.status === "reembolsado" ? "concluído — valor estornado" : "registrado"} em ${new Date(garantia.pedido.criadoEm).toLocaleDateString("pt-BR")}. ${garantia.pedido.detalhe ?? ""}`
  : garantia.elegivel
- ? `Se o curso não for para você, cancele até ${new Date(garantia.prazoAte!).toLocaleDateString("pt-BR")} e receba 100% do valor de volta.`
+ ? `Sua compra está protegida pela garantia de 7 dias, válida até ${new Date(garantia.prazoAte!).toLocaleDateString("pt-BR")}. Ficou com alguma dúvida sobre o curso? Fale com a nossa equipe: estamos aqui para ajudar você a concluir a sua formação.`
  : garantia.motivo}
  </p>
  </div>
- {garantia.elegivel && !cancelarAberto && (
- <button onClick={() => setCancelarAberto(true)} className="shrink-0 text-xs font-semibold text-slate-600 border border-slate-200 rounded-lg px-3 py-2 hover:bg-slate-50">Cancelar compra</button>
- )}
  </div>
+ {garantia.elegivel && !cancelarAberto && (
+ <div className="mt-3 sm:pl-[52px] flex flex-wrap items-center gap-x-4 gap-y-2">
+ <a href="https://wa.me/5562992896710?text=Ol%C3%A1!%20Sou%20aluno(a)%20da%20Emprego%20Em%20Foco%20e%20preciso%20de%20ajuda%20com%20o%20meu%20curso." target="_blank" rel="noopener" className="text-xs font-semibold text-teal-700 bg-teal-50 hover:bg-teal-100 rounded-lg px-3 py-2">Falar com a equipe</a>
+ <button onClick={() => setCancelarAberto(true)} className="text-[11px] text-slate-400 hover:text-slate-600 underline">Solicitar cancelamento</button>
+ </div>
+ )}
  {garantia.elegivel && cancelarAberto && (
  <form onSubmit={pedirCancelamento} className="mt-4 space-y-3 border-t border-slate-100 pt-4">
  <label className="block text-sm text-slate-600">Conte o motivo (opcional)</label>
