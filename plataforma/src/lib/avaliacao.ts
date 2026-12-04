@@ -4,7 +4,8 @@ import { resumoProgresso } from "./progresso";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Regras da avaliação final e do certificado.
-//  • A prova fica disponível junto com a apostila assim que o curso é adquirido.
+//  • A prova fica no fim da trilha: é liberada quando o aluno conclui todas as
+//    aulas (páginas) da apostila no leitor da plataforma.
 //  • Reprovado: nova tentativa após ESPERA_MINUTOS (evita "chute" repetido).
 //  • Aprovado: o próprio aluno emite o certificado, que recebe um código único
 //    verificável publicamente em /verificar-certificado.
@@ -44,13 +45,22 @@ export async function situacaoProva(opts: {
     return { ...base, liberada: false, motivo: "A avaliação deste curso ainda não foi cadastrada.", percentualEstudo: null };
   }
 
-  // A prova fica disponível junto com a apostila assim que a matrícula está ativa
-  // (curso adquirido). O progresso de leitura é apenas informativo.
+  // A prova fica no fim da trilha: só é liberada depois que o aluno conclui
+  // todas as páginas da apostila no leitor da plataforma.
   let percentualEstudo: number | null = null;
   const r = await resumoProgresso(opts.userId, opts.slug, false).catch(() => null);
   if (r) percentualEstudo = r.percentual;
 
   if (aprovado) return { ...base, liberada: true, motivo: null, percentualEstudo };
+
+  if (opts.role !== "ADMIN") {
+    if (!r || !r.totalPaginas) {
+      return { ...base, liberada: false, motivo: "A apostila deste curso está sendo publicada. A avaliação final é liberada depois que você concluir todas as aulas.", percentualEstudo };
+    }
+    if (r.paginasConcluidas < r.totalPaginas) {
+      return { ...base, liberada: false, motivo: `Conclua todas as aulas da apostila para liberar a avaliação final. Você já estudou ${r.percentual}% do conteúdo.`, percentualEstudo };
+    }
+  }
 
   // Intervalo entre tentativas e limite diário
   const agora = Date.now();
