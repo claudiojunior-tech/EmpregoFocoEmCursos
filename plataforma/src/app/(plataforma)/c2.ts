@@ -1,0 +1,47 @@
+import { NextRequest, NextResponse } from "next/server";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+import prisma from "@/lib/prisma";
+import { dadosExtraCertificado } from "@/lib/avaliacao";
+import { gerarCertificadoPdf } from "@/lib/certificado-pdf";
+import { CONTEUDO_PROGRAMATICO } from "@/lib/conteudo-programatico";
+
+// Baixa o certificado em PDF (somente o dono do certificado ou a administração).
+export async function GET(_req: NextRequest, { params }: { params: Promise<{ code: string }> }) {
+  const session = await getServerSession(authOptions);
+  if (!session?.user?.id) return NextResponse.json({ error: "Não autenticado" }, { status: 401 });
+
+  const { code } = await params;
+  const cert = await prisma.certificate.findUnique({ where: { code } });
+  if (!cert || (cert.userId !== session.user.id && session.user.role !== "ADMIN")) {
+    return NextResponse.json({ error: "Certificado não encontrado" }, { status: 404 });
+  }
+  const extra = await dadosExtraCertificado(code);
+  const curso = await prisma.course.findUnique({ where: { id: cert.courseId }, select: { slug: true } });
+
+  const pdf = await gerarCertificadoPdf({
+    nome: cert.studentName,
+    cpf: extra?.cpf ?? null,
+    curso: cert.courseTitle,
+    horas: cert.hours,
+    nota: extra?.nota ?? null,
+    inicio: extra?.inicio ? new Date(extra.inicio) : null,
+    conclusao: extra?.conclusao ? new Date(extra.conclusao) : cert.issuedAt,
+    emissao: cert.issuedAt,
+    codigo: cert.code,
+    modulos: curso ? CONTEUDO_PROGRAMATICO[curso.slug] : undefined,
+  });
+
+  const nomeArquivo = `certificado-${cert.courseTitle}-${cert.studentName}`
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-zA-Z0-9]+/g, "-")
+    .toLowerCase();
+  return new NextResponse(Buffer.from(pdf), {
+    headers: {
+      "Content-Type": "application/pdf",
+      "Content-Disposition": `inline; filename="${nomeArquivo}.pdf"`,
+      "Cache-Control": "private, no-store",
+    },
+  });
+}
