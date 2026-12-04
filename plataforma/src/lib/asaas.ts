@@ -170,3 +170,8 @@ export async function sincronizarCobranca(asaasId: string) {
   }
   return { ok: true, status: cob.status, invoiceUrl: cob.invoiceUrl };
 }
+
+/** Estorna (devolve) uma cobrança paga — usado na garantia de 7 dias. Pix e cartão. */
+export async function estornarCobranca(asaasId: string, descricao: string) {
+  return chamar<CobrancaAsaas>(`/payments/${encodeURIComponent(asaasId)}/refund`, { method: "POST", body: { description: descricao } });
+}
