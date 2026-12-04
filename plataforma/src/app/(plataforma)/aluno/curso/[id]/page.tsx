@@ -5,7 +5,7 @@ import { useSession } from "next-auth/react";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { unidadesDoCurso } from "@/lib/unidades-curso";
+import { unidadesDoCurso, type UnidadeEstudo } from "@/lib/unidades-curso";
 
 interface Lesson {
  id: string;
@@ -80,6 +80,41 @@ interface CourseData {
  prova: Prova;
 }
 
+interface Grupo {
+ titulo: string;
+ tipo: UnidadeEstudo["tipo"];
+ horas?: string;
+ aulas: { idx: number; u: UnidadeEstudo }[];
+}
+
+/** Junta as partes de um mesmo módulo ("… (parte 1 de 2)") numa só unidade. */
+function agrupar(unidades: UnidadeEstudo[]): Grupo[] {
+ const grupos: Grupo[] = [];
+ unidades.forEach((u, idx) => {
+ const parte = /\s*\(parte \d+ de \d+\)\s*$/i;
+ const base = u.titulo.replace(parte, "");
+ const ult = grupos[grupos.length - 1];
+ if (ult && parte.test(u.titulo) && ult.titulo === base) ult.aulas.push({ idx, u });
+ else grupos.push({ titulo: base, tipo: u.tipo, horas: u.horas ?? undefined, aulas: [{ idx, u }] });
+ });
+ return grupos;
+}
+
+function Anel({ feito, total, tamanho = 64 }: { feito: number; total: number; tamanho?: number }) {
+ const r = tamanho / 2 - 5;
+ const c = 2 * Math.PI * r;
+ const pct = total ? feito / total : 0;
+ return (
+ <div className="relative shrink-0" style={{ width: tamanho, height: tamanho }}>
+ <svg width={tamanho} height={tamanho} className="-rotate-90">
+ <circle cx={tamanho / 2} cy={tamanho / 2} r={r} fill="none" stroke="currentColor" strokeWidth="5" className="text-slate-200" />
+ <circle cx={tamanho / 2} cy={tamanho / 2} r={r} fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - pct)} className="text-teal-600 transition-all" />
+ </svg>
+ <span className="absolute inset-0 flex items-center justify-center text-xs font-bold text-slate-700">{feito}/{total}</span>
+ </div>
+ );
+}
+
 function CursoDetailContent() {
  const { data: session, status } = useSession();
  const params = useParams();
@@ -97,8 +132,8 @@ function CursoDetailContent() {
  const [cancelMsg, setCancelMsg] = useState("");
  const [cancelando, setCancelando] = useState(false);
 
- const [activeModule, setActiveModule] = useState<number>(0);
  const [activeTab, setActiveTab] = useState<"conteudo" | "avaliacao">("conteudo");
+ const [abertos, setAbertos] = useState<Record<number, boolean>>({});
 
  const [answers, setAnswers] = useState<Record<number, number>>({});
  const [submitting, setSubmitting] = useState(false);
@@ -237,12 +272,13 @@ function CursoDetailContent() {
  }
  }
 
+
  if (status === "loading" || loading) {
  return (
- <div className="min-h-screen flex items-center justify-center bg-brand-dark">
+ <div className="min-h-screen flex items-center justify-center bg-slate-100">
  <div className="text-center">
- <div className="w-12 h-12 border-4 border-brand-orange/30 border-t-brand-orange rounded-full animate-spin mx-auto"></div>
- <p className="mt-4 text-gray-400 text-sm">Carregando curso...</p>
+ <div className="w-12 h-12 border-4 border-teal-600/20 border-t-teal-600 rounded-full animate-spin mx-auto"></div>
+ <p className="mt-4 text-slate-500 text-sm">Carregando curso...</p>
  </div>
  </div>
  );
@@ -250,373 +286,304 @@ function CursoDetailContent() {
 
  if (error || !data) {
  return (
- <div className="min-h-screen flex items-center justify-center bg-brand-dark px-4">
- <div className="text-center max-w-md">
- <div className="w-16 h-16 mx-auto rounded-2xl bg-red-500/10 text-red-400 flex items-center justify-center text-3xl mb-4">
- ⚠️
- </div>
- <h2 className="font-display text-xl font-bold text-white">{error || "Curso não encontrado"}</h2>
- <Link href="/aluno" className="mt-6 inline-flex text-brand-orange hover:text-brand-amber font-semibold transition">
- ← Voltar aos meus cursos
- </Link>
+ <div className="min-h-screen flex items-center justify-center bg-slate-100 px-4">
+ <div className="text-center max-w-md bg-white border border-slate-200 rounded-2xl p-8">
+ <div className="text-4xl mb-3">⚠️</div>
+ <h2 className="font-display text-lg font-bold text-slate-800">{error || "Curso não encontrado"}</h2>
+ <Link href="/aluno" className="mt-5 inline-flex text-teal-700 hover:text-teal-800 font-semibold">← Voltar aos meus cursos</Link>
  </div>
  </div>
  );
  }
 
  const { course, enrollment, attempts, certificate } = data;
- const currentModule = course.modules[activeModule];
  const assessment = course.assessments[0];
  const isCompleted = enrollment.status === "CONCLUIDO";
  const prova = data.prova;
  const certUrl = certificate ? `/api/aluno/certificado/${encodeURIComponent(certificate.code)}` : "";
 
+ const temApostila = !!data.apostila;
+ const unidades = unidadesDoCurso(course.slug, progresso?.totalPaginas || null);
+ const grupos = agrupar(unidades);
+ const feitas = new Set((progresso?.paginas ?? []).filter((x) => x.done).map((x) => x.page));
+ const prog = (u: UnidadeEstudo) => { let f = 0; for (let n = u.de; n <= u.ate; n++) if (feitas.has(n)) f++; return { f, t: u.ate - u.de + 1 }; };
+ const concluida = (u: UnidadeEstudo) => { const p = prog(u); return p.f >= p.t; };
+ const aulasFeitas = unidades.filter(concluida).length;
+ const estudoCompleto = unidades.length > 0 && aulasFeitas === unidades.length;
+ const proxima = Math.max(0, unidades.findIndex((u) => !concluida(u)));
+ const etapas = unidades.length + 2;
+ const feitasEtapas = aulasFeitas + (prova.aprovado ? 1 : 0) + (certificate ? 1 : 0);
+ const pct = progresso?.percentual ?? 0;
+ const linkAula = (i: number) => `/aluno/apostila/${course.slug}?u=${i}`;
+ const grupoAtual = grupos.findIndex((g) => g.aulas.some((a) => a.idx === proxima));
+ const aberto = (gi: number) => abertos[gi] ?? gi === grupoAtual;
+ const numeroUnidade = (gi: number) => grupos.slice(0, gi + 1).filter((g) => g.tipo === "modulo").length;
+
+ const IconeStatus = ({ ok, andamento, n }: { ok: boolean; andamento: boolean; n: number | string }) => (
+ <span className={`w-7 h-7 shrink-0 rounded-full flex items-center justify-center text-[11px] font-bold ${ok ? "bg-teal-600 text-white" : andamento ? "bg-teal-50 text-teal-700 ring-2 ring-teal-500" : "bg-slate-100 text-slate-500"}`}>
+ {ok ? "✓" : n}
+ </span>
+ );
+
+ const itemAvaliacao = (
+ <button onClick={() => { setActiveTab("avaliacao"); window.scrollTo({ top: 0 }); }} className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-sm transition ${activeTab === "avaliacao" ? "bg-teal-50 text-teal-800" : "hover:bg-slate-50 text-slate-700"}`}>
+ <span className={`w-7 h-7 shrink-0 rounded-full flex items-center justify-center text-[11px] ${prova.aprovado ? "bg-teal-600 text-white" : prova.liberada ? "bg-amber-100 text-amber-700" : "bg-slate-100 text-slate-400"}`}>
+ <i className={`fa-solid ${prova.aprovado ? "fa-check" : prova.liberada ? "fa-pen" : "fa-lock"}`}></i>
+ </span>
+ <span className="flex-1 min-w-0">
+ <span className="block font-semibold">Avaliação final</span>
+ <span className="block text-[11px] text-slate-500">{prova.aprovado ? `Aprovado · ${prova.melhorNota}%` : prova.liberada ? "Liberada — faça agora" : "Liberada ao concluir as aulas"}</span>
+ </span>
+ </button>
+ );
+
+ const itemCertificado = (
+ <button onClick={() => { setActiveTab("avaliacao"); window.scrollTo({ top: 0 }); }} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-sm hover:bg-slate-50 text-slate-700 transition">
+ <span className={`w-7 h-7 shrink-0 rounded-full flex items-center justify-center text-[11px] ${certificate ? "bg-teal-600 text-white" : prova.aprovado ? "bg-amber-100 text-amber-700" : "bg-slate-100 text-slate-400"}`}>
+ <i className={`fa-solid ${certificate ? "fa-check" : prova.aprovado ? "fa-award" : "fa-lock"}`}></i>
+ </span>
+ <span className="flex-1 min-w-0">
+ <span className="block font-semibold">Certificado</span>
+ <span className="block text-[11px] text-slate-500">{certificate ? "Emitido — baixar PDF" : prova.aprovado ? "Liberado — emita agora" : "Após a aprovação"}</span>
+ </span>
+ </button>
+ );
+
  return (
- <div className="min-h-screen flex flex-col bg-brand-dark">
- <header className="sticky top-0 z-40 bg-brand-dark/95 backdrop-blur-md border-b border-brand-border">
- <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[64px] flex items-center justify-between gap-4">
+ <div className="min-h-screen flex flex-col bg-slate-100 text-slate-800">
+ <header className="sticky top-0 z-40 bg-white border-b border-slate-200">
+ <div className="max-w-7xl mx-auto px-4 sm:px-6 h-[60px] flex items-center justify-between gap-3">
  <div className="flex items-center gap-3 min-w-0">
- <Link href="/aluno" className="shrink-0 text-gray-400 hover:text-white transition" title="Voltar">
- <i className="fa-solid fa-arrow-left text-lg"></i>
+ <Link href="/aluno" className="shrink-0 w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500" title="Meus cursos">
+ <i className="fa-solid fa-arrow-left"></i>
  </Link>
  <div className="min-w-0">
- <h1 className="font-display text-sm sm:text-base font-bold text-white truncate">{course.title}</h1>
- <span className="text-[11px] text-gray-400 uppercase tracking-wider">{course.category} · {course.hours}h</span>
+ <h1 className="font-display text-sm sm:text-base font-bold text-slate-800 truncate">{course.title}</h1>
+ <span className="block truncate text-[11px] text-slate-500 uppercase tracking-wider">{course.category} · {course.hours}h</span>
  </div>
  </div>
- <div className="flex items-center gap-3 shrink-0">
- {certificate && (
- <a
- href={certUrl}
- target="_blank"
- className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-full border border-emerald-500/20"
- >
- 🎓 Baixar certificado
- </a>
- )}
- <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${
- isCompleted
- ? "bg-emerald-500/15 text-emerald-400"
- : "bg-brand-orange/15 text-brand-orange"
- }`}>
- {isCompleted ? "Concluído" : "Em andamento"}
+ <span className={`shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full ${isCompleted || certificate ? "bg-teal-50 text-teal-700" : "bg-slate-100 text-slate-600"}`}>
+ {isCompleted || certificate ? "Concluído" : "Em andamento"}
  </span>
- </div>
  </div>
  </header>
 
- <div className={`flex-1 max-w-7xl mx-auto w-full grid grid-cols-1 gap-0 ${"lg:grid-cols-[280px_1fr]"}`}>
- <aside className={`border-r border-brand-border bg-brand-deep hidden lg:block overflow-y-auto max-h-[calc(100vh-64px)] sticky top-[64px]`}>
+ <div className="flex-1 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-[300px_1fr]">
+ {/* ── Lateral: trilha do curso ── */}
+ <aside className="hidden lg:block bg-white border-r border-slate-200 overflow-y-auto max-h-[calc(100vh-60px)] sticky top-[60px]">
  <div className="p-4">
- <h2 className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">Meu curso</h2>
- <nav className="space-y-1">
- <button
- onClick={() => setActiveTab("conteudo")}
- className={`w-full text-left px-3 py-2.5 rounded-lg text-sm transition flex items-center gap-2 ${activeTab === "conteudo" ? "bg-brand-orange/10 text-brand-orange font-medium" : "text-gray-300 hover:bg-white/5 hover:text-white"}`}
- >
- <i className="fa-solid fa-route"></i>
- Trilha de estudo
- {progresso && <span className="ml-auto text-[10px] text-gray-400">{progresso.percentual}%</span>}
- </button>
- {data.apostila && (
- <Link href={`/aluno/apostila/${course.slug}`} className="w-full text-left px-3 py-2.5 rounded-lg text-sm transition flex items-center gap-2 text-gray-300 hover:bg-white/5 hover:text-white">
- <i className="fa-solid fa-book-open"></i>
- Estudar a apostila
- </Link>
- )}
- </nav>
-
- {assessment && (
- <div className="mt-6 pt-4 border-t border-brand-border">
- <button
- onClick={() => setActiveTab("avaliacao")}
- className={`w-full text-left px-3 py-2.5 rounded-lg text-sm transition flex items-center gap-2 ${
- activeTab === "avaliacao"
- ? "bg-brand-orange/10 text-brand-orange font-medium"
- : "text-gray-300 hover:bg-white/5 hover:text-white"
- }`}
- >
- <i className="fa-solid fa-clipboard-check"></i>
- Avaliação Final
- {attempts.length > 0 && (
- <span className={`ml-auto text-[10px] px-1.5 py-0.5 rounded-full ${
- attempts[0].passed ? "bg-emerald-500/20 text-emerald-400" : "bg-red-500/20 text-red-400"
- }`}>
- {attempts[0].score}%
- </span>
- )}
- </button>
- </div>
- )}
- </div>
- </aside>
-
- <div className={`lg:hidden border-b border-brand-border bg-brand-deep p-3 overflow-x-auto`}>
- <div className="flex gap-2 min-w-max">
- <button
- onClick={() => setActiveTab("conteudo")}
- className={`px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition ${activeTab === "conteudo" ? "bg-brand-orange text-white" : "bg-brand-card border border-brand-border text-gray-300"}`}
- >
- 📚 Trilha de estudo
- </button>
- {assessment && (
- <button
- onClick={() => setActiveTab("avaliacao")}
- className={`px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition ${
- activeTab === "avaliacao"
- ? "bg-brand-orange text-white"
- : "bg-brand-card border border-brand-border text-gray-300"
- }`}
- >
- 📝 Avaliação
- </button>
- )}
+ <div className="flex items-center gap-3 px-1 pb-4 border-b border-slate-100">
+ <Anel feito={feitasEtapas} total={etapas} tamanho={56} />
+ <div className="min-w-0">
+ <p className="text-xs uppercase tracking-wider text-slate-500 font-semibold">Minha trilha</p>
+ <p className="text-sm text-slate-700">{pct}% da apostila estudada</p>
  </div>
  </div>
-
- <main className="p-6 sm:p-8 lg:p-10 overflow-y-auto max-h-[calc(100vh-64px)]">
- {activeTab === "conteudo" && (() => {
- const unidades = progresso && progresso.totalPaginas ? unidadesDoCurso(course.slug, progresso.totalPaginas) : [];
- const feitas = new Set((progresso?.paginas ?? []).filter((x) => x.done).map((x) => x.page));
- const prog = (de: number, ate: number) => { let f = 0; for (let n = de; n <= ate; n++) if (feitas.has(n)) f++; return { f, t: ate - de + 1 }; };
- const concl = unidades.filter((u) => { const p = prog(u.de, u.ate); return p.f === p.t; }).length;
- const proxima = Math.max(0, unidades.findIndex((u) => { const p = prog(u.de, u.ate); return p.f < p.t; }));
- const etapas = unidades.length + 2;
- const feitasEtapas = concl + (prova.aprovado ? 1 : 0) + (certificate ? 1 : 0);
- const pct = progresso?.percentual ?? 0;
+ <button onClick={() => setActiveTab("conteudo")} className={`mt-3 w-full flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold ${activeTab === "conteudo" ? "bg-teal-50 text-teal-800" : "text-slate-600 hover:bg-slate-50"}`}>
+ <i className="fa-solid fa-list-ul"></i> Visão geral do curso
+ </button>
+ <p className="mt-4 mb-1.5 px-3 text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Unidades</p>
+ <nav className="space-y-0.5">
+ {grupos.map((g, gi) => {
+ const ok = g.aulas.every((a) => concluida(a.u));
+ const and = !ok && g.aulas.some((a) => prog(a.u).f > 0);
  return (
- <div className="max-w-3xl space-y-5 mb-8">
- <div className="rounded-2xl overflow-hidden border border-brand-border">
- <div className="bg-gradient-to-r from-[#0d4f63] to-[#0b3a4a] px-5 py-4 flex items-center gap-4">
- <div className="flex-1 min-w-0">
- <p className="text-[12px] text-cyan-100/80">{course.title} · {course.hours} horas</p>
- <h2 className="font-display text-xl sm:text-2xl font-extrabold text-white">Minha trilha de estudo</h2>
- <div className="mt-2 h-1.5 rounded-full bg-white/15 overflow-hidden"><div className="h-full bg-white" style={{ width: `${pct}%` }} /></div>
- <p className="text-[11px] text-cyan-100/80 mt-1">{pct}% da apostila estudada{progresso && progresso.minutosRestantes > 0 ? ` · cerca de ${progresso.minutosRestantes} min restantes` : ""}</p>
- </div>
- <div className="shrink-0 w-16 h-16 rounded-full border-4 border-white/30 flex items-center justify-center text-white text-sm font-bold">{feitasEtapas}/{etapas}</div>
- </div>
- <div className="bg-brand-card px-5 py-4 flex flex-col sm:flex-row gap-3 sm:items-center">
- <p className="text-sm text-gray-300 flex-1">
- {data.apostila ? (unidades.length ? `Apostila dividida em ${unidades.length} unidades curtas. Estude uma por vez — a avaliação final e o certificado estão no fim da trilha.` : "Carregando unidades…") : "A apostila deste curso está sendo preparada e aparecerá aqui em breve."}
- </p>
- {data.apostila && unidades.length > 0 && (
- <Link href={`/aluno/apostila/${course.slug}?u=${proxima}`} className="shrink-0 bg-gradient-brand text-white font-semibold text-sm px-5 py-2.5 rounded-xl text-center shadow-lg shadow-brand-orange/25">
- {concl === unidades.length ? "Revisar a apostila" : pct > 0 ? `Continuar: unidade ${proxima + 1}` : "Começar a estudar"}
- </Link>
- )}
- </div>
- </div>
-
- <div className="space-y-2">
- {unidades.map((u, i) => {
- const p = prog(u.de, u.ate);
- const ok = p.f === p.t;
- return (
- <Link key={i} href={`/aluno/apostila/${course.slug}?u=${i}`} className="flex items-center gap-3 bg-brand-card border border-brand-border hover:border-brand-orange/50 rounded-xl px-4 py-3 transition">
- <span className={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center text-xs font-bold ${ok ? "bg-emerald-600 text-white" : p.f > 0 ? "bg-brand-orange text-white" : "bg-white/10 text-gray-300"}`}>{ok ? "✓" : i + 1}</span>
- <span className="flex-1 min-w-0">
- <span className="block text-sm font-semibold text-sky-300 leading-snug">{u.titulo}</span>
- <span className="block text-xs text-gray-500 mt-0.5">{p.t} páginas{u.horas ? ` · ${u.horas}` : ""}</span>
- </span>
- <span className="shrink-0 text-xs font-bold text-gray-300">{p.f} de {p.t}</span>
+ <Link key={gi} href={temApostila ? linkAula(g.aulas.find((a) => !concluida(a.u))?.idx ?? g.aulas[0].idx) : "#"} className="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-slate-700 hover:bg-slate-50 transition">
+ <IconeStatus ok={ok} andamento={and} n={gi + 1} />
+ <span className="flex-1 min-w-0 leading-snug line-clamp-2">{g.titulo}</span>
  </Link>
  );
  })}
- {assessment && (
- <button onClick={() => setActiveTab("avaliacao")} className="w-full flex items-center gap-3 bg-brand-card border border-emerald-500/40 hover:border-emerald-400 rounded-xl px-4 py-3 text-left transition">
- <span className={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center text-sm ${prova.aprovado ? "bg-emerald-600 text-white" : "bg-emerald-600/20 text-emerald-300"}`}>{prova.aprovado ? "✓" : "?"}</span>
- <span className="flex-1 min-w-0">
- <span className="block text-sm font-semibold text-emerald-300">Avaliação final</span>
- <span className="block text-xs text-gray-500 mt-0.5">{assessment.totalQuestoes} questões · nota mínima {assessment.minScore}%{prova.melhorNota != null ? ` · sua melhor nota: ${prova.melhorNota}%` : ""}</span>
- </span>
- <span className="shrink-0 text-xs font-bold text-emerald-300">{prova.aprovado ? "Aprovado" : prova.liberada ? "Fazer" : "Aguarde"}</span>
+ </nav>
+ <div className="mt-3 pt-3 border-t border-slate-100 space-y-0.5">
+ {assessment && itemAvaliacao}
+ {itemCertificado}
+ </div>
+ </div>
+ </aside>
+
+ <main className="p-4 sm:p-6 lg:p-8 min-w-0">
+ {/* Abas no celular */}
+ <div className="lg:hidden grid grid-cols-2 gap-1 p-1 mb-4 bg-white border border-slate-200 rounded-xl">
+ <button onClick={() => setActiveTab("conteudo")} className={`py-2 rounded-lg text-sm font-semibold ${activeTab === "conteudo" ? "bg-teal-600 text-white" : "text-slate-600"}`}>Aulas</button>
+ <button onClick={() => setActiveTab("avaliacao")} className={`py-2 rounded-lg text-sm font-semibold ${activeTab === "avaliacao" ? "bg-teal-600 text-white" : "text-slate-600"}`}>
+ {prova.liberada || prova.aprovado ? "Avaliação" : "🔒 Avaliação"}
  </button>
- )}
- <div className={`flex items-center gap-3 rounded-xl px-4 py-3 border ${certificate ? "bg-emerald-500/10 border-emerald-500/40" : "bg-brand-card border-brand-border"}`}>
- <span className={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center text-sm ${certificate ? "bg-emerald-600 text-white" : "bg-white/10 text-gray-400"}`}>{certificate ? "✓" : "🎓"}</span>
- <span className="flex-1 min-w-0">
- <span className="block text-sm font-semibold text-white">Certificado de conclusão</span>
- <span className="block text-xs text-gray-500 mt-0.5">{certificate ? `Código ${certificate.code}` : prova.aprovado ? "Liberado — emita agora com seu nome e CPF" : "Liberado após a aprovação na avaliação final"}</span>
- </span>
- {certificate ? (
- <a href={certUrl} target="_blank" className="shrink-0 text-xs font-bold text-emerald-300">Baixar PDF</a>
- ) : prova.aprovado ? (
- <button onClick={() => setActiveTab("avaliacao")} className="shrink-0 text-xs font-bold text-brand-orange">Emitir</button>
+ </div>
+
+ {activeTab === "conteudo" && (
+ <div className="max-w-3xl space-y-4">
+ <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+ <div className="bg-teal-700 px-5 py-4 flex items-center gap-4">
+ <div className="flex-1 min-w-0">
+ <p className="text-xs text-teal-100">{course.title} · {course.hours} horas</p>
+ <h2 className="font-display text-xl font-bold text-white">Minha trilha de estudo</h2>
+ <div className="mt-2 h-1.5 rounded-full bg-white/25 overflow-hidden"><div className="h-full bg-white rounded-full" style={{ width: `${pct}%` }} /></div>
+ <p className="text-[11px] text-teal-100 mt-1">{aulasFeitas} de {unidades.length} aulas concluídas{progresso && progresso.minutosRestantes > 0 ? ` · cerca de ${progresso.minutosRestantes} min restantes` : ""}</p>
+ </div>
+ <div className="bg-white rounded-full p-0.5"><Anel feito={feitasEtapas} total={etapas} /></div>
+ </div>
+ <div className="px-5 py-4 flex flex-col sm:flex-row gap-3 sm:items-center">
+ <p className="text-sm text-slate-600 flex-1">
+ {temApostila
+ ? estudoCompleto
+ ? "Você concluiu todas as aulas. A avaliação final está liberada."
+ : "Estude uma aula por vez. Ao concluir todas, a avaliação final é liberada e, com a aprovação, você emite o certificado."
+ : "A apostila deste curso está sendo publicada e aparecerá aqui em breve."}
+ </p>
+ {temApostila && unidades.length > 0 && (
+ estudoCompleto && !prova.aprovado ? (
+ <button onClick={() => setActiveTab("avaliacao")} className="shrink-0 bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm px-5 py-2.5 rounded-xl">Fazer a avaliação final</button>
  ) : (
- <span className="shrink-0 text-xs text-gray-500">🔒</span>
+ <Link href={linkAula(proxima)} className="shrink-0 bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm px-5 py-2.5 rounded-xl text-center">
+ {estudoCompleto ? "Revisar a apostila" : pct > 0 ? `Continuar: aula ${proxima + 1}` : "Começar a estudar"}
+ </Link>
+ )
  )}
  </div>
  </div>
 
- {data.apostila && (
- <p className="text-xs text-gray-500">
- Prefere o arquivo inteiro? <a href={`/api/aluno/apostila/${course.slug}?baixar=1`} className="text-gray-300 underline">Baixar a apostila completa em PDF</a>.
+ {/* Unidades (acordeão) */}
+ {grupos.map((g, gi) => {
+ const ok = g.aulas.every((a) => concluida(a.u));
+ const feitasG = g.aulas.filter((a) => concluida(a.u)).length;
+ const isOpen = aberto(gi);
+ return (
+ <div key={gi} className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+ <button onClick={() => setAbertos({ ...abertos, [gi]: !isOpen })} className="w-full flex items-center gap-3 px-4 sm:px-5 py-3.5 text-left hover:bg-slate-50">
+ <IconeStatus ok={ok} andamento={!ok && feitasG > 0} n={gi + 1} />
+ <span className="flex-1 min-w-0">
+ <span className="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold">{g.tipo === "intro" ? "Introdução" : g.tipo === "encerramento" ? "Encerramento" : `Unidade ${numeroUnidade(gi)}`}{g.horas ? ` · ${g.horas}` : ""}</span>
+ <span className="block text-sm sm:text-[15px] font-semibold text-slate-800 leading-snug">{g.titulo}</span>
+ </span>
+ <span className="shrink-0 text-xs text-slate-500">{feitasG}/{g.aulas.length}</span>
+ <i className={`fa-solid fa-chevron-down text-xs text-slate-400 transition ${isOpen ? "rotate-180" : ""}`}></i>
+ </button>
+ {isOpen && (
+ <div className="border-t border-slate-100 divide-y divide-slate-100">
+ {g.aulas.map(({ idx, u }, ai) => {
+ const p = prog(u);
+ const okA = p.f >= p.t;
+ return (
+ <div key={idx} className="flex items-center gap-3 px-4 sm:px-5 py-3 pl-6 sm:pl-14">
+ <span className={`w-8 h-8 shrink-0 rounded-lg flex items-center justify-center ${okA ? "bg-teal-50 text-teal-600" : "bg-slate-100 text-slate-500"}`}><i className="fa-solid fa-book-open text-xs"></i></span>
+ <span className="flex-1 min-w-0">
+ <span className="block text-sm font-medium text-slate-700">{g.aulas.length > 1 ? `Aula ${ai + 1} de ${g.aulas.length}` : "Aula"} · leitura da apostila</span>
+ <span className="block text-xs text-slate-500">{p.t} páginas · {okA ? "concluída" : p.f > 0 ? `${p.f} de ${p.t} lidas` : "não iniciada"}</span>
+ </span>
+ {temApostila ? (
+ <Link href={linkAula(idx)} className={`shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg ${okA ? "text-teal-700 hover:bg-teal-50" : "bg-teal-600 text-white hover:bg-teal-700"}`}>{okA ? "Revisar" : p.f > 0 ? "Continuar" : "Estudar"}</Link>
+ ) : (
+ <span className="shrink-0 text-xs text-slate-400">Em breve</span>
+ )}
+ </div>
+ );
+ })}
+ </div>
+ )}
+ </div>
+ );
+ })}
+
+ {/* Etapa final */}
+ {assessment && (
+ <div className={`bg-white border rounded-2xl px-4 sm:px-5 py-4 flex items-center gap-3 ${prova.liberada && !prova.aprovado ? "border-amber-300" : "border-slate-200"}`}>
+ <span className={`w-10 h-10 shrink-0 rounded-full flex items-center justify-center ${prova.aprovado ? "bg-teal-600 text-white" : prova.liberada ? "bg-amber-100 text-amber-700" : "bg-slate-100 text-slate-400"}`}>
+ <i className={`fa-solid ${prova.aprovado ? "fa-check" : prova.liberada ? "fa-pen" : "fa-lock"}`}></i>
+ </span>
+ <span className="flex-1 min-w-0">
+ <span className="block text-sm font-semibold text-slate-800">Avaliação final</span>
+ <span className="block text-xs text-slate-500">{assessment.totalQuestoes} questões · nota mínima {assessment.minScore}%{prova.aprovado ? ` · aprovado com ${prova.melhorNota}%` : prova.liberada ? "" : " · liberada após concluir todas as aulas"}</span>
+ </span>
+ <button onClick={() => setActiveTab("avaliacao")} className={`shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg ${prova.liberada && !prova.aprovado ? "bg-amber-500 text-white hover:bg-amber-600" : "text-slate-600 hover:bg-slate-100"}`}>
+ {prova.aprovado ? "Ver resultado" : prova.liberada ? "Fazer agora" : "Ver detalhes"}
+ </button>
+ </div>
+ )}
+ <div className="bg-white border border-slate-200 rounded-2xl px-4 sm:px-5 py-4 flex items-center gap-3">
+ <span className={`w-10 h-10 shrink-0 rounded-full flex items-center justify-center ${certificate ? "bg-teal-600 text-white" : prova.aprovado ? "bg-amber-100 text-amber-700" : "bg-slate-100 text-slate-400"}`}>
+ <i className={`fa-solid ${certificate ? "fa-check" : prova.aprovado ? "fa-award" : "fa-lock"}`}></i>
+ </span>
+ <span className="flex-1 min-w-0">
+ <span className="block text-sm font-semibold text-slate-800">Certificado de conclusão</span>
+ <span className="block text-xs text-slate-500">{certificate ? `Código ${certificate.code}` : prova.aprovado ? "Liberado — emita com seu nome e CPF" : "Liberado após a aprovação na avaliação final"}</span>
+ </span>
+ {certificate ? (
+ <a href={certUrl} target="_blank" className="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg bg-teal-600 text-white hover:bg-teal-700">Baixar PDF</a>
+ ) : prova.aprovado ? (
+ <button onClick={() => setActiveTab("avaliacao")} className="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg bg-amber-500 text-white hover:bg-amber-600">Emitir</button>
+ ) : null}
+ </div>
+
+ {temApostila && (
+ <p className="text-xs text-slate-500 px-1">
+ Prefere o arquivo inteiro? <a href={`/api/aluno/apostila/${course.slug}?baixar=1`} className="text-slate-700 underline">Baixar a apostila completa em PDF</a>. O progresso só conta lendo aqui na plataforma.
  </p>
  )}
 
  {garantia && (garantia.prazoAte || garantia.pedido) && (
- <div className="bg-brand-card border border-brand-border rounded-2xl p-5">
+ <div className="bg-white border border-slate-200 rounded-2xl p-5">
  <div className="flex items-start gap-3">
- <span className="text-2xl">🛡️</span>
+ <span className="w-10 h-10 shrink-0 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center"><i className="fa-solid fa-shield-halved"></i></span>
  <div className="flex-1 min-w-0">
- <h3 className="font-display font-bold text-white">Garantia de 7 dias</h3>
- <p className="text-sm text-gray-400 mt-1">
+ <h3 className="font-semibold text-slate-800 text-sm">Garantia de 7 dias</h3>
+ <p className="text-sm text-slate-500 mt-0.5">
  {garantia.pedido
  ? `Pedido de cancelamento ${garantia.pedido.status === "reembolsado" ? "concluído — valor estornado" : "registrado"} em ${new Date(garantia.pedido.criadoEm).toLocaleDateString("pt-BR")}. ${garantia.pedido.detalhe ?? ""}`
  : garantia.elegivel
- ? `Se o curso não for para você, cancele até ${new Date(garantia.prazoAte!).toLocaleDateString("pt-BR")} e receba 100% do valor de volta pelo mesmo meio de pagamento.`
+ ? `Se o curso não for para você, cancele até ${new Date(garantia.prazoAte!).toLocaleDateString("pt-BR")} e receba 100% do valor de volta.`
  : garantia.motivo}
  </p>
  </div>
  {garantia.elegivel && !cancelarAberto && (
- <button onClick={() => setCancelarAberto(true)} className="shrink-0 text-xs font-semibold text-gray-300 border border-brand-border rounded-lg px-3 py-2 hover:text-white">Cancelar compra</button>
+ <button onClick={() => setCancelarAberto(true)} className="shrink-0 text-xs font-semibold text-slate-600 border border-slate-200 rounded-lg px-3 py-2 hover:bg-slate-50">Cancelar compra</button>
  )}
  </div>
  {garantia.elegivel && cancelarAberto && (
- <form onSubmit={pedirCancelamento} className="mt-4 space-y-3 border-t border-brand-border pt-4">
- <label className="block text-sm text-gray-300">Conte o motivo (opcional)</label>
- <textarea value={cancelMotivo} onChange={(e) => setCancelMotivo(e.target.value)} maxLength={500} rows={2} className="w-full bg-brand-dark border border-brand-border rounded-xl px-3 py-2 text-sm text-white" />
- <label className="flex items-start gap-2 text-sm text-gray-300">
- <input type="checkbox" checked={cancelOk} onChange={(e) => setCancelOk(e.target.checked)} className="mt-1 accent-brand-orange" />
+ <form onSubmit={pedirCancelamento} className="mt-4 space-y-3 border-t border-slate-100 pt-4">
+ <label className="block text-sm text-slate-600">Conte o motivo (opcional)</label>
+ <textarea value={cancelMotivo} onChange={(e) => setCancelMotivo(e.target.value)} maxLength={500} rows={2} className="w-full bg-white border border-slate-300 focus:border-teal-500 rounded-xl px-3 py-2 text-sm text-slate-800 outline-none" />
+ <label className="flex items-start gap-2 text-sm text-slate-600">
+ <input type="checkbox" checked={cancelOk} onChange={(e) => setCancelOk(e.target.checked)} className="mt-1 accent-teal-600" />
  Entendo que o acesso à apostila, à avaliação e ao certificado será encerrado imediatamente.
  </label>
- {cancelMsg && <p className="text-sm text-red-400">{cancelMsg}</p>}
+ {cancelMsg && <p className="text-sm text-red-600">{cancelMsg}</p>}
  <div className="flex gap-2">
  <button type="submit" disabled={cancelando} className="bg-red-600 hover:bg-red-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl disabled:opacity-50">{cancelando ? "Cancelando…" : "Confirmar cancelamento e reembolso"}</button>
- <button type="button" onClick={() => setCancelarAberto(false)} className="text-sm text-gray-400 px-3">Voltar</button>
+ <button type="button" onClick={() => setCancelarAberto(false)} className="text-sm text-slate-500 px-3">Voltar</button>
  </div>
  </form>
  )}
  </div>
  )}
  </div>
- );
- })()}
-
- {activeTab === "conteudo" && !data.apostila && currentModule && (
- <div className="max-w-3xl">
- <div className="mb-6">
- <span className="text-xs font-semibold uppercase tracking-wider text-brand-orange">
- Módulo {String(currentModule.order).padStart(2, "0")}
- </span>
- <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white mt-2">
- {currentModule.title}
- </h2>
- </div>
-
- {currentModule.content && (
- <div className="prose prose-invert prose-lg max-w-none mb-8">
- <div className="text-gray-300 leading-relaxed whitespace-pre-line">
- {currentModule.content}
- </div>
- </div>
  )}
 
- {currentModule.pdfUrl && (
- <div className="bg-brand-card border border-brand-border rounded-xl p-5 flex items-center gap-4 mb-8">
- <div className="w-12 h-12 rounded-lg bg-red-500/10 text-red-400 flex items-center justify-center text-xl shrink-0">
- <i className="fa-solid fa-file-pdf"></i>
- </div>
- <div className="flex-1 min-w-0">
- <p className="text-white font-medium text-sm">Apostila do Módulo</p>
- <p className="text-gray-400 text-xs mt-0.5 truncate">Material complementar em PDF</p>
- </div>
- <a
- href={currentModule.pdfUrl}
- target="_blank"
- rel="noopener"
- className="shrink-0 bg-brand-orange/10 hover:bg-brand-orange/20 text-brand-orange font-semibold text-xs px-4 py-2 rounded-lg transition"
- >
- Baixar PDF
- </a>
- </div>
- )}
-
- {currentModule.lessons.length > 0 && (
- <div className="space-y-4">
- <h3 className="font-display text-lg font-bold text-white">Aulas deste módulo</h3>
- {currentModule.lessons.map((lesson) => (
- <div key={lesson.id} className="bg-brand-card border border-brand-border rounded-xl p-5">
- <div className="flex items-start gap-3">
- <div className="w-8 h-8 rounded-lg bg-brand-soft text-gray-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
- {lesson.order}
- </div>
- <div className="flex-1">
- <h4 className="text-white font-semibold text-sm">{lesson.title}</h4>
- {lesson.content && (
- <p className="text-gray-400 text-sm mt-2 leading-relaxed whitespace-pre-line">
- {lesson.content}
+ {activeTab === "avaliacao" && (
+ <div className="max-w-3xl space-y-5">
+ <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6">
+ <span className="text-xs font-semibold uppercase tracking-wider text-teal-700">Etapa final</span>
+ <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-800 mt-1">Avaliação final</h2>
+ {assessment ? (
+ <p className="text-sm text-slate-500 mt-2">
+ {assessment.totalQuestoes} questões de múltipla escolha, corrigidas automaticamente. Nota mínima: <strong className="text-slate-700">{assessment.minScore}%</strong>. Com a aprovação, você emite o seu certificado aqui mesmo.
  </p>
+ ) : (
+ <p className="text-sm text-slate-500 mt-2">A avaliação deste curso ainda não foi cadastrada.</p>
  )}
  </div>
- </div>
- </div>
- ))}
- </div>
- )}
 
- <div className="flex items-center justify-between mt-10 pt-6 border-t border-brand-border">
- <button
- onClick={() => setActiveModule(Math.max(0, activeModule - 1))}
- disabled={activeModule === 0}
- className="text-sm font-medium text-gray-400 hover:text-white transition disabled:opacity-30 disabled:cursor-not-allowed"
- >
- ← Módulo anterior
- </button>
- {activeModule < course.modules.length - 1 ? (
- <button
- onClick={() => setActiveModule(activeModule + 1)}
- className="text-sm font-medium text-brand-orange hover:text-brand-amber transition"
- >
- Próximo módulo →
- </button>
- ) : assessment ? (
- <button
- onClick={() => setActiveTab("avaliacao")}
- className="bg-gradient-brand text-white font-semibold text-sm px-5 py-2.5 rounded-xl shadow-lg shadow-brand-orange/25 transition"
- >
- Ir para Avaliação Final →
- </button>
- ) : null}
- </div>
- </div>
- )}
-
- {activeTab === "avaliacao" && assessment && (
- <div className="max-w-3xl">
- <div className="mb-8">
- <span className="text-xs font-semibold uppercase tracking-wider text-brand-orange">
- Avaliação Final
- </span>
- <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white mt-2">
- Prova de Conhecimentos
- </h2>
- <p className="text-gray-400 mt-2">
- {assessment.totalQuestoes} questões de múltipla escolha, corrigidas automaticamente.
- Aproveitamento mínimo: <strong className="text-white">{assessment.minScore}%</strong>. Ao ser aprovado, você mesmo emite o seu certificado.
- </p>
- </div>
-
- {attempts.length > 0 && (
- <div className="mb-8 bg-brand-card border border-brand-border rounded-xl p-5">
- <h3 className="text-sm font-semibold text-white mb-3">Histórico de tentativas</h3>
+ {assessment && attempts.length > 0 && (
+ <div className="bg-white border border-slate-200 rounded-2xl p-5">
+ <h3 className="text-sm font-semibold text-slate-800 mb-3">Histórico de tentativas</h3>
  <div className="space-y-2">
  {attempts.map((attempt) => (
  <div key={attempt.id} className="flex items-center justify-between text-sm">
- <span className="text-gray-400">Tentativa {attempt.attemptNumber}</span>
+ <span className="text-slate-500">Tentativa {attempt.attemptNumber}</span>
  <div className="flex items-center gap-3">
- <span className="text-gray-400 text-xs">
- {new Date(attempt.completedAt).toLocaleDateString("pt-BR")}
- </span>
- <span className={`font-bold ${attempt.passed ? "text-emerald-400" : "text-red-400"}`}>
- {attempt.score}%
- </span>
- <span className={`text-xs px-2 py-0.5 rounded-full ${
- attempt.passed ? "bg-emerald-500/15 text-emerald-400" : "bg-red-500/15 text-red-400"
- }`}>
- {attempt.passed ? "Aprovado" : "Reprovado"}
- </span>
+ <span className="text-slate-400 text-xs">{new Date(attempt.completedAt).toLocaleDateString("pt-BR")}</span>
+ <span className={`font-bold ${attempt.passed ? "text-teal-700" : "text-red-600"}`}>{attempt.score}%</span>
+ <span className={`text-xs px-2 py-0.5 rounded-full ${attempt.passed ? "bg-teal-50 text-teal-700" : "bg-red-50 text-red-600"}`}>{attempt.passed ? "Aprovado" : "Reprovado"}</span>
  </div>
  </div>
  ))}
@@ -624,129 +591,95 @@ function CursoDetailContent() {
  </div>
  )}
 
- {lastResult && (
- <div className={`mb-8 rounded-xl p-6 text-center border ${
- lastResult.passed
- ? "bg-emerald-500/10 border-emerald-500/30"
- : "bg-red-500/10 border-red-500/30"
- }`}>
- <div className="text-4xl mb-3">{lastResult.passed ? "🎉" : "📚"}</div>
- <h3 className={`font-display text-xl font-bold ${lastResult.passed ? "text-emerald-400" : "text-red-400"}`}>
- {lastResult.passed ? "Parabéns! Você foi aprovado!" : "Não foi desta vez..."}
- </h3>
- <p className="text-white font-bold text-2xl mt-2">{lastResult.score}%</p>
- {lastResult.total ? <p className="text-gray-300 text-sm">{lastResult.acertos} de {lastResult.total} questões corretas</p> : null}
- <p className="text-gray-400 text-sm mt-1">
- {lastResult.passed
- ? certificate ? "Seu certificado já foi emitido." : "Emita agora o seu certificado logo abaixo."
- : `Você precisa de pelo menos ${assessment.minScore}% para ser aprovado. Revise a apostila e tente novamente.`}
+ {assessment && lastResult && (
+ <div className={`rounded-2xl p-6 text-center border ${lastResult.passed ? "bg-teal-50 border-teal-200" : "bg-red-50 border-red-200"}`}>
+ <div className="text-4xl mb-2">{lastResult.passed ? "🎉" : "📚"}</div>
+ <h3 className={`font-display text-lg font-bold ${lastResult.passed ? "text-teal-800" : "text-red-700"}`}>{lastResult.passed ? "Parabéns! Você foi aprovado!" : "Não foi desta vez..."}</h3>
+ <p className="text-slate-800 font-bold text-2xl mt-1">{lastResult.score}%</p>
+ {lastResult.total ? <p className="text-slate-600 text-sm">{lastResult.acertos} de {lastResult.total} questões corretas</p> : null}
+ <p className="text-slate-500 text-sm mt-1">
+ {lastResult.passed ? (certificate ? "Seu certificado já foi emitido." : "Emita agora o seu certificado logo abaixo.") : `Você precisa de pelo menos ${assessment.minScore}% para ser aprovado. Revise a apostila e tente novamente.`}
  </p>
  </div>
  )}
 
  {certificate && (
- <div className="mb-8 bg-gradient-to-br from-emerald-500/10 to-emerald-500/5 border border-emerald-500/25 rounded-xl p-6 text-center">
- <div className="text-4xl mb-3">🎓</div>
- <h3 className="font-display text-lg font-bold text-white">Certificado emitido!</h3>
- <p className="text-gray-400 text-sm mt-1 mb-4">
- Código de autenticidade: <code className="text-emerald-400 font-mono text-xs">{certificate.code}</code>
- </p>
+ <div className="bg-white border border-teal-200 rounded-2xl p-6 text-center">
+ <div className="text-4xl mb-2">🎓</div>
+ <h3 className="font-display text-lg font-bold text-slate-800">Certificado emitido!</h3>
+ <p className="text-slate-500 text-sm mt-1 mb-4">Código de autenticidade: <code className="text-teal-700 font-mono text-xs">{certificate.code}</code></p>
  <div className="flex flex-col sm:flex-row gap-2 justify-center">
- <a href={certUrl} target="_blank" className="inline-flex justify-center items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition">
- Baixar certificado (PDF)
- </a>
- <Link href={`/verificar-certificado?code=${encodeURIComponent(certificate.code)}`} target="_blank" className="inline-flex justify-center items-center gap-2 border border-brand-border text-gray-200 hover:text-white text-sm px-5 py-2.5 rounded-xl">
- Ver página de verificação
- </Link>
+ <a href={certUrl} target="_blank" className="inline-flex justify-center items-center gap-2 bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm px-5 py-2.5 rounded-xl">Baixar certificado (PDF)</a>
+ <Link href={`/verificar-certificado?code=${encodeURIComponent(certificate.code)}`} target="_blank" className="inline-flex justify-center items-center gap-2 border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm px-5 py-2.5 rounded-xl">Ver página de verificação</Link>
  </div>
  </div>
  )}
 
  {prova.aprovado && !certificate && (
- <form onSubmit={emitirCertificado} className="mb-8 bg-brand-card border border-emerald-500/30 rounded-xl p-5 sm:p-6 space-y-4">
+ <form onSubmit={emitirCertificado} className="bg-white border border-teal-200 rounded-2xl p-5 sm:p-6 space-y-4">
  <div>
- <h3 className="font-display text-lg font-bold text-white">Emitir meu certificado</h3>
- <p className="text-gray-400 text-sm mt-1">Confira com atenção: o nome e o CPF ficam gravados no certificado e não podem ser alterados depois.</p>
+ <h3 className="font-display text-lg font-bold text-slate-800">Emitir meu certificado</h3>
+ <p className="text-slate-500 text-sm mt-1">Confira com atenção: o nome e o CPF ficam gravados no certificado e não podem ser alterados depois.</p>
  </div>
  <div>
- <label className="block text-sm font-medium text-gray-300 mb-1.5">Nome completo (como deve aparecer no certificado)</label>
- <input value={certNome} onChange={(e) => setCertNome(e.target.value)} required minLength={5} maxLength={120} className="w-full bg-brand-dark border border-brand-border focus:border-brand-orange rounded-xl px-4 py-3 text-sm text-white outline-none" />
+ <label className="block text-sm font-medium text-slate-600 mb-1.5">Nome completo (como deve aparecer no certificado)</label>
+ <input value={certNome} onChange={(e) => setCertNome(e.target.value)} required minLength={5} maxLength={120} className="w-full bg-white border border-slate-300 focus:border-teal-500 rounded-xl px-4 py-3 text-sm text-slate-800 outline-none" />
  </div>
  <div>
- <label className="block text-sm font-medium text-gray-300 mb-1.5">CPF</label>
- <input value={certCpf} onChange={(e) => setCertCpf(e.target.value)} required inputMode="numeric" maxLength={14} placeholder="000.000.000-00" className="w-full bg-brand-dark border border-brand-border focus:border-brand-orange rounded-xl px-4 py-3 text-sm text-white outline-none" />
+ <label className="block text-sm font-medium text-slate-600 mb-1.5">CPF</label>
+ <input value={certCpf} onChange={(e) => setCertCpf(e.target.value)} required inputMode="numeric" maxLength={14} placeholder="000.000.000-00" className="w-full bg-white border border-slate-300 focus:border-teal-500 rounded-xl px-4 py-3 text-sm text-slate-800 outline-none" />
  </div>
- <label className="flex items-start gap-2 text-sm text-gray-300">
- <input type="checkbox" checked={certOk} onChange={(e) => setCertOk(e.target.checked)} className="mt-1 accent-brand-orange" />
+ <label className="flex items-start gap-2 text-sm text-slate-600">
+ <input type="checkbox" checked={certOk} onChange={(e) => setCertOk(e.target.checked)} className="mt-1 accent-teal-600" />
  Confirmo que o nome e o CPF estão corretos.
  </label>
- {certErro && <p className="text-sm text-red-400">{certErro}</p>}
- <button type="submit" disabled={emitindo} className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-6 py-3 rounded-xl disabled:opacity-60">
- {emitindo ? "Emitindo..." : "Emitir certificado"}
- </button>
+ {certErro && <p className="text-sm text-red-600">{certErro}</p>}
+ <button type="submit" disabled={emitindo} className="w-full sm:w-auto bg-teal-600 hover:bg-teal-700 text-white font-semibold px-6 py-3 rounded-xl disabled:opacity-60">{emitindo ? "Emitindo..." : "Emitir certificado"}</button>
  </form>
  )}
 
- {!prova.aprovado && !prova.liberada && (
- <div className="mb-8 bg-brand-card border border-brand-border rounded-xl p-6 text-center">
- <div className="text-4xl mb-3">🔒</div>
- <h3 className="font-display text-lg font-bold text-white">Avaliação ainda não liberada</h3>
- <p className="text-gray-400 text-sm mt-2">{prova.motivo}</p>
- {data.apostila && (prova.percentualEstudo ?? 100) < 100 && (
- <Link href={`/aluno/apostila/${course.slug}`} className="mt-4 inline-flex bg-gradient-brand text-white font-semibold text-sm px-5 py-2.5 rounded-xl">
- Continuar estudando
- </Link>
+ {assessment && !prova.aprovado && !prova.liberada && (
+ <div className="bg-white border border-slate-200 rounded-2xl p-6 text-center">
+ <div className="w-14 h-14 mx-auto rounded-full bg-slate-100 text-slate-400 flex items-center justify-center text-xl mb-3"><i className="fa-solid fa-lock"></i></div>
+ <h3 className="font-display text-lg font-bold text-slate-800">Avaliação ainda não liberada</h3>
+ <p className="text-slate-500 text-sm mt-2 max-w-md mx-auto">{prova.motivo}</p>
+ {temApostila && unidades.length > 0 && !estudoCompleto && (
+ <>
+ <div className="mt-4 max-w-xs mx-auto h-2 rounded-full bg-slate-100 overflow-hidden"><div className="h-full bg-teal-600" style={{ width: `${pct}%` }} /></div>
+ <p className="text-xs text-slate-500 mt-1">{aulasFeitas} de {unidades.length} aulas concluídas</p>
+ <Link href={linkAula(proxima)} className="mt-4 inline-flex bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm px-5 py-2.5 rounded-xl">Continuar estudando</Link>
+ </>
  )}
  </div>
  )}
 
- {prova.liberada && !prova.aprovado && assessment.questions.length > 0 && (
- <div className="space-y-6">
+ {assessment && prova.liberada && !prova.aprovado && assessment.questions.length > 0 && (
+ <div className="space-y-4">
  {assessment.questions.map((q, qIdx) => (
- <div key={qIdx} className="bg-brand-card border border-brand-border rounded-xl p-5 sm:p-6">
- <p className="text-white font-medium text-sm mb-4">
- <span className="text-brand-orange font-bold mr-2">{qIdx + 1}.</span>
- {q.question}
- </p>
+ <div key={qIdx} className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6">
+ <p className="text-slate-800 font-medium text-sm mb-4"><span className="text-teal-700 font-bold mr-2">{qIdx + 1}.</span>{q.question}</p>
  <div className="space-y-2">
  {q.options.map((option, optIdx) => (
- <label
- key={optIdx}
- className={`flex items-start gap-3 p-3 rounded-lg cursor-pointer transition border ${
- answers[qIdx] === optIdx
- ? "border-brand-orange bg-brand-orange/10"
- : "border-transparent hover:bg-white/5"
- }`}
- >
- <input
- type="radio"
- name={`question-${qIdx}`}
- value={optIdx}
- checked={answers[qIdx] === optIdx}
- onChange={() => setAnswers({ ...answers, [qIdx]: optIdx })}
- className="mt-1 accent-brand-orange"
- />
- <span className="text-sm text-gray-300">{option}</span>
+ <label key={optIdx} className={`flex items-start gap-3 p-3 rounded-xl cursor-pointer transition border ${answers[qIdx] === optIdx ? "border-teal-500 bg-teal-50" : "border-slate-200 hover:bg-slate-50"}`}>
+ <input type="radio" name={`question-${qIdx}`} value={optIdx} checked={answers[qIdx] === optIdx} onChange={() => setAnswers({ ...answers, [qIdx]: optIdx })} className="mt-1 accent-teal-600" />
+ <span className="text-sm text-slate-700">{option}</span>
  </label>
  ))}
  </div>
  </div>
  ))}
-
- <div className="pt-4">
- <button
- onClick={handleSubmitAssessment}
- disabled={submitting}
- className="w-full sm:w-auto bg-gradient-brand text-white font-semibold px-8 py-3.5 rounded-xl shadow-lg shadow-brand-orange/25 transition disabled:opacity-60 disabled:cursor-not-allowed"
- >
- {submitting ? "Enviando..." : "Enviar Avaliação"}
- </button>
- <p className="text-xs text-gray-500 mt-3">
- Ao enviar, sua nota é calculada na hora. Se não atingir a nota mínima, você pode refazer a avaliação após 30 minutos (até 5 tentativas por dia).
- </p>
+ <div className="pt-2">
+ <button onClick={handleSubmitAssessment} disabled={submitting} className="w-full sm:w-auto bg-teal-600 hover:bg-teal-700 text-white font-semibold px-8 py-3.5 rounded-xl disabled:opacity-60 disabled:cursor-not-allowed">{submitting ? "Enviando..." : "Enviar avaliação"}</button>
+ <p className="text-xs text-slate-500 mt-3">Ao enviar, sua nota é calculada na hora. Se não atingir a nota mínima, você pode refazer a avaliação após 30 minutos (até 5 tentativas por dia).</p>
  </div>
  </div>
  )}
+
+ {/* Etapas no celular (a lateral fica escondida) */}
+ <div className="lg:hidden bg-white border border-slate-200 rounded-2xl p-2">
+ {assessment && itemAvaliacao}
+ {itemCertificado}
+ </div>
  </div>
  )}
  </main>
@@ -759,11 +692,8 @@ export default function CursoDetailPage() {
  return (
  <Suspense
  fallback={
- <div className="min-h-screen flex items-center justify-center bg-brand-dark">
- <div className="text-center">
- <div className="w-12 h-12 border-4 border-brand-orange/30 border-t-brand-orange rounded-full animate-spin mx-auto"></div>
- <p className="mt-4 text-gray-400 text-sm">Carregando curso...</p>
- </div>
+ <div className="min-h-screen flex items-center justify-center bg-slate-100">
+ <div className="w-12 h-12 border-4 border-teal-600/20 border-t-teal-600 rounded-full animate-spin"></div>
  </div>
  }
  >

@@ -209,10 +209,10 @@ function LeitorApostila() {
 
   if (erro) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4 text-center">
-        <div>
-          <p className="text-white font-semibold">{erro}</p>
-          <Link href="/aluno" className="inline-block mt-4 text-brand-orange">← Voltar aos meus cursos</Link>
+      <div className="min-h-screen flex items-center justify-center px-4 text-center bg-slate-100">
+        <div className="bg-white border border-slate-200 rounded-2xl p-8">
+          <p className="text-slate-800 font-semibold">{erro}</p>
+          <Link href="/aluno" className="inline-block mt-4 text-teal-700 font-semibold">← Voltar aos meus cursos</Link>
         </div>
       </div>
     );
@@ -240,8 +240,10 @@ function LeitorApostila() {
     : estado === "oculto" ? "⏸ Leitura pausada (janela fora de foco)"
     : "Posicione a página na tela para começar a contar";
 
+  const tudoLido = unidades.length > 0 && unidadesConcluidas === unidades.length;
+
   const ListaUnidades = (
-    <nav className="space-y-1.5">
+    <nav className="space-y-0.5">
       {unidades.map((u, i) => {
         const p = progressoUnidade(u);
         const ok = p.feitas === p.total;
@@ -249,81 +251,85 @@ function LeitorApostila() {
         return (
           <button
             key={i}
-            onClick={() => irPara(i)}
-            className={`w-full text-left rounded-xl px-3 py-2.5 border transition ${ativa ? "bg-brand-orange/10 border-brand-orange/50" : "bg-brand-card border-brand-border hover:border-white/20"}`}
+            onClick={() => { irPara(i); setMenuAberto(false); }}
+            className={`w-full text-left rounded-xl px-3 py-2.5 transition ${ativa ? "bg-teal-50" : "hover:bg-slate-50"}`}
           >
             <div className="flex items-start gap-2.5">
-              <span className={`mt-0.5 w-6 h-6 shrink-0 rounded-full flex items-center justify-center text-[11px] font-bold ${ok ? "bg-emerald-600 text-white" : ativa ? "bg-brand-orange text-white" : "bg-white/10 text-gray-300"}`}>
+              <span className={`mt-0.5 w-6 h-6 shrink-0 rounded-full flex items-center justify-center text-[10px] font-bold ${ok ? "bg-teal-600 text-white" : ativa ? "bg-white text-teal-700 ring-2 ring-teal-500" : "bg-slate-100 text-slate-500"}`}>
                 {ok ? "✓" : i + 1}
               </span>
               <span className="min-w-0 flex-1">
-                <span className={`block text-[13px] leading-snug ${ativa ? "text-white font-semibold" : "text-gray-200"}`}>{u.titulo}</span>
-                <span className="block text-[11px] text-gray-500 mt-0.5">{p.feitas} de {p.total} páginas{u.horas ? ` · ${u.horas}` : ""}</span>
+                <span className={`block text-[13px] leading-snug ${ativa ? "text-teal-900 font-semibold" : "text-slate-700"}`}>{u.titulo}</span>
+                <span className="block text-[11px] text-slate-500 mt-0.5">{p.feitas} de {p.total} páginas{u.horas ? ` · ${u.horas}` : ""}</span>
               </span>
             </div>
           </button>
         );
       })}
-      <Link href={`${cursoUrl}?aba=avaliacao`} className="block rounded-xl px-3 py-2.5 border border-emerald-500/30 bg-emerald-500/5 hover:bg-emerald-500/10">
-        <div className="flex items-center gap-2.5">
-          <span className="w-6 h-6 rounded-full bg-emerald-600/80 text-white flex items-center justify-center text-[12px]">📝</span>
-          <span className="text-[13px] text-emerald-300 font-semibold">Avaliação final</span>
-        </div>
-      </Link>
-      <Link href={`${cursoUrl}?aba=avaliacao`} className="block rounded-xl px-3 py-2.5 border border-brand-border bg-brand-card hover:border-white/20">
-        <div className="flex items-center gap-2.5">
-          <span className="w-6 h-6 rounded-full bg-white/10 text-white flex items-center justify-center text-[12px]">🎓</span>
-          <span className="text-[13px] text-gray-200">Certificado</span>
-        </div>
-      </Link>
+      <div className="pt-2 mt-2 border-t border-slate-100 space-y-0.5">
+        <Link href={`${cursoUrl}?aba=avaliacao`} className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 hover:bg-slate-50">
+          <span className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] ${tudoLido ? "bg-amber-100 text-amber-700" : "bg-slate-100 text-slate-400"}`}><i className={`fa-solid ${tudoLido ? "fa-pen" : "fa-lock"}`}></i></span>
+          <span className="min-w-0">
+            <span className="block text-[13px] text-slate-800 font-semibold">Avaliação final</span>
+            <span className="block text-[11px] text-slate-500">{tudoLido ? "Liberada" : "Liberada ao concluir todas as aulas"}</span>
+          </span>
+        </Link>
+        <Link href={`${cursoUrl}?aba=avaliacao`} className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 hover:bg-slate-50">
+          <span className="w-6 h-6 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center text-[10px]"><i className="fa-solid fa-award"></i></span>
+          <span className="min-w-0">
+            <span className="block text-[13px] text-slate-800 font-semibold">Certificado</span>
+            <span className="block text-[11px] text-slate-500">Após a aprovação na avaliação</span>
+          </span>
+        </Link>
+      </div>
     </nav>
   );
 
   return (
-    <div className="min-h-screen bg-[#1d2027]">
-      <header className="sticky top-0 z-40 bg-brand-dark/95 backdrop-blur border-b border-brand-border">
-        <div className="max-w-7xl mx-auto px-4 py-3 flex items-center gap-3">
-          <Link href={cursoUrl} className="text-gray-400 hover:text-white text-sm shrink-0">← Curso</Link>
-          <button onClick={() => setMenuAberto((v) => !v)} className="lg:hidden shrink-0 text-xs font-semibold text-white border border-brand-border rounded-lg px-2.5 py-1.5">☰ Unidades</button>
+    <div className="min-h-screen bg-slate-100 text-slate-800">
+      <header className="sticky top-0 z-40 bg-white border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex items-center gap-3">
+          <Link href={cursoUrl} className="shrink-0 w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500" title="Voltar ao curso"><i className="fa-solid fa-arrow-left"></i></Link>
+          <button onClick={() => setMenuAberto((v) => !v)} className="lg:hidden shrink-0 text-xs font-semibold text-slate-700 border border-slate-200 rounded-lg px-2.5 py-1.5"><i className="fa-solid fa-list-ul mr-1"></i>Aulas</button>
           <div className="min-w-0 flex-1">
-            <p className="text-[11px] text-gray-400 truncate">{dados?.curso.title ?? "Apostila"} · Unidade {unidades.length ? idxUnidade + 1 : "…"} de {unidades.length || "…"}</p>
-            <p className="text-white font-semibold text-sm truncate">{unidade?.titulo ?? "Carregando…"}</p>
+            <p className="text-[11px] text-slate-500 truncate">{dados?.curso.title ?? "Apostila"} · Aula {unidades.length ? idxUnidade + 1 : "…"} de {unidades.length || "…"}</p>
+            <p className="text-slate-800 font-semibold text-sm truncate">{unidade?.titulo ?? "Carregando…"}</p>
           </div>
           <div className="hidden sm:block w-56 shrink-0">
-            <div className="flex justify-between text-[11px] text-gray-300 mb-1"><span>{unidadesConcluidas}/{unidades.length} unidades</span><b className="text-brand-amber">{pct}%</b></div>
-            <div className="h-2 rounded-full bg-white/10 overflow-hidden"><div className="h-full bg-gradient-brand transition-all" style={{ width: `${pct}%` }} /></div>
+            <div className="flex justify-between text-[11px] text-slate-500 mb-1"><span>{unidadesConcluidas}/{unidades.length} aulas</span><b className="text-teal-700">{pct}%</b></div>
+            <div className="h-2 rounded-full bg-slate-200 overflow-hidden"><div className="h-full bg-teal-600 transition-all" style={{ width: `${pct}%` }} /></div>
           </div>
-          <div className="sm:hidden shrink-0 w-11 h-11 rounded-full border-2 border-brand-orange/60 flex items-center justify-center text-[11px] font-bold text-white">{pct}%</div>
+          <div className="sm:hidden shrink-0 w-11 h-11 rounded-full border-2 border-teal-500 flex items-center justify-center text-[11px] font-bold text-teal-700">{pct}%</div>
         </div>
-        <div className={`text-center text-xs py-1.5 ${paginaOk ? "bg-emerald-600/20 text-emerald-300" : estado === "lendo" ? "bg-brand-orange/15 text-brand-amber" : "bg-white/5 text-gray-300"}`}>
+        <div className={`text-center text-xs py-1.5 border-t ${paginaOk ? "bg-teal-50 text-teal-700 border-teal-100" : estado === "lendo" ? "bg-amber-50 text-amber-700 border-amber-100" : "bg-slate-50 text-slate-500 border-slate-100"}`}>
           {semMapa ? "Progresso ainda não configurado para esta apostila" : `Página ${atual} · ${statusTxt}`}
         </div>
       </header>
 
       <div className="max-w-7xl mx-auto lg:grid lg:grid-cols-[300px_1fr] lg:gap-6 px-2 sm:px-4">
-        <aside className={`${menuAberto ? "block" : "hidden"} lg:block lg:sticky lg:top-[92px] lg:self-start lg:max-h-[calc(100vh-110px)] overflow-y-auto py-4`}>
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-500 mb-2 px-1">Conteúdo do curso</p>
+        <aside className={`${menuAberto ? "block" : "hidden"} lg:block lg:sticky lg:top-[96px] lg:self-start lg:max-h-[calc(100vh-112px)] overflow-y-auto my-4 bg-white border border-slate-200 rounded-2xl p-2`}>
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1 px-3 pt-2">Conteúdo do curso</p>
           {ListaUnidades}
         </aside>
 
         <main className="py-4 sm:py-6 min-w-0">
           {unidade && (
-            <div className="max-w-[860px] mx-auto mb-4 rounded-2xl bg-gradient-to-br from-brand-card to-brand-deep border border-brand-border p-4 sm:p-5">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-brand-orange">Unidade {idxUnidade + 1} de {unidades.length}</p>
-              <h1 className="font-display text-lg sm:text-xl font-extrabold text-white mt-1">{unidade.titulo}</h1>
-              <p className="text-xs text-gray-400 mt-1">
+            <div className="max-w-[860px] mx-auto mb-4 rounded-2xl bg-white border border-slate-200 p-4 sm:p-5">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-teal-700">Aula {idxUnidade + 1} de {unidades.length}</p>
+              <h1 className="font-display text-lg sm:text-xl font-bold text-slate-800 mt-1">{unidade.titulo}</h1>
+              <p className="text-xs text-slate-500 mt-1">
                 {paginasDaUnidade.length} páginas{unidade.horas ? ` · carga horária ${unidade.horas}` : ""} · {progressoUnidade(unidade).feitas} concluídas
               </p>
             </div>
           )}
-          {!numPages && <p className="text-center text-gray-300 py-20">Carregando apostila…</p>}
+          {!numPages && <p className="text-center text-slate-500 py-20">Carregando apostila…</p>}
           <div className="max-w-[860px] mx-auto space-y-4">
             {paginasDaUnidade.map((n) => {
               const done = lida(n);
               return (
-                <div key={`${idxUnidade}-${n}`} data-page={n} className="relative bg-white shadow-xl rounded-sm overflow-hidden" style={{ aspectRatio: `1 / ${ratio}` }}>
+                <div key={`${idxUnidade}-${n}`} data-page={n} className="relative bg-white shadow-sm ring-1 ring-slate-200 rounded-lg overflow-hidden" style={{ aspectRatio: `1 / ${ratio}` }}>
                   <canvas className="w-full h-full block" />
-                  <span className={`absolute top-2 right-2 text-[10px] font-semibold px-2 py-0.5 rounded-full ${done ? "bg-emerald-600 text-white" : "bg-black/50 text-white"}`}>
+                  <span className={`absolute top-2 right-2 text-[10px] font-semibold px-2 py-0.5 rounded-full ${done ? "bg-teal-600 text-white" : "bg-slate-800/60 text-white"}`}>
                     {done ? "✓ lida" : `pág. ${n}`}
                   </span>
                 </div>
@@ -332,17 +338,23 @@ function LeitorApostila() {
           </div>
 
           {unidade && (
-            <div className="max-w-[860px] mx-auto mt-6 flex flex-col sm:flex-row gap-3 justify-between">
-              <button onClick={() => irPara(idxUnidade - 1)} disabled={idxUnidade === 0} className="px-5 py-3 rounded-xl border border-brand-border text-gray-200 text-sm disabled:opacity-30">
-                ← Unidade anterior
+            <div className="max-w-[860px] mx-auto mt-6 mb-8 flex flex-col sm:flex-row gap-3 justify-between">
+              <button onClick={() => irPara(idxUnidade - 1)} disabled={idxUnidade === 0} className="px-5 py-3 rounded-xl border border-slate-300 bg-white text-slate-700 text-sm disabled:opacity-40">
+                ← Aula anterior
               </button>
               {ultima ? (
-                <Link href={`${cursoUrl}?aba=avaliacao`} className="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold text-center">
-                  Ir para a avaliação final →
-                </Link>
+                tudoLido ? (
+                  <Link href={`${cursoUrl}?aba=avaliacao`} className="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold text-center">
+                    Ir para a avaliação final →
+                  </Link>
+                ) : (
+                  <Link href={cursoUrl} className="px-5 py-3 rounded-xl bg-white border border-slate-300 text-slate-600 text-sm text-center">
+                    <i className="fa-solid fa-lock mr-1.5"></i>Conclua todas as aulas para liberar a avaliação
+                  </Link>
+                )
               ) : (
-                <button onClick={() => irPara(idxUnidade + 1)} className="px-5 py-3 rounded-xl bg-gradient-brand text-white text-sm font-semibold">
-                  Próxima unidade →
+                <button onClick={() => irPara(idxUnidade + 1)} className="px-5 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold">
+                  Próxima aula →
                 </button>
               )}
             </div>
@@ -355,7 +367,7 @@ function LeitorApostila() {
 
 export default function Page() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-gray-300">Carregando apostila…</div>}>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-slate-100 text-slate-500">Carregando apostila…</div>}>
       <LeitorApostila />
     </Suspense>
   );
