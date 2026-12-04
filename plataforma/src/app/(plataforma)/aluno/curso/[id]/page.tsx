@@ -5,6 +5,7 @@ import { useSession } from "next-auth/react";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { unidadesDoCurso } from "@/lib/unidades-curso";
 
 interface Lesson {
  id: string;
@@ -88,7 +89,13 @@ function CursoDetailContent() {
  const [data, setData] = useState<CourseData | null>(null);
  const [loading, setLoading] = useState(true);
  const [error, setError] = useState("");
- const [progresso, setProgresso] = useState<{ percentual: number; totalPaginas: number; paginasConcluidas: number; minutosRestantes: number } | null>(null);
+ const [progresso, setProgresso] = useState<{ percentual: number; totalPaginas: number; paginasConcluidas: number; minutosRestantes: number; paginas?: { page: number; done: boolean }[] } | null>(null);
+ const [garantia, setGarantia] = useState<{ elegivel: boolean; motivo: string | null; prazoAte: string | null; pedido: { status: string; criadoEm: string; detalhe: string | null } | null } | null>(null);
+ const [cancelarAberto, setCancelarAberto] = useState(false);
+ const [cancelMotivo, setCancelMotivo] = useState("");
+ const [cancelOk, setCancelOk] = useState(false);
+ const [cancelMsg, setCancelMsg] = useState("");
+ const [cancelando, setCancelando] = useState(false);
 
  const [activeModule, setActiveModule] = useState<number>(0);
  const [activeTab, setActiveTab] = useState<"conteudo" | "avaliacao">("conteudo");
@@ -123,6 +130,8 @@ function CursoDetailContent() {
  const courseData = await res.json();
  setData(courseData);
  fetch(`/api/aluno/progresso/${courseData.course.slug}`).then((r) => (r.ok ? r.json() : null)).then((p) => p && setProgresso(p)).catch(() => {});
+ fetch(`/api/aluno/garantia?courseId=${encodeURIComponent(courseData.course.id)}`).then((r) => (r.ok ? r.json() : null)).then((g) => g && setGarantia(g)).catch(() => {});
+ if (new URLSearchParams(window.location.search).get("aba") === "avaliacao") setActiveTab("avaliacao");
 
  if (courseData.attempts.length > 0) {
  const last = courseData.attempts[0];
@@ -180,6 +189,22 @@ function CursoDetailContent() {
  alert("Erro de conexão. Tente novamente.");
  } finally {
  setSubmitting(false);
+ }
+ }
+
+ async function pedirCancelamento(e: React.FormEvent) {
+ e.preventDefault();
+ if (!data) return;
+ setCancelMsg("");
+ if (!cancelOk) { setCancelMsg("Confirme que deseja cancelar a compra."); return; }
+ setCancelando(true);
+ try {
+ const r = await fetch("/api/aluno/garantia", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ courseId: data.course.id, motivo: cancelMotivo, confirmo: true }) });
+ const d = await r.json().catch(() => ({}));
+ if (!r.ok) { setCancelMsg(d.error || "Não foi possível cancelar."); return; }
+ router.push("/aluno?cancelado=1");
+ } finally {
+ setCancelando(false);
  }
  }
 
@@ -280,25 +305,25 @@ function CursoDetailContent() {
  </div>
  </header>
 
- <div className={`flex-1 max-w-7xl mx-auto w-full grid grid-cols-1 gap-0 ${course.modules.length > 0 || assessment ? "lg:grid-cols-[280px_1fr]" : ""}`}>
- <aside className={`border-r border-brand-border bg-brand-deep hidden ${course.modules.length > 0 || assessment ? "lg:block" : ""} overflow-y-auto max-h-[calc(100vh-64px)] sticky top-[64px]`}>
+ <div className={`flex-1 max-w-7xl mx-auto w-full grid grid-cols-1 gap-0 ${"lg:grid-cols-[280px_1fr]"}`}>
+ <aside className={`border-r border-brand-border bg-brand-deep hidden lg:block overflow-y-auto max-h-[calc(100vh-64px)] sticky top-[64px]`}>
  <div className="p-4">
- {course.modules.length > 0 && <h2 className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">Módulos</h2>}
+ <h2 className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">Meu curso</h2>
  <nav className="space-y-1">
- {course.modules.map((mod, idx) => (
  <button
- key={mod.id}
- onClick={() => { setActiveModule(idx); setActiveTab("conteudo"); }}
- className={`w-full text-left px-3 py-2.5 rounded-lg text-sm transition ${
- activeModule === idx && activeTab === "conteudo"
- ? "bg-brand-orange/10 text-brand-orange font-medium"
- : "text-gray-300 hover:bg-white/5 hover:text-white"
- }`}
+ onClick={() => setActiveTab("conteudo")}
+ className={`w-full text-left px-3 py-2.5 rounded-lg text-sm transition flex items-center gap-2 ${activeTab === "conteudo" ? "bg-brand-orange/10 text-brand-orange font-medium" : "text-gray-300 hover:bg-white/5 hover:text-white"}`}
  >
- <span className="text-xs text-gray-500 mr-2">{String(mod.order).padStart(2, "0")}.</span>
- {mod.title}
+ <i className="fa-solid fa-route"></i>
+ Trilha de estudo
+ {progresso && <span className="ml-auto text-[10px] text-gray-400">{progresso.percentual}%</span>}
  </button>
- ))}
+ {data.apostila && (
+ <Link href={`/aluno/apostila/${course.slug}`} className="w-full text-left px-3 py-2.5 rounded-lg text-sm transition flex items-center gap-2 text-gray-300 hover:bg-white/5 hover:text-white">
+ <i className="fa-solid fa-book-open"></i>
+ Estudar a apostila
+ </Link>
+ )}
  </nav>
 
  {assessment && (
@@ -326,21 +351,14 @@ function CursoDetailContent() {
  </div>
  </aside>
 
- <div className={`lg:hidden border-b border-brand-border bg-brand-deep p-3 overflow-x-auto ${course.modules.length > 0 || assessment ? "" : "hidden"}`}>
+ <div className={`lg:hidden border-b border-brand-border bg-brand-deep p-3 overflow-x-auto`}>
  <div className="flex gap-2 min-w-max">
- {course.modules.map((mod, idx) => (
  <button
- key={mod.id}
- onClick={() => { setActiveModule(idx); setActiveTab("conteudo"); }}
- className={`px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition ${
- activeModule === idx && activeTab === "conteudo"
- ? "bg-brand-orange text-white"
- : "bg-brand-card border border-brand-border text-gray-300"
- }`}
+ onClick={() => setActiveTab("conteudo")}
+ className={`px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition ${activeTab === "conteudo" ? "bg-brand-orange text-white" : "bg-brand-card border border-brand-border text-gray-300"}`}
  >
- {String(mod.order).padStart(2, "0")}. {mod.title}
+ 📚 Trilha de estudo
  </button>
- ))}
  {assessment && (
  <button
  onClick={() => setActiveTab("avaliacao")}
@@ -357,82 +375,126 @@ function CursoDetailContent() {
  </div>
 
  <main className="p-6 sm:p-8 lg:p-10 overflow-y-auto max-h-[calc(100vh-64px)]">
- {activeTab === "conteudo" && (
- <div className="max-w-3xl mb-8 bg-gradient-to-br from-brand-card to-brand-deep border border-brand-orange/40 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-5">
- <div className="w-14 h-14 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center text-2xl shrink-0">
- 📕
- </div>
+ {activeTab === "conteudo" && (() => {
+ const unidades = progresso && progresso.totalPaginas ? unidadesDoCurso(course.slug, progresso.totalPaginas) : [];
+ const feitas = new Set((progresso?.paginas ?? []).filter((x) => x.done).map((x) => x.page));
+ const prog = (de: number, ate: number) => { let f = 0; for (let n = de; n <= ate; n++) if (feitas.has(n)) f++; return { f, t: ate - de + 1 }; };
+ const concl = unidades.filter((u) => { const p = prog(u.de, u.ate); return p.f === p.t; }).length;
+ const proxima = Math.max(0, unidades.findIndex((u) => { const p = prog(u.de, u.ate); return p.f < p.t; }));
+ const etapas = unidades.length + 2;
+ const feitasEtapas = concl + (prova.aprovado ? 1 : 0) + (certificate ? 1 : 0);
+ const pct = progresso?.percentual ?? 0;
+ return (
+ <div className="max-w-3xl space-y-5 mb-8">
+ <div className="rounded-2xl overflow-hidden border border-brand-border">
+ <div className="bg-gradient-to-r from-[#0d4f63] to-[#0b3a4a] px-5 py-4 flex items-center gap-4">
  <div className="flex-1 min-w-0">
- <p className="text-xs font-semibold uppercase tracking-wider text-brand-orange">Material do curso</p>
- <h2 className="font-display text-lg font-extrabold text-white mt-1">Apostila completa em PDF</h2>
- <p className="text-sm text-gray-400 mt-1">
- {data.apostila
- ? `Todo o conteúdo do curso de ${course.title}, com módulos, atividades de fixação e orientações para a avaliação final.`
- : "A apostila deste curso está sendo preparada e aparecerá aqui em breve."}
+ <p className="text-[12px] text-cyan-100/80">{course.title} · {course.hours} horas</p>
+ <h2 className="font-display text-xl sm:text-2xl font-extrabold text-white">Minha trilha de estudo</h2>
+ <div className="mt-2 h-1.5 rounded-full bg-white/15 overflow-hidden"><div className="h-full bg-white" style={{ width: `${pct}%` }} /></div>
+ <p className="text-[11px] text-cyan-100/80 mt-1">{pct}% da apostila estudada{progresso && progresso.minutosRestantes > 0 ? ` · cerca de ${progresso.minutosRestantes} min restantes` : ""}</p>
+ </div>
+ <div className="shrink-0 w-16 h-16 rounded-full border-4 border-white/30 flex items-center justify-center text-white text-sm font-bold">{feitasEtapas}/{etapas}</div>
+ </div>
+ <div className="bg-brand-card px-5 py-4 flex flex-col sm:flex-row gap-3 sm:items-center">
+ <p className="text-sm text-gray-300 flex-1">
+ {data.apostila ? (unidades.length ? `Apostila dividida em ${unidades.length} unidades curtas. Estude uma por vez — a avaliação final e o certificado estão no fim da trilha.` : "Carregando unidades…") : "A apostila deste curso está sendo preparada e aparecerá aqui em breve."}
  </p>
- {data.apostila && progresso && progresso.totalPaginas > 0 && (
- <div className="mt-3">
- <div className="flex justify-between text-xs text-gray-300 mb-1">
- <span>Progresso de estudo · {progresso.paginasConcluidas} de {progresso.totalPaginas} páginas</span>
- <b className="text-brand-amber">{progresso.percentual}%</b>
- </div>
- <div className="h-2 rounded-full bg-white/10 overflow-hidden"><div className="h-full bg-gradient-brand" style={{ width: `${progresso.percentual}%` }} /></div>
- <p className="text-[11px] text-gray-500 mt-1">
- {progresso.percentual >= 100 ? "Leitura concluída! Você já pode fazer a avaliação final." : `Faltam cerca de ${progresso.minutosRestantes} min de leitura. O progresso conta apenas a leitura feita na plataforma.`}
- </p>
- </div>
- )}
- </div>
- {data.apostila && (
- <div className="flex sm:flex-col gap-2 shrink-0">
- <Link
- href={`/aluno/apostila/${course.slug}`}
- className="bg-gradient-brand text-white font-semibold text-sm px-5 py-2.5 rounded-xl text-center shadow-lg shadow-brand-orange/25"
- >
- {progresso && progresso.percentual > 0 ? "Continuar estudando" : "Começar a estudar"}
+ {data.apostila && unidades.length > 0 && (
+ <Link href={`/aluno/apostila/${course.slug}?u=${proxima}`} className="shrink-0 bg-gradient-brand text-white font-semibold text-sm px-5 py-2.5 rounded-xl text-center shadow-lg shadow-brand-orange/25">
+ {concl === unidades.length ? "Revisar a apostila" : pct > 0 ? `Continuar: unidade ${proxima + 1}` : "Começar a estudar"}
  </Link>
- <a
- href={`/api/aluno/apostila/${course.slug}?baixar=1`}
- className="border border-brand-border text-gray-200 hover:text-white text-sm px-5 py-2.5 rounded-xl text-center"
- >
- Baixar PDF
- </a>
- </div>
  )}
  </div>
+ </div>
+
+ <div className="space-y-2">
+ {unidades.map((u, i) => {
+ const p = prog(u.de, u.ate);
+ const ok = p.f === p.t;
+ return (
+ <Link key={i} href={`/aluno/apostila/${course.slug}?u=${i}`} className="flex items-center gap-3 bg-brand-card border border-brand-border hover:border-brand-orange/50 rounded-xl px-4 py-3 transition">
+ <span className={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center text-xs font-bold ${ok ? "bg-emerald-600 text-white" : p.f > 0 ? "bg-brand-orange text-white" : "bg-white/10 text-gray-300"}`}>{ok ? "✓" : i + 1}</span>
+ <span className="flex-1 min-w-0">
+ <span className="block text-sm font-semibold text-sky-300 leading-snug">{u.titulo}</span>
+ <span className="block text-xs text-gray-500 mt-0.5">{p.t} páginas{u.horas ? ` · ${u.horas}` : ""}</span>
+ </span>
+ <span className="shrink-0 text-xs font-bold text-gray-300">{p.f} de {p.t}</span>
+ </Link>
+ );
+ })}
+ {assessment && (
+ <button onClick={() => setActiveTab("avaliacao")} className="w-full flex items-center gap-3 bg-brand-card border border-emerald-500/40 hover:border-emerald-400 rounded-xl px-4 py-3 text-left transition">
+ <span className={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center text-sm ${prova.aprovado ? "bg-emerald-600 text-white" : "bg-emerald-600/20 text-emerald-300"}`}>{prova.aprovado ? "✓" : "?"}</span>
+ <span className="flex-1 min-w-0">
+ <span className="block text-sm font-semibold text-emerald-300">Avaliação final</span>
+ <span className="block text-xs text-gray-500 mt-0.5">{assessment.totalQuestoes} questões · nota mínima {assessment.minScore}%{prova.melhorNota != null ? ` · sua melhor nota: ${prova.melhorNota}%` : ""}</span>
+ </span>
+ <span className="shrink-0 text-xs font-bold text-emerald-300">{prova.aprovado ? "Aprovado" : prova.liberada ? "Fazer" : "Aguarde"}</span>
+ </button>
+ )}
+ <div className={`flex items-center gap-3 rounded-xl px-4 py-3 border ${certificate ? "bg-emerald-500/10 border-emerald-500/40" : "bg-brand-card border-brand-border"}`}>
+ <span className={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center text-sm ${certificate ? "bg-emerald-600 text-white" : "bg-white/10 text-gray-400"}`}>{certificate ? "✓" : "🎓"}</span>
+ <span className="flex-1 min-w-0">
+ <span className="block text-sm font-semibold text-white">Certificado de conclusão</span>
+ <span className="block text-xs text-gray-500 mt-0.5">{certificate ? `Código ${certificate.code}` : prova.aprovado ? "Liberado — emita agora com seu nome e CPF" : "Liberado após a aprovação na avaliação final"}</span>
+ </span>
+ {certificate ? (
+ <a href={certUrl} target="_blank" className="shrink-0 text-xs font-bold text-emerald-300">Baixar PDF</a>
+ ) : prova.aprovado ? (
+ <button onClick={() => setActiveTab("avaliacao")} className="shrink-0 text-xs font-bold text-brand-orange">Emitir</button>
+ ) : (
+ <span className="shrink-0 text-xs text-gray-500">🔒</span>
+ )}
+ </div>
+ </div>
+
+ {data.apostila && (
+ <p className="text-xs text-gray-500">
+ Prefere o arquivo inteiro? <a href={`/api/aluno/apostila/${course.slug}?baixar=1`} className="text-gray-300 underline">Baixar a apostila completa em PDF</a>.
+ </p>
  )}
 
- {activeTab === "conteudo" && (
- <div className="max-w-3xl mb-8 bg-brand-card border border-brand-border rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-5">
- <div className="w-14 h-14 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-2xl shrink-0">{certificate ? "🎓" : prova.aprovado ? "🏅" : prova.liberada ? "📝" : "🔒"}</div>
+ {garantia && (garantia.prazoAte || garantia.pedido) && (
+ <div className="bg-brand-card border border-brand-border rounded-2xl p-5">
+ <div className="flex items-start gap-3">
+ <span className="text-2xl">🛡️</span>
  <div className="flex-1 min-w-0">
- <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400">Etapa final</p>
- <h2 className="font-display text-lg font-extrabold text-white mt-1">
- {certificate ? "Certificado emitido" : prova.aprovado ? "Aprovado! Emita seu certificado" : "Avaliação final"}
- </h2>
+ <h3 className="font-display font-bold text-white">Garantia de 7 dias</h3>
  <p className="text-sm text-gray-400 mt-1">
- {certificate
- ? `Código ${certificate.code}. Qualquer pessoa pode conferir a autenticidade pelo QR Code impresso no certificado.`
- : prova.aprovado
- ? `Você foi aprovado com ${prova.melhorNota}% de aproveitamento. Agora é só emitir o seu certificado.`
- : assessment
- ? `${assessment.totalQuestoes} questões de múltipla escolha, corrigidas na hora. Nota mínima: ${assessment.minScore}%. ${prova.liberada ? "A avaliação já está liberada para você." : prova.motivo ?? ""}`
- : "A avaliação deste curso estará disponível em breve."}
+ {garantia.pedido
+ ? `Pedido de cancelamento ${garantia.pedido.status === "reembolsado" ? "concluído — valor estornado" : "registrado"} em ${new Date(garantia.pedido.criadoEm).toLocaleDateString("pt-BR")}. ${garantia.pedido.detalhe ?? ""}`
+ : garantia.elegivel
+ ? `Se o curso não for para você, cancele até ${new Date(garantia.prazoAte!).toLocaleDateString("pt-BR")} e receba 100% do valor de volta pelo mesmo meio de pagamento.`
+ : garantia.motivo}
  </p>
  </div>
- {certificate ? (
- <a href={certUrl} target="_blank" className="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm px-5 py-2.5 rounded-xl text-center">
- Baixar certificado (PDF)
- </a>
- ) : assessment && (prova.aprovado || prova.liberada) ? (
- <button onClick={() => setActiveTab("avaliacao")} className="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm px-5 py-2.5 rounded-xl text-center">
- {prova.aprovado ? "Emitir certificado" : "Fazer avaliação"}
- </button>
- ) : null}
+ {garantia.elegivel && !cancelarAberto && (
+ <button onClick={() => setCancelarAberto(true)} className="shrink-0 text-xs font-semibold text-gray-300 border border-brand-border rounded-lg px-3 py-2 hover:text-white">Cancelar compra</button>
+ )}
+ </div>
+ {garantia.elegivel && cancelarAberto && (
+ <form onSubmit={pedirCancelamento} className="mt-4 space-y-3 border-t border-brand-border pt-4">
+ <label className="block text-sm text-gray-300">Conte o motivo (opcional)</label>
+ <textarea value={cancelMotivo} onChange={(e) => setCancelMotivo(e.target.value)} maxLength={500} rows={2} className="w-full bg-brand-dark border border-brand-border rounded-xl px-3 py-2 text-sm text-white" />
+ <label className="flex items-start gap-2 text-sm text-gray-300">
+ <input type="checkbox" checked={cancelOk} onChange={(e) => setCancelOk(e.target.checked)} className="mt-1 accent-brand-orange" />
+ Entendo que o acesso à apostila, à avaliação e ao certificado será encerrado imediatamente.
+ </label>
+ {cancelMsg && <p className="text-sm text-red-400">{cancelMsg}</p>}
+ <div className="flex gap-2">
+ <button type="submit" disabled={cancelando} className="bg-red-600 hover:bg-red-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl disabled:opacity-50">{cancelando ? "Cancelando…" : "Confirmar cancelamento e reembolso"}</button>
+ <button type="button" onClick={() => setCancelarAberto(false)} className="text-sm text-gray-400 px-3">Voltar</button>
+ </div>
+ </form>
+ )}
  </div>
  )}
+ </div>
+ );
+ })()}
 
- {activeTab === "conteudo" && currentModule && (
+ {activeTab === "conteudo" && !data.apostila && currentModule && (
  <div className="max-w-3xl">
  <div className="mb-6">
  <span className="text-xs font-semibold uppercase tracking-wider text-brand-orange">

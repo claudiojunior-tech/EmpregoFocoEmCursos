@@ -64,7 +64,7 @@ function Comprar() {
               </ul>
               <div className="mt-5 flex items-baseline gap-3 border-t border-brand-border pt-5">
                 <span className="font-display text-3xl font-extrabold text-white">{brl(curso.price)}</span>
-                <span className="text-sm text-gray-400">pagamento único · Pix, cartão ou boleto</span>
+                <span className="text-sm text-gray-400">pagamento único · Pix, cartão ou boleto · garantia de 7 dias</span>
               </div>
 
               {status === "loading" && <p className="mt-6 text-gray-400 text-sm">Carregando…</p>}
@@ -100,7 +100,7 @@ function Comprar() {
                     {enviando ? "Gerando pagamento…" : `Pagar ${brl(curso.price)} com segurança`}
                   </button>
                   <p className="text-[11px] text-gray-500 text-center">
-                    Você será levado à página segura do Asaas para pagar com Pix, cartão ou boleto. O acesso é liberado automaticamente assim que o pagamento for confirmado.
+                    Você será levado à página segura do Asaas para pagar com Pix, cartão ou boleto. O acesso à apostila e à avaliação final é liberado automaticamente assim que o pagamento for confirmado. Garantia de 7 dias: se não gostar, cancele pela área do aluno e receba 100% de volta.
                   </p>
                 </form>
               )}
