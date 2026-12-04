@@ -26,13 +26,22 @@ interface Module {
 interface Question {
  question: string;
  options: string[];
- correctIndex: number;
 }
 
 interface Assessment {
  id: string;
  questions: Question[];
  minScore: number;
+ totalQuestoes: number;
+}
+
+interface Prova {
+ liberada: boolean;
+ motivo: string | null;
+ percentualEstudo: number | null;
+ aprovado: boolean;
+ melhorNota: number | null;
+ proximaTentativa: string | null;
 }
 
 interface Attempt {
@@ -67,7 +76,7 @@ interface CourseData {
  attempts: Attempt[];
  certificate: Certificate | null;
  apostila: { size: number; uploadedAt: string } | null;
- avaliacaoUrl: string | null;
+ prova: Prova;
 }
 
 function CursoDetailContent() {
@@ -86,7 +95,12 @@ function CursoDetailContent() {
 
  const [answers, setAnswers] = useState<Record<number, number>>({});
  const [submitting, setSubmitting] = useState(false);
- const [lastResult, setLastResult] = useState<{ score: number; passed: boolean } | null>(null);
+ const [lastResult, setLastResult] = useState<{ score: number; passed: boolean; acertos?: number; total?: number } | null>(null);
+ const [certNome, setCertNome] = useState("");
+ const [certCpf, setCertCpf] = useState("");
+ const [certOk, setCertOk] = useState(false);
+ const [certErro, setCertErro] = useState("");
+ const [emitindo, setEmitindo] = useState(false);
 
  useEffect(() => {
  if (status === "unauthenticated") {
@@ -114,6 +128,7 @@ function CursoDetailContent() {
  const last = courseData.attempts[0];
  setLastResult({ score: last.score, passed: last.passed });
  }
+ setCertNome((n) => n || session?.user?.name || "");
  } catch {
  setError("Erro de conexão. Tente novamente.");
  } finally {
@@ -131,6 +146,7 @@ function CursoDetailContent() {
  alert("Por favor, responda todas as questões antes de enviar.");
  return;
  }
+ if (!confirm("Enviar a avaliação? Confira suas respostas antes de enviar.")) return;
 
  setSubmitting(true);
  setLastResult(null);
@@ -150,7 +166,11 @@ function CursoDetailContent() {
  setLastResult({
  score: result.attempt.score,
  passed: result.attempt.passed,
+ acertos: result.attempt.acertos,
+ total: result.attempt.total,
  });
+ setAnswers({});
+ window.scrollTo({ top: 0, behavior: "smooth" });
  await fetchCourse();
  } else {
  const err = await res.json();
@@ -160,6 +180,35 @@ function CursoDetailContent() {
  alert("Erro de conexão. Tente novamente.");
  } finally {
  setSubmitting(false);
+ }
+ }
+
+ async function emitirCertificado(e: React.FormEvent) {
+ e.preventDefault();
+ if (!data) return;
+ setCertErro("");
+ if (!certOk) {
+ setCertErro("Confirme que o nome e o CPF estão corretos.");
+ return;
+ }
+ setEmitindo(true);
+ try {
+ const res = await fetch("/api/aluno/certificado", {
+ method: "POST",
+ headers: { "Content-Type": "application/json" },
+ body: JSON.stringify({ courseId: data.course.id, nome: certNome, cpf: certCpf }),
+ });
+ const r = await res.json().catch(() => ({}));
+ if (!res.ok) {
+ setCertErro(r.error || "Não foi possível emitir o certificado.");
+ return;
+ }
+ await fetchCourse();
+ window.open(`/api/aluno/certificado/${encodeURIComponent(r.code)}`, "_blank");
+ } catch {
+ setCertErro("Erro de conexão. Tente novamente.");
+ } finally {
+ setEmitindo(false);
  }
  }
 
@@ -194,6 +243,8 @@ function CursoDetailContent() {
  const currentModule = course.modules[activeModule];
  const assessment = course.assessments[0];
  const isCompleted = enrollment.status === "CONCLUIDO";
+ const prova = data.prova;
+ const certUrl = certificate ? `/api/aluno/certificado/${encodeURIComponent(certificate.code)}` : "";
 
  return (
  <div className="min-h-screen flex flex-col bg-brand-dark">
@@ -210,13 +261,13 @@ function CursoDetailContent() {
  </div>
  <div className="flex items-center gap-3 shrink-0">
  {certificate && (
- <Link
- href={`/verificar-certificado?code=${certificate.code}`}
+ <a
+ href={certUrl}
  target="_blank"
  className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-full border border-emerald-500/20"
  >
- 🎓 Certificado emitido
- </Link>
+ 🎓 Baixar certificado
+ </a>
  )}
  <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${
  isCompleted
@@ -351,27 +402,33 @@ function CursoDetailContent() {
  </div>
  )}
 
- {activeTab === "conteudo" && !assessment && (
+ {activeTab === "conteudo" && (
  <div className="max-w-3xl mb-8 bg-brand-card border border-brand-border rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-5">
- <div className="w-14 h-14 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-2xl shrink-0">📝</div>
+ <div className="w-14 h-14 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-2xl shrink-0">{certificate ? "🎓" : prova.aprovado ? "🏅" : prova.liberada ? "📝" : "🔒"}</div>
  <div className="flex-1 min-w-0">
  <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400">Etapa final</p>
- <h2 className="font-display text-lg font-extrabold text-white mt-1">Avaliação final</h2>
+ <h2 className="font-display text-lg font-extrabold text-white mt-1">
+ {certificate ? "Certificado emitido" : prova.aprovado ? "Aprovado! Emita seu certificado" : "Avaliação final"}
+ </h2>
  <p className="text-sm text-gray-400 mt-1">
- {data.avaliacaoUrl
- ? "10 questões de múltipla escolha. Nota mínima: 7 pontos (70%). Use no formulário o mesmo nome e e-mail da sua matrícula; após a aprovação, a equipe emite o seu certificado."
- : "Ao concluir os estudos, solicite o link da avaliação final pelo WhatsApp (62) 99289-6710."}
+ {certificate
+ ? `Código ${certificate.code}. Qualquer pessoa pode conferir a autenticidade pelo QR Code impresso no certificado.`
+ : prova.aprovado
+ ? `Você foi aprovado com ${prova.melhorNota}% de aproveitamento. Agora é só emitir o seu certificado.`
+ : assessment
+ ? `${assessment.totalQuestoes} questões de múltipla escolha, corrigidas na hora. Nota mínima: ${assessment.minScore}%. ${prova.liberada ? "A avaliação já está liberada para você." : prova.motivo ?? ""}`
+ : "A avaliação deste curso estará disponível em breve."}
  </p>
  </div>
- {data.avaliacaoUrl ? (
- <a href={data.avaliacaoUrl} target="_blank" rel="noopener" className="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm px-5 py-2.5 rounded-xl text-center">
- Fazer avaliação
+ {certificate ? (
+ <a href={certUrl} target="_blank" className="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm px-5 py-2.5 rounded-xl text-center">
+ Baixar certificado (PDF)
  </a>
- ) : (
- <a href={`https://wa.me/5562992896710?text=${encodeURIComponent(`Olá! Concluí os estudos do curso de ${course.title} e quero o link da avaliação final.`)}`} target="_blank" rel="noopener" className="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm px-5 py-2.5 rounded-xl text-center">
- Pedir link no WhatsApp
- </a>
- )}
+ ) : assessment && (prova.aprovado || prova.liberada) ? (
+ <button onClick={() => setActiveTab("avaliacao")} className="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm px-5 py-2.5 rounded-xl text-center">
+ {prova.aprovado ? "Emitir certificado" : "Fazer avaliação"}
+ </button>
+ ) : null}
  </div>
  )}
 
@@ -474,8 +531,8 @@ function CursoDetailContent() {
  Prova de Conhecimentos
  </h2>
  <p className="text-gray-400 mt-2">
- Responda {assessment.questions.length} questões de múltipla escolha.
- Aproveitamento mínimo: <strong className="text-white">{assessment.minScore}%</strong>.
+ {assessment.totalQuestoes} questões de múltipla escolha, corrigidas automaticamente.
+ Aproveitamento mínimo: <strong className="text-white">{assessment.minScore}%</strong>. Ao ser aprovado, você mesmo emite o seu certificado.
  </p>
  </div>
 
@@ -516,10 +573,11 @@ function CursoDetailContent() {
  {lastResult.passed ? "Parabéns! Você foi aprovado!" : "Não foi desta vez..."}
  </h3>
  <p className="text-white font-bold text-2xl mt-2">{lastResult.score}%</p>
+ {lastResult.total ? <p className="text-gray-300 text-sm">{lastResult.acertos} de {lastResult.total} questões corretas</p> : null}
  <p className="text-gray-400 text-sm mt-1">
  {lastResult.passed
- ? "Seu certificado será gerado automaticamente."
- : `Você precisa de pelo menos ${assessment.minScore}% para ser aprovado. Estude os módulos e tente novamente.`}
+ ? certificate ? "Seu certificado já foi emitido." : "Emita agora o seu certificado logo abaixo."
+ : `Você precisa de pelo menos ${assessment.minScore}% para ser aprovado. Revise a apostila e tente novamente.`}
  </p>
  </div>
  )}
@@ -527,21 +585,60 @@ function CursoDetailContent() {
  {certificate && (
  <div className="mb-8 bg-gradient-to-br from-emerald-500/10 to-emerald-500/5 border border-emerald-500/25 rounded-xl p-6 text-center">
  <div className="text-4xl mb-3">🎓</div>
- <h3 className="font-display text-lg font-bold text-white">Certificado Emitido!</h3>
+ <h3 className="font-display text-lg font-bold text-white">Certificado emitido!</h3>
  <p className="text-gray-400 text-sm mt-1 mb-4">
- Código: <code className="text-emerald-400 font-mono text-xs">{certificate.code}</code>
+ Código de autenticidade: <code className="text-emerald-400 font-mono text-xs">{certificate.code}</code>
  </p>
- <Link
- href={`/verificar-certificado?code=${certificate.code}`}
- target="_blank"
- className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition"
- >
- Verificar Certificado →
+ <div className="flex flex-col sm:flex-row gap-2 justify-center">
+ <a href={certUrl} target="_blank" className="inline-flex justify-center items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition">
+ Baixar certificado (PDF)
+ </a>
+ <Link href={`/verificar-certificado?code=${encodeURIComponent(certificate.code)}`} target="_blank" className="inline-flex justify-center items-center gap-2 border border-brand-border text-gray-200 hover:text-white text-sm px-5 py-2.5 rounded-xl">
+ Ver página de verificação
  </Link>
+ </div>
  </div>
  )}
 
- {(!lastResult || !lastResult.passed) && !certificate && (
+ {prova.aprovado && !certificate && (
+ <form onSubmit={emitirCertificado} className="mb-8 bg-brand-card border border-emerald-500/30 rounded-xl p-5 sm:p-6 space-y-4">
+ <div>
+ <h3 className="font-display text-lg font-bold text-white">Emitir meu certificado</h3>
+ <p className="text-gray-400 text-sm mt-1">Confira com atenção: o nome e o CPF ficam gravados no certificado e não podem ser alterados depois.</p>
+ </div>
+ <div>
+ <label className="block text-sm font-medium text-gray-300 mb-1.5">Nome completo (como deve aparecer no certificado)</label>
+ <input value={certNome} onChange={(e) => setCertNome(e.target.value)} required minLength={5} maxLength={120} className="w-full bg-brand-dark border border-brand-border focus:border-brand-orange rounded-xl px-4 py-3 text-sm text-white outline-none" />
+ </div>
+ <div>
+ <label className="block text-sm font-medium text-gray-300 mb-1.5">CPF</label>
+ <input value={certCpf} onChange={(e) => setCertCpf(e.target.value)} required inputMode="numeric" maxLength={14} placeholder="000.000.000-00" className="w-full bg-brand-dark border border-brand-border focus:border-brand-orange rounded-xl px-4 py-3 text-sm text-white outline-none" />
+ </div>
+ <label className="flex items-start gap-2 text-sm text-gray-300">
+ <input type="checkbox" checked={certOk} onChange={(e) => setCertOk(e.target.checked)} className="mt-1 accent-brand-orange" />
+ Confirmo que o nome e o CPF estão corretos.
+ </label>
+ {certErro && <p className="text-sm text-red-400">{certErro}</p>}
+ <button type="submit" disabled={emitindo} className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-6 py-3 rounded-xl disabled:opacity-60">
+ {emitindo ? "Emitindo..." : "Emitir certificado"}
+ </button>
+ </form>
+ )}
+
+ {!prova.aprovado && !prova.liberada && (
+ <div className="mb-8 bg-brand-card border border-brand-border rounded-xl p-6 text-center">
+ <div className="text-4xl mb-3">🔒</div>
+ <h3 className="font-display text-lg font-bold text-white">Avaliação ainda não liberada</h3>
+ <p className="text-gray-400 text-sm mt-2">{prova.motivo}</p>
+ {data.apostila && (prova.percentualEstudo ?? 100) < 100 && (
+ <Link href={`/aluno/apostila/${course.slug}`} className="mt-4 inline-flex bg-gradient-brand text-white font-semibold text-sm px-5 py-2.5 rounded-xl">
+ Continuar estudando
+ </Link>
+ )}
+ </div>
+ )}
+
+ {prova.liberada && !prova.aprovado && assessment.questions.length > 0 && (
  <div className="space-y-6">
  {assessment.questions.map((q, qIdx) => (
  <div key={qIdx} className="bg-brand-card border border-brand-border rounded-xl p-5 sm:p-6">
@@ -583,7 +680,7 @@ function CursoDetailContent() {
  {submitting ? "Enviando..." : "Enviar Avaliação"}
  </button>
  <p className="text-xs text-gray-500 mt-3">
- Ao enviar, sua nota será calculada automaticamente. Você pode refazer a avaliação quantas vezes precisar.
+ Ao enviar, sua nota é calculada na hora. Se não atingir a nota mínima, você pode refazer a avaliação após 30 minutos (até 5 tentativas por dia).
  </p>
  </div>
  </div>

@@ -3,7 +3,8 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import prisma from "@/lib/prisma";
 import { buscarApostila } from "@/lib/apostilas";
-import { CATALOGO } from "@/lib/catalogo";
+import { garantirCursos } from "@/lib/cursos-sync";
+import { situacaoProva } from "@/lib/avaliacao";
 
 export async function GET(
  request: NextRequest,
@@ -16,6 +17,7 @@ export async function GET(
  }
 
  const { id } = await params;
+ await garantirCursos().catch(() => {});
 
  const enrollment = await prisma.enrollment.findFirst({
  where: {
@@ -78,21 +80,38 @@ export async function GET(
  },
  });
 
- // Nunca enviar o gabarito (correctIndex) para o navegador do aluno
+ const assessment = course.assessments[0] ?? null;
+ const prova = await situacaoProva({
+ userId: session.user.id,
+ role: session.user.role,
+ courseId: course.id,
+ slug: course.slug,
+ assessmentId: assessment?.id ?? null,
+ });
+
+ // Nunca enviar o gabarito (correctIndex) para o navegador do aluno, e só
+ // enviar as questões quando a prova estiver liberada.
  const safeCourse = {
  ...course,
- assessments: course.assessments.map((a) => ({
- ...a,
- questions: (a.questions as Array<{ question: string; options: string[] }>).map(
- ({ question, options }) => ({ question, options })
- ),
- })),
+ assessments: assessment
+ ? [
+ {
+ id: assessment.id,
+ minScore: assessment.minScore,
+ totalQuestoes: (assessment.questions as unknown[]).length,
+ questions:
+ prova.liberada && !prova.aprovado
+ ? (assessment.questions as Array<{ question: string; options: string[] }>).map(({ question, options }) => ({ question, options }))
+ : [],
+ },
+ ]
+ : [],
  };
 
  const ap = await buscarApostila(course.slug).catch(() => null);
 
  return NextResponse.json({
- avaliacaoUrl: CATALOGO.find((c) => c.slug === course.slug)?.avaliacaoUrl ?? null,
+ prova,
  apostila: ap && ap.complete ? { size: Number(ap.size_bytes), uploadedAt: ap.uploaded_at } : null,
  course: safeCourse,
  enrollment: {

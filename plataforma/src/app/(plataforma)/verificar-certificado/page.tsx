@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 
 interface CertificateData {
@@ -9,6 +9,10 @@ interface CertificateData {
  hours: number;
  issuedAt: string;
  code: string;
+ cpf: string | null;
+ nota: number | null;
+ inicio: string | null;
+ conclusao: string | null;
 }
 
 export default function VerificarCertificadoPage() {
@@ -17,14 +21,27 @@ export default function VerificarCertificadoPage() {
  const [result, setResult] = useState<CertificateData | null>(null);
  const [error, setError] = useState("");
 
+ // Link do QR Code: /verificar-certificado?code=...
+ useEffect(() => {
+ const c = new URLSearchParams(window.location.search).get("code");
+ if (c) {
+ setCode(c);
+ verificar(c);
+ }
+ }, []);
+
  async function handleVerify(e: React.FormEvent) {
  e.preventDefault();
+ verificar(code);
+ }
+
+ async function verificar(valor: string) {
  setError("");
  setResult(null);
  setLoading(true);
 
  try {
- const res = await fetch(`/api/certificados/verificar?code=${encodeURIComponent(code.trim())}`);
+ const res = await fetch(`/api/certificados/verificar?code=${encodeURIComponent(valor.trim())}`);
  if (!res.ok) {
  setError("Certificado não encontrado ou código inválido.");
  setLoading(false);
@@ -46,7 +63,7 @@ export default function VerificarCertificadoPage() {
  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
  <Link href="/" className="flex items-center gap-3 shrink-0">
  <div className="w-11 h-11 rounded-xl bg-gradient-brand flex items-center justify-center shadow-lg shadow-brand-orange/25">
- <span className="text-white text-lg font-bold"></span>
+ <span className="text-white text-lg font-bold">🎓</span>
  </div>
  <div className="leading-none">
  <span className="block font-display text-lg font-black tracking-tight text-white">
@@ -65,7 +82,7 @@ export default function VerificarCertificadoPage() {
  <main className="flex-1 max-w-2xl mx-auto px-4 sm:px-6 py-16 w-full">
  <div className="text-center mb-10">
  <div className="w-16 h-16 mx-auto rounded-2xl bg-brand-orange/10 border border-brand-orange/25 text-brand-amber flex items-center justify-center text-3xl mb-6">
-
+ 🔍
  </div>
  <h1 className="font-display text-3xl font-extrabold text-white">Verificar Certificado</h1>
  <p className="text-gray-400 mt-3">
@@ -84,7 +101,7 @@ export default function VerificarCertificadoPage() {
  required
  value={code}
  onChange={(e) => setCode(e.target.value)}
- placeholder="Ex: a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+ placeholder="Ex: EFC-2026-ABCD-EFGH"
  className="w-full bg-brand-dark border border-brand-border focus:border-brand-orange rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 outline-none transition font-mono"
  />
  </div>
@@ -119,6 +136,12 @@ export default function VerificarCertificadoPage() {
  <p className="text-xs text-gray-400 uppercase tracking-wider">Aluno</p>
  <p className="text-white font-semibold mt-0.5">{result.studentName}</p>
  </div>
+ {result.cpf && (
+ <div>
+ <p className="text-xs text-gray-400 uppercase tracking-wider">CPF</p>
+ <p className="text-white font-semibold mt-0.5">{result.cpf}</p>
+ </div>
+ )}
  <div>
  <p className="text-xs text-gray-400 uppercase tracking-wider">Curso</p>
  <p className="text-white font-semibold mt-0.5">{result.courseTitle}</p>
@@ -135,6 +158,25 @@ export default function VerificarCertificadoPage() {
  </p>
  </div>
  </div>
+ {(result.nota != null || result.conclusao) && (
+ <div className="grid grid-cols-2 gap-4">
+ {result.conclusao && (
+ <div>
+ <p className="text-xs text-gray-400 uppercase tracking-wider">Período</p>
+ <p className="text-white font-semibold mt-0.5">
+ {result.inicio ? `${new Date(result.inicio).toLocaleDateString("pt-BR")} a ` : ""}
+ {new Date(result.conclusao).toLocaleDateString("pt-BR")}
+ </p>
+ </div>
+ )}
+ {result.nota != null && (
+ <div>
+ <p className="text-xs text-gray-400 uppercase tracking-wider">Avaliação final</p>
+ <p className="text-white font-semibold mt-0.5">{result.nota}% de aproveitamento</p>
+ </div>
+ )}
+ </div>
+ )}
  <div>
  <p className="text-xs text-gray-400 uppercase tracking-wider">Código de Autenticação</p>
  <p className="text-white font-mono text-sm mt-0.5 break-all">{result.code}</p>
