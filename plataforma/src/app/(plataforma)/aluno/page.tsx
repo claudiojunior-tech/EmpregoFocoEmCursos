@@ -4,6 +4,7 @@ import { useSession, signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { linkCurriculo } from "@/lib/curriculo";
 
 interface Enrollment {
  id: string;
@@ -110,6 +111,22 @@ export default function AlunoPage() {
  <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-800">Meus cursos</h1>
  <p className="text-slate-500 mt-2">Acesse suas apostilas, atividades e acompanhe seu progresso.</p>
  </div>
+
+ {enrollments.some((e) => e.status === "ATIVO" || e.status === "CONCLUIDO") && (() => {
+ const ativos = enrollments.filter((e) => e.status === "ATIVO" || e.status === "CONCLUIDO");
+ const destaque = ativos.find((e) => e.status === "CONCLUIDO") ?? ativos[0];
+ return (
+ <div className="mb-8 rounded-2xl bg-gradient-to-r from-slate-900 to-slate-800 p-5 sm:p-6 text-white flex flex-col sm:flex-row sm:items-center gap-5 shadow-md">
+ <div className="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-3xl shrink-0">📄</div>
+ <div className="flex-1">
+ <span className="inline-block text-[11px] font-bold uppercase tracking-wider bg-amber-400 text-slate-900 px-2.5 py-1 rounded-full">Exclusivo para alunos</span>
+ <h2 className="font-display text-lg sm:text-xl font-bold mt-2">Monte seu currículo profissional com IA</h2>
+ <p className="text-slate-300 text-sm mt-1">O curso <strong className="text-white">{destaque.course.title}</strong> já entra no seu currículo automaticamente. Em poucos minutos você tem um currículo pronto para enviar às vagas.</p>
+ </div>
+ <a href={linkCurriculo(destaque.course)} target="_blank" rel="noopener" className="shrink-0 inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-900 font-bold px-6 py-3 rounded-xl transition">Fazer meu currículo →</a>
+ </div>
+ );
+ })()}
 
  {enrollments.length === 0 ? (
  <div className="bg-white border border-slate-200 rounded-2xl p-12 text-center">

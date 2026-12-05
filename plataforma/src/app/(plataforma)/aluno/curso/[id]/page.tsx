@@ -5,6 +5,7 @@ import { useSession } from "next-auth/react";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { linkCurriculo } from "@/lib/curriculo";
 import { aulasDoCurso, modulosDoCurso, tituloAula, type UnidadeEstudo } from "@/lib/unidades-curso";
 
 interface Lesson {
@@ -612,6 +613,19 @@ function CursoDetailContent() {
  <div className="flex flex-col sm:flex-row gap-2 justify-center">
  <a href={certUrl} target="_blank" className="inline-flex justify-center items-center gap-2 bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm px-5 py-2.5 rounded-xl">Baixar certificado (PDF)</a>
  <Link href={`/verificar-certificado?code=${encodeURIComponent(certificate.code)}`} target="_blank" className="inline-flex justify-center items-center gap-2 border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm px-5 py-2.5 rounded-xl">Ver página de verificação</Link>
+ </div>
+ </div>
+ )}
+
+ {(certificate || prova.aprovado) && (
+ <div className="rounded-2xl bg-gradient-to-r from-slate-900 to-slate-800 p-5 sm:p-6 text-white">
+ <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+ <div className="text-4xl">📄</div>
+ <div className="flex-1">
+ <h3 className="font-display text-lg font-bold">Próximo passo: coloque este curso no seu currículo</h3>
+ <p className="text-slate-300 text-sm mt-1">Use o Gerador de Currículo com IA da Emprego Em Foco. O curso de <strong className="text-white">{course.title}</strong> ({course.hours}h) já entra automaticamente e o currículo fica pronto em minutos.</p>
+ </div>
+ <a href={linkCurriculo(course)} target="_blank" rel="noopener" className="shrink-0 inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-900 font-bold text-sm px-5 py-3 rounded-xl transition">Fazer meu currículo →</a>
  </div>
  </div>
  )}
