@@ -72,9 +72,8 @@ export default function AlunoPage() {
  <header className="sticky top-0 z-40 bg-white border-b border-slate-200">
  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[64px] py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
  <Link href="/aluno" className="flex items-center gap-3 shrink-0">
- <div className="w-11 h-11 rounded-xl bg-gradient-brand flex items-center justify-center shadow-lg shadow-brand-orange/25">
- <span className="text-white text-lg font-bold">🎓</span>
- </div>
+ {/* eslint-disable-next-line @next/next/no-img-element */}
+ <img src="/img/logo-emprego-em-foco-cursos.jpg" alt="" width={44} height={44} className="w-11 h-11 rounded-xl object-cover shadow-lg shadow-brand-orange/25" />
  <div className="leading-none">
  <span className="block font-display text-lg font-black tracking-tight text-slate-800">
  EMPREGO <span className="font-script text-brand-orange font-normal text-xl">Em Foco</span>
