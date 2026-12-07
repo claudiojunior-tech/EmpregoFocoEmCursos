@@ -1,4 +1,5 @@
 import prisma from "./prisma";
+import { enviarCompraMeta } from "./meta-capi";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Integração com o Asaas (gateway de pagamento).
@@ -179,6 +180,8 @@ export async function sincronizarCobranca(asaasId: string) {
         data: { status: pagamento.enrollment.status === "CONCLUIDO" ? "CONCLUIDO" : "ATIVO" },
       }),
     ]);
+    // Venda nova: avisa o Meta pelo servidor (Conversions API), uma única vez
+    if (pagamento.status !== "APROVADO") await enviarCompraMeta(pagamento.id);
     return { ok: true, status: "APROVADO" };
   }
   if (STATUS_ESTORNO.includes(cob.status)) {
