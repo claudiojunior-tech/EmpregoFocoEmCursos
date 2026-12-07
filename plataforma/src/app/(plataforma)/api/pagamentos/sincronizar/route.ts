@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import prisma from "@/lib/prisma";
@@ -24,4 +24,17 @@ export async function POST() {
     } catch {}
   }
   return NextResponse.json({ atualizados });
+}
+
+// GET ?slug=  → o pagamento deste curso já foi confirmado? (consulta leve, usada enquanto o aluno paga)
+export async function GET(req: NextRequest) {
+  const session = await getServerSession(authOptions);
+  if (!session?.user?.id) return NextResponse.json({ error: "Não autenticado" }, { status: 401 });
+  const slug = req.nextUrl.searchParams.get("slug") ?? "";
+  const e = await prisma.enrollment.findFirst({
+    where: { userId: session.user.id, course: { slug } },
+    select: { status: true, courseId: true },
+  });
+  const pago = e?.status === "ATIVO" || e?.status === "CONCLUIDO";
+  return NextResponse.json({ pago, courseId: e?.courseId ?? null });
 }
