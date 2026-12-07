@@ -5,7 +5,6 @@ import { useSession } from "next-auth/react";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { linkCurriculo } from "@/lib/curriculo";
 import { aulasDoCurso, modulosDoCurso, tituloAula, type UnidadeEstudo } from "@/lib/unidades-curso";
 
 interface Lesson {
@@ -57,6 +56,7 @@ interface Attempt {
 interface Certificate {
  code: string;
  issuedAt: string;
+ download?: string;
 }
 
 interface CourseData {
@@ -251,8 +251,9 @@ function CursoDetailContent() {
  setCertErro(r.error || "Não foi possível emitir o certificado.");
  return;
  }
+ // Recarrega o curso: o botão "Baixar certificado" aparece com o link pronto.
+ // (Não abrimos nova aba aqui: no celular o bloqueador de pop-up impedia o download.)
  await fetchCourse();
- window.open(`/api/aluno/certificado/${encodeURIComponent(r.code)}`, "_blank");
  } catch {
  setCertErro("Erro de conexão. Tente novamente.");
  } finally {
@@ -288,7 +289,7 @@ function CursoDetailContent() {
  const assessment = course.assessments[0];
  const isCompleted = enrollment.status === "CONCLUIDO";
  const prova = data.prova;
- const certUrl = certificate ? `/api/aluno/certificado/${encodeURIComponent(certificate.code)}` : "";
+ const certUrl = certificate ? certificate.download || `/api/aluno/certificado/${encodeURIComponent(certificate.code)}` : "";
 
  const temApostila = !!data.apostila;
  const unidades = aulasDoCurso(course.slug, progresso?.totalPaginas || null);
@@ -508,7 +509,7 @@ function CursoDetailContent() {
  <span className="block text-xs text-slate-500">{certificate ? `Código ${certificate.code}` : prova.aprovado ? "Liberado — emita com seu nome e CPF" : "Liberado após a aprovação na avaliação final"}</span>
  </span>
  {certificate ? (
- <a href={certUrl} target="_blank" className="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg bg-teal-600 text-white hover:bg-teal-700">Baixar PDF</a>
+ <a href={certUrl} download className="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg bg-teal-600 text-white hover:bg-teal-700">Baixar PDF</a>
  ) : prova.aprovado ? (
  <button onClick={() => setActiveTab("avaliacao")} className="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg bg-amber-500 text-white hover:bg-amber-600">Emitir</button>
  ) : null}
@@ -611,21 +612,8 @@ function CursoDetailContent() {
  <h3 className="font-display text-lg font-bold text-slate-800">Certificado emitido!</h3>
  <p className="text-slate-500 text-sm mt-1 mb-4">Código de autenticidade: <code className="text-teal-700 font-mono text-xs">{certificate.code}</code></p>
  <div className="flex flex-col sm:flex-row gap-2 justify-center">
- <a href={certUrl} target="_blank" className="inline-flex justify-center items-center gap-2 bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm px-5 py-2.5 rounded-xl">Baixar certificado (PDF)</a>
+ <a href={certUrl} download className="inline-flex justify-center items-center gap-2 bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm px-5 py-2.5 rounded-xl">Baixar certificado (PDF)</a>
  <Link href={`/verificar-certificado?code=${encodeURIComponent(certificate.code)}`} target="_blank" className="inline-flex justify-center items-center gap-2 border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm px-5 py-2.5 rounded-xl">Ver página de verificação</Link>
- </div>
- </div>
- )}
-
- {(certificate || prova.aprovado) && (
- <div className="rounded-2xl bg-gradient-to-r from-slate-900 to-slate-800 p-5 sm:p-6 text-white">
- <div className="flex flex-col sm:flex-row sm:items-center gap-4">
- <div className="text-4xl">📄</div>
- <div className="flex-1">
- <h3 className="font-display text-lg font-bold">Próximo passo: coloque este curso no seu currículo</h3>
- <p className="text-slate-300 text-sm mt-1">Use o Gerador de Currículo com IA da Emprego Em Foco. O curso de <strong className="text-white">{course.title}</strong> ({course.hours}h) já entra automaticamente e o currículo fica pronto em minutos.</p>
- </div>
- <a href={linkCurriculo(course)} target="_blank" rel="noopener" className="shrink-0 inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-900 font-bold text-sm px-5 py-3 rounded-xl transition">Fazer meu currículo →</a>
  </div>
  </div>
  )}

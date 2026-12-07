@@ -5,6 +5,7 @@ import prisma from "@/lib/prisma";
 import { buscarApostila } from "@/lib/apostilas";
 import { garantirCursos } from "@/lib/cursos-sync";
 import { situacaoProva } from "@/lib/avaliacao";
+import { assinarLink } from "@/lib/link-assinado";
 
 export async function GET(
  request: NextRequest,
@@ -120,6 +121,8 @@ export async function GET(
  completedAt: enrollment.completedAt,
  },
  attempts,
- certificate,
+ certificate: certificate
+   ? { ...certificate, download: `/api/aluno/certificado/${encodeURIComponent(certificate.code)}?t=${assinarLink(`cert:${certificate.code}`)}` }
+   : null,
  });
 }

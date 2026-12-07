@@ -6,15 +6,19 @@ import { dadosExtraCertificado } from "@/lib/avaliacao";
 import { gerarCertificadoPdf } from "@/lib/certificado-pdf";
 import { CONTEUDO_PROGRAMATICO } from "@/lib/conteudo-programatico";
 import { buscarAssinatura } from "@/lib/assinatura";
+import { linkValido } from "@/lib/link-assinado";
 
 // Baixa o certificado em PDF (somente o dono do certificado ou a administração).
-export async function GET(_req: NextRequest, { params }: { params: Promise<{ code: string }> }) {
-  const session = await getServerSession(authOptions);
-  if (!session?.user?.id) return NextResponse.json({ error: "Não autenticado" }, { status: 401 });
-
+// Aceita o login (cookie) ou um link assinado (?t=...), porque o gerenciador de
+// downloads do celular busca o arquivo sem os cookies de login.
+export async function GET(req: NextRequest, { params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;
+  const assinado = linkValido(`cert:${code}`, req.nextUrl.searchParams.get("t"));
+  const session = assinado ? null : await getServerSession(authOptions);
+  if (!assinado && !session?.user?.id) return NextResponse.json({ error: "Não autenticado" }, { status: 401 });
+
   const cert = await prisma.certificate.findUnique({ where: { code } });
-  if (!cert || (cert.userId !== session.user.id && session.user.role !== "ADMIN")) {
+  if (!cert || (!assinado && cert.userId !== session!.user.id && session!.user.role !== "ADMIN")) {
     return NextResponse.json({ error: "Certificado não encontrado" }, { status: 404 });
   }
   const extra = await dadosExtraCertificado(code);
@@ -43,7 +47,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ cod
   return new NextResponse(Buffer.from(pdf), {
     headers: {
       "Content-Type": "application/pdf",
-      "Content-Disposition": `inline; filename="${nomeArquivo}.pdf"`,
+      "Content-Disposition": `${req.nextUrl.searchParams.has("ver") ? "inline" : "attachment"}; filename="${nomeArquivo}.pdf"`,
       "Cache-Control": "private, no-store",
     },
   });
