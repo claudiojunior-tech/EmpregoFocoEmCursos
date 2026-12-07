@@ -33,8 +33,9 @@ export async function GET(req: NextRequest) {
   const slug = req.nextUrl.searchParams.get("slug") ?? "";
   const e = await prisma.enrollment.findFirst({
     where: { userId: session.user.id, course: { slug } },
-    select: { status: true, courseId: true },
+    select: { status: true, courseId: true, payments: { where: { status: "APROVADO" }, orderBy: { paidAt: "desc" }, take: 1, select: { id: true, amount: true } } },
   });
   const pago = e?.status === "ATIVO" || e?.status === "CONCLUIDO";
-  return NextResponse.json({ pago, courseId: e?.courseId ?? null });
+  const pg = e?.payments[0];
+  return NextResponse.json({ pago, courseId: e?.courseId ?? null, pagamentoId: pg?.id ?? null, valor: pg ? Number(pg.amount) : null });
 }

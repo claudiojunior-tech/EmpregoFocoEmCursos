@@ -3,6 +3,7 @@
 import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { signIn } from "next-auth/react";
+import { rastrear } from "@/lib/rastreio-cliente";
 import Link from "next/link";
 
 function CadastroForm() {
@@ -36,6 +37,7 @@ function CadastroForm() {
  return;
  }
 
+ rastrear("CompleteRegistration");
  // Conta criada: entra automaticamente e segue para o destino (ex.: compra do curso)
  const login = await signIn("credentials", { email, password, redirect: false });
  if (login?.error) {
