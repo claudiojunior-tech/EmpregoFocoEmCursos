@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Montserrat, Kaushan_Script } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
+import { Rastreamento } from "./Rastreamento";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-display" });
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
  </head>
  <body className="antialiased font-sans selection:bg-brand-orange selection:text-white">
  <Providers>{children}</Providers>
+ <Rastreamento />
  </body>
  </html>
  );
