@@ -4,6 +4,7 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
+import { rastrear } from "@/lib/rastreio-cliente";
 
 type Forma = "pix" | "boleto" | "cartao";
 interface Resultado {
@@ -52,12 +53,18 @@ function Comprar() {
   const [pago, setPago] = useState(false);
 
   useEffect(() => {
-    fetch(`/api/cursos/${slug}`).then(async (r) => (r.ok ? setCurso(await r.json()) : setErro("Curso não encontrado.")));
+    fetch(`/api/cursos/${slug}`).then(async (r) => {
+      if (!r.ok) { setErro("Curso não encontrado."); return; }
+      const c = await r.json();
+      setCurso(c);
+      rastrear("ViewContent", { valor: Number(c.price), curso: c.title, slug });
+    });
   }, [slug]);
 
   async function pagar(e: React.FormEvent) {
     e.preventDefault();
     setErro(""); setEnviando(true); setCopiado(false);
+    if (curso) rastrear("InitiateCheckout", { valor: Number(curso.price), curso: curso.title, slug, forma });
     const r = await fetch("/api/pagamentos/checkout", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ slug, cpf, telefone: tel, forma }),
@@ -80,6 +87,7 @@ function Comprar() {
       const r = await fetch(`/api/pagamentos/sincronizar?slug=${encodeURIComponent(slug)}`).then((x) => x.json()).catch(() => null);
       if (r?.pago) {
         setPago(true);
+        if (r.pagamentoId) rastrear("Purchase", { valor: r.valor ?? undefined, curso: curso?.title, slug, forma: res?.forma }, r.pagamentoId);
         clearInterval(t);
         setTimeout(() => { window.location.href = r.courseId ? `/aluno/curso/${r.courseId}` : "/aluno"; }, 2500);
       }
