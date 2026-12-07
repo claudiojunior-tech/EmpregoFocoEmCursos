@@ -52,7 +52,11 @@ export interface CobrancaAsaas {
   paymentDate?: string | null;
   confirmedDate?: string | null;
   billingType?: string;
+  bankSlipUrl?: string | null;
+  dueDate?: string;
 }
+
+export type FormaPagamento = "PIX" | "BOLETO" | "CREDIT_CARD" | "UNDEFINED";
 
 export const STATUS_PAGO = ["CONFIRMED", "RECEIVED", "RECEIVED_IN_CASH"];
 export const STATUS_ESTORNO = ["REFUNDED", "REFUND_REQUESTED", "REFUND_IN_PROGRESS", "CHARGEBACK_REQUESTED", "CHARGEBACK_DISPUTE", "AWAITING_CHARGEBACK_REVERSAL"];
@@ -96,10 +100,10 @@ function vencimento(dias: number) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(d); // YYYY-MM-DD
 }
 
-export async function criarCobranca(opts: { customer: string; valor: number; descricao: string; referencia: string }) {
+export async function criarCobranca(opts: { customer: string; valor: number; descricao: string; referencia: string; forma?: FormaPagamento }) {
   const base = {
     customer: opts.customer,
-    billingType: "UNDEFINED", // o aluno escolhe Pix, cartão ou boleto na página do Asaas
+    billingType: opts.forma ?? "UNDEFINED", // forma escolhida pelo aluno no site
     value: opts.valor,
     dueDate: vencimento(2),
     description: opts.descricao.slice(0, 500),
@@ -117,6 +121,26 @@ export async function criarCobranca(opts: { customer: string; valor: number; des
     }
     throw e;
   }
+}
+
+/** Troca a forma de pagamento de uma cobrança ainda pendente. */
+export function alterarFormaCobranca(id: string, forma: FormaPagamento) {
+  return chamar<CobrancaAsaas>(`/payments/${encodeURIComponent(id)}`, { method: "PUT", body: { billingType: forma } });
+}
+
+/** Remove uma cobrança pendente que não será mais usada. */
+export async function removerCobranca(id: string) {
+  await chamar(`/payments/${encodeURIComponent(id)}`, { method: "DELETE" }).catch(() => {});
+}
+
+/** Código Pix copia e cola + QR Code (imagem PNG em base64). */
+export function dadosPix(id: string) {
+  return chamar<{ encodedImage: string; payload: string; expirationDate?: string }>(`/payments/${encodeURIComponent(id)}/pixQrCode`);
+}
+
+/** Linha digitável do boleto (para copiar e colar no app do banco). */
+export function dadosBoleto(id: string) {
+  return chamar<{ identificationField: string; nossoNumero?: string; barCode?: string }>(`/payments/${encodeURIComponent(id)}/identificationField`);
 }
 
 export function consultarCobranca(id: string) {
