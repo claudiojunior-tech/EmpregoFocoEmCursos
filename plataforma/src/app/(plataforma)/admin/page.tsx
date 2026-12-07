@@ -45,6 +45,26 @@ function mensagemAcesso(o: { nome: string; email: string; curso: string; senha: 
   return linhas.filter((l, i, a) => !(l === "" && a[i - 1] === "")).filter((l) => l !== undefined).join("\n").replace(/\n{3,}/g, "\n\n");
 }
 
+/** Mensagem da cobrança manual: instruções + login (o código Pix vai numa mensagem separada). */
+function mensagemCobranca(o: { nome: string; email: string; curso: string; senha: string | null; valor: number }) {
+  const primeiro = o.nome.trim().split(/\s+/)[0] || "";
+  const valor = o.valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  return [
+    `Olá, ${primeiro}! 🎓`,
+    `Seu cadastro no curso *${o.curso}* da Emprego em Foco Cursos está pronto.`,
+    "",
+    `💰 Valor: *${valor}* (pagamento único, certificado incluso)`,
+    "Vou te mandar o código Pix na próxima mensagem. É só copiar e colar no app do seu banco em *Pix → Pix Copia e Cola*.",
+    "✅ Assim que o pagamento for confirmado, o seu acesso é liberado automaticamente.",
+    "",
+    "👉 Depois do pagamento, entre por aqui: https://empregofocoemcursos.vercel.app/login",
+    `📧 E-mail: ${o.email}`,
+    o.senha ? `🔑 Senha: ${o.senha}` : "🔑 Senha: a mesma que você já usa no site",
+    "",
+    "Qualquer dúvida, é só me chamar aqui! 😊",
+  ].join("\n");
+}
+
 function linkWhats(telefone: string | null | undefined, texto: string) {
   let n = (telefone ?? "").replace(/\D/g, "");
   if (n && n.length <= 11) n = "55" + n;
@@ -62,8 +82,9 @@ export default function AdminPage() {
   const [cursos, setCursos] = useState<Curso[]>([]);
   const [matriculas, setMatriculas] = useState<Matricula[]>([]);
   const [busca, setBusca] = useState("");
-  const [form, setForm] = useState({ email: "", nome: "", telefone: "", cpf: "", senha: "", slug: "", pagamento: "pago" as "pago" | "cortesia" });
-  const [envio, setEnvio] = useState<{ titulo: string; texto: string; telefone: string | null } | null>(null);
+  const [form, setForm] = useState({ email: "", nome: "", telefone: "", cpf: "", senha: "", slug: "", pagamento: "pago" as "pago" | "cortesia" | "cobrar" });
+  const [envio, setEnvio] = useState<{ titulo: string; texto: string; telefone: string | null; pix?: { codigo: string; qrCode: string } | null } | null>(null);
+  const [copiadoPix, setCopiadoPix] = useState(false);
   const [copiado, setCopiado] = useState(false);
   const [enviando, setEnviando] = useState(false);
   const [msg, setMsg] = useState<{ tipo: "ok" | "erro"; texto: string } | null>(null);
@@ -89,7 +110,7 @@ export default function AdminPage() {
     const r = await fetch("/api/admin/matriculas", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: form.email, nome: form.nome, telefone: form.telefone, cpf: form.cpf, senha: form.senha, slug: form.slug, cortesia: form.pagamento === "cortesia" }),
+      body: JSON.stringify({ email: form.email, nome: form.nome, telefone: form.telefone, cpf: form.cpf, senha: form.senha, slug: form.slug, cortesia: form.pagamento === "cortesia", cobrar: form.pagamento === "cobrar" }),
     });
     const d = await r.json();
     setEnviando(false);
@@ -106,11 +127,22 @@ export default function AdminPage() {
     ].filter(Boolean);
     setMsg({ tipo: "ok", texto: linhas.join("\n") });
     setCopiado(false);
-    setEnvio({
-      titulo: `Mensagem para ${d.aluno.nome}`,
-      texto: mensagemAcesso({ nome: d.aluno.nome, email: d.aluno.email, curso: d.curso, senha: d.contaCriada ? form.senha : null }),
-      telefone: d.aluno.telefone || form.telefone || null,
-    });
+    setCopiadoPix(false);
+    if (d.cobranca?.pix) {
+      setMsg({ tipo: "ok", texto: `💳 Cobrança Pix gerada para ${d.aluno.nome}. O curso "${d.curso}" é liberado automaticamente quando o pagamento cair.${d.contaCriada ? "" : " (O aluno já tinha conta.)"}` });
+      setEnvio({
+        titulo: `1ª mensagem para ${d.aluno.nome}: instruções e login`,
+        texto: mensagemCobranca({ nome: d.aluno.nome, email: d.aluno.email, curso: d.curso, senha: d.contaCriada ? form.senha : null, valor: d.cobranca.valor }),
+        telefone: d.aluno.telefone || form.telefone || null,
+        pix: { codigo: d.cobranca.pix.codigo, qrCode: d.cobranca.pix.qrCode },
+      });
+    } else {
+      setEnvio({
+        titulo: `Mensagem para ${d.aluno.nome}`,
+        texto: mensagemAcesso({ nome: d.aluno.nome, email: d.aluno.email, curso: d.curso, senha: d.contaCriada ? form.senha : null }),
+        telefone: d.aluno.telefone || form.telefone || null,
+      });
+    }
     setForm({ email: "", nome: "", telefone: "", cpf: "", senha: senhaAleatoria(), slug: form.slug, pagamento: form.pagamento });
     setTimeout(() => document.getElementById("mensagem-aluno")?.scrollIntoView({ behavior: "smooth", block: "center" }), 100);
     carregar(busca);
@@ -190,13 +222,13 @@ export default function AdminPage() {
               <input value={form.telefone} onChange={(e) => setForm({ ...form, telefone: e.target.value })} className={input} placeholder="(62) 9...." />
             </div>
             <div>
-              <label className="block text-sm text-gray-300 mb-1.5">CPF <span className="text-gray-500">(opcional — já fica salvo para o certificado)</span></label>
+              <label className="block text-sm text-gray-300 mb-1.5">CPF <span className="text-gray-500">{form.pagamento === "cobrar" ? "(obrigatório para gerar o Pix)" : "(opcional — já fica salvo para o certificado)"}</span></label>
               <input inputMode="numeric" value={form.cpf} onChange={(e) => setForm({ ...form, cpf: mascaraCpf(e.target.value) })} className={input} placeholder="000.000.000-00" />
             </div>
             <div>
               <label className="block text-sm text-gray-300 mb-1.5">Pagamento</label>
-              <div className="grid grid-cols-2 gap-2">
-                {([["pago", "Já pagou (Pix/WhatsApp)"], ["cortesia", "Cortesia (grátis)"]] as const).map(([v, t]) => (
+              <div className="grid grid-cols-3 gap-2">
+                {([["cobrar", "Cobrar agora (gerar Pix)"], ["pago", "Já pagou (Pix/WhatsApp)"], ["cortesia", "Cortesia (grátis)"]] as const).map(([v, t]) => (
                   <label key={v} className={`text-center text-xs font-semibold px-3 py-2.5 rounded-xl border cursor-pointer ${form.pagamento === v ? "border-brand-orange bg-brand-orange/10 text-white" : "border-brand-border text-gray-400"}`}>
                     <input type="radio" name="pagamento" value={v} checked={form.pagamento === v} onChange={() => setForm({ ...form, pagamento: v })} className="sr-only" />
                     {t}
@@ -217,7 +249,7 @@ export default function AdminPage() {
               </div>
             )}
             <button disabled={enviando} className="w-full bg-gradient-brand text-white font-semibold py-3.5 rounded-xl disabled:opacity-60">
-              {enviando ? "Liberando..." : form.pagamento === "cortesia" ? "Liberar acesso (cortesia)" : "Confirmar pagamento e liberar acesso"}
+              {enviando ? "Aguarde..." : form.pagamento === "cobrar" ? "Criar acesso e gerar Pix" : form.pagamento === "cortesia" ? "Liberar acesso (cortesia)" : "Confirmar pagamento e liberar acesso"}
             </button>
           </form>
 
@@ -233,6 +265,21 @@ export default function AdminPage() {
                 <a href={linkWhats(envio.telefone, envio.texto)} target="_blank" rel="noopener" className="text-center text-sm font-semibold py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white">Enviar no WhatsApp</a>
               </div>
               {!envio.telefone && <p className="text-[11px] text-gray-500 mt-2">Sem WhatsApp cadastrado: o WhatsApp abre para você escolher o contato.</p>}
+              {envio.pix && (
+                <div className="mt-4 pt-4 border-t border-emerald-500/20">
+                  <p className="text-sm font-semibold text-white">2ª mensagem: código Pix (só o código, para o aluno copiar)</p>
+                  <textarea readOnly value={envio.pix.codigo} rows={3} onFocus={(e) => e.currentTarget.select()} className="mt-2 w-full bg-brand-dark border border-brand-border rounded-xl px-3 py-2 text-[11px] text-gray-200 font-mono break-all resize-none" />
+                  <div className="mt-2 grid grid-cols-2 gap-2">
+                    <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(envio.pix!.codigo); setCopiadoPix(true); } catch {} }} className="text-sm font-semibold py-2.5 rounded-xl border border-brand-border text-gray-200 hover:text-white">{copiadoPix ? "✓ Código copiado" : "Copiar código Pix"}</button>
+                    <a href={linkWhats(envio.telefone, envio.pix.codigo)} target="_blank" rel="noopener" className="text-center text-sm font-semibold py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white">Enviar código no WhatsApp</a>
+                  </div>
+                  <details className="mt-2">
+                    <summary className="text-xs text-gray-400 cursor-pointer">Ver QR Code (para o aluno pagar lendo a tela)</summary>
+                    <img src={`data:image/png;base64,${envio.pix.qrCode}`} alt="QR Code Pix" className="mt-2 w-44 h-44 bg-white rounded-xl p-2" />
+                  </details>
+                  <p className="text-[11px] text-gray-500 mt-2">A matrícula aparece como Pendente na lista e muda para Liberado sozinha quando o Pix cair.</p>
+                </div>
+              )}
             </div>
           )}
         </section>
