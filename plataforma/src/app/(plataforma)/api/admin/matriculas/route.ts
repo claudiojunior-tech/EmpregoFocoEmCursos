@@ -5,6 +5,7 @@ import prisma from "@/lib/prisma";
 import { exigirAdmin } from "@/lib/sessao";
 import { garantirCursos } from "@/lib/cursos-sync";
 import { percentuais } from "@/lib/progresso";
+import { cpfValido } from "@/lib/seguranca";
 
 // GET: últimas matrículas (com busca por nome/email)
 export async function GET(request: NextRequest) {
@@ -43,6 +44,7 @@ const liberarSchema = z.object({
   nome: z.string().trim().optional(),
   telefone: z.string().trim().optional(),
   senha: z.string().optional(),
+  cpf: z.string().trim().optional(),
   slug: z.string().min(2, "Escolha o curso"),
   cortesia: z.boolean().optional(), // acesso gratuito (equipe, revisão): não conta como venda
 });
@@ -62,6 +64,9 @@ export async function POST(request: NextRequest) {
     const course = await prisma.course.findUnique({ where: { slug: body.slug } });
     if (!course || !course.active) return NextResponse.json({ error: "Curso não encontrado." }, { status: 404 });
 
+    const cpf = (body.cpf ?? "").replace(/\D/g, "");
+    if (cpf && !cpfValido(cpf)) return NextResponse.json({ error: "CPF inválido. Confira os números ou deixe em branco." }, { status: 400 });
+
     let user = await prisma.user.findUnique({ where: { email } });
     let contaCriada = false;
     if (!user) {
@@ -76,11 +81,18 @@ export async function POST(request: NextRequest) {
           name: body.nome,
           email,
           phone: body.telefone || null,
+          cpf: cpf || null,
           passwordHash: await bcrypt.hash(body.senha, 12),
           role: "ALUNO",
         },
       });
       contaCriada = true;
+    } else if ((cpf && !user.cpf) || (body.telefone && !user.phone)) {
+      // completa os dados que faltavam no cadastro do aluno
+      user = await prisma.user.update({
+        where: { id: user.id },
+        data: { cpf: user.cpf || cpf || null, phone: user.phone || body.telefone || null },
+      });
     }
 
     const existente = await prisma.enrollment.findUnique({
@@ -114,7 +126,7 @@ export async function POST(request: NextRequest) {
       ok: true,
       contaCriada,
       jaMatriculado: !!existente,
-      aluno: { nome: user.name, email: user.email },
+      aluno: { nome: user.name, email: user.email, telefone: user.phone },
       curso: course.title,
     });
   } catch (error) {

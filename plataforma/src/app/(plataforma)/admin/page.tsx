@@ -24,6 +24,33 @@ function senhaAleatoria() {
   return s;
 }
 
+const mascaraCpf = (v: string) =>
+  v.replace(/\D/g, "").slice(0, 11).replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+
+/** Mensagem pronta para mandar ao aluno pelo WhatsApp. */
+function mensagemAcesso(o: { nome: string; email: string; curso: string; senha: string | null; novaSenha?: boolean }) {
+  const primeiro = o.nome.trim().split(/\s+/)[0] || "";
+  const linhas = [
+    `Olá, ${primeiro}! 🎓`,
+    o.novaSenha ? `Criei uma nova senha para você acessar o curso *${o.curso}*.` : `Seu acesso ao curso *${o.curso}* da Emprego em Foco Cursos está liberado!`,
+    "",
+    "👉 Entre por aqui: https://empregofocoemcursos.vercel.app/login",
+    `📧 E-mail: ${o.email}`,
+    o.senha ? `🔑 Senha: ${o.senha}` : "🔑 Senha: a mesma que você já usa no site",
+    "",
+    "Depois de entrar, toque no curso e em *Começar a estudar*. Ao concluir as aulas, a avaliação final é liberada e, com a aprovação, você emite o seu certificado.",
+    o.senha ? "Se quiser, troque a senha depois em *Minha senha*." : "",
+    "Qualquer dúvida, é só me chamar aqui! 😊",
+  ];
+  return linhas.filter((l, i, a) => !(l === "" && a[i - 1] === "")).filter((l) => l !== undefined).join("\n").replace(/\n{3,}/g, "\n\n");
+}
+
+function linkWhats(telefone: string | null | undefined, texto: string) {
+  let n = (telefone ?? "").replace(/\D/g, "");
+  if (n && n.length <= 11) n = "55" + n;
+  return `https://wa.me/${n}?text=${encodeURIComponent(texto)}`;
+}
+
 const STATUS: Record<Matricula["status"], { label: string; cls: string }> = {
   ATIVO: { label: "Liberado", cls: "bg-emerald-500/15 text-emerald-400" },
   CONCLUIDO: { label: "Concluído", cls: "bg-sky-500/15 text-sky-400" },
@@ -35,7 +62,9 @@ export default function AdminPage() {
   const [cursos, setCursos] = useState<Curso[]>([]);
   const [matriculas, setMatriculas] = useState<Matricula[]>([]);
   const [busca, setBusca] = useState("");
-  const [form, setForm] = useState({ email: "", nome: "", telefone: "", senha: "", slug: "" });
+  const [form, setForm] = useState({ email: "", nome: "", telefone: "", cpf: "", senha: "", slug: "", pagamento: "pago" as "pago" | "cortesia" });
+  const [envio, setEnvio] = useState<{ titulo: string; texto: string; telefone: string | null } | null>(null);
+  const [copiado, setCopiado] = useState(false);
   const [enviando, setEnviando] = useState(false);
   const [msg, setMsg] = useState<{ tipo: "ok" | "erro"; texto: string } | null>(null);
 
@@ -60,7 +89,7 @@ export default function AdminPage() {
     const r = await fetch("/api/admin/matriculas", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(form),
+      body: JSON.stringify({ email: form.email, nome: form.nome, telefone: form.telefone, cpf: form.cpf, senha: form.senha, slug: form.slug, cortesia: form.pagamento === "cortesia" }),
     });
     const d = await r.json();
     setEnviando(false);
@@ -76,8 +105,39 @@ export default function AdminPage() {
       d.jaMatriculado ? "Obs.: este aluno já tinha matrícula neste curso — o acesso foi reativado, sem duplicar." : "",
     ].filter(Boolean);
     setMsg({ tipo: "ok", texto: linhas.join("\n") });
-    setForm({ email: "", nome: "", telefone: "", senha: senhaAleatoria(), slug: form.slug });
+    setCopiado(false);
+    setEnvio({
+      titulo: `Mensagem para ${d.aluno.nome}`,
+      texto: mensagemAcesso({ nome: d.aluno.nome, email: d.aluno.email, curso: d.curso, senha: d.contaCriada ? form.senha : null }),
+      telefone: d.aluno.telefone || form.telefone || null,
+    });
+    setForm({ email: "", nome: "", telefone: "", cpf: "", senha: senhaAleatoria(), slug: form.slug, pagamento: form.pagamento });
+    setTimeout(() => document.getElementById("mensagem-aluno")?.scrollIntoView({ behavior: "smooth", block: "center" }), 100);
     carregar(busca);
+  }
+
+  async function novaSenha(m: Matricula) {
+    if (!confirm(`Criar uma nova senha para ${m.user.name}? A senha antiga deixa de funcionar.`)) return;
+    const senha = senhaAleatoria();
+    const r = await fetch(`/api/admin/matriculas/${m.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ novaSenha: senha }),
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { alert(d.error || "Não foi possível criar a nova senha."); return; }
+    setCopiado(false);
+    setEnvio({
+      titulo: `Nova senha de ${m.user.name}`,
+      texto: mensagemAcesso({ nome: m.user.name, email: m.user.email, curso: m.course.title, senha, novaSenha: true }),
+      telefone: m.user.phone,
+    });
+    setTimeout(() => document.getElementById("mensagem-aluno")?.scrollIntoView({ behavior: "smooth", block: "center" }), 100);
+  }
+
+  async function copiarMensagem() {
+    if (!envio) return;
+    try { await navigator.clipboard.writeText(envio.texto); setCopiado(true); } catch { setCopiado(false); }
   }
 
   async function mudarStatus(m: Matricula, status: "ATIVO" | "CANCELADO") {
@@ -100,7 +160,7 @@ export default function AdminPage() {
         <section className="bg-brand-card border border-brand-border rounded-2xl p-6">
           <h1 className="font-display text-xl font-extrabold text-white">Liberar curso</h1>
           <p className="text-sm text-gray-400 mt-1">
-            Use depois de confirmar o pagamento pelo WhatsApp/Pix. Se o aluno ainda não tiver conta, ela é criada aqui.
+            Para alunos atendidos pelo WhatsApp: preencha os dados, libere o curso e envie a mensagem pronta com o login. Se o aluno ainda não tiver conta, ela é criada aqui.
           </p>
           <form onSubmit={liberar} className="mt-5 space-y-4">
             <div>
@@ -130,6 +190,21 @@ export default function AdminPage() {
               <input value={form.telefone} onChange={(e) => setForm({ ...form, telefone: e.target.value })} className={input} placeholder="(62) 9...." />
             </div>
             <div>
+              <label className="block text-sm text-gray-300 mb-1.5">CPF <span className="text-gray-500">(opcional — já fica salvo para o certificado)</span></label>
+              <input inputMode="numeric" value={form.cpf} onChange={(e) => setForm({ ...form, cpf: mascaraCpf(e.target.value) })} className={input} placeholder="000.000.000-00" />
+            </div>
+            <div>
+              <label className="block text-sm text-gray-300 mb-1.5">Pagamento</label>
+              <div className="grid grid-cols-2 gap-2">
+                {([["pago", "Já pagou (Pix/WhatsApp)"], ["cortesia", "Cortesia (grátis)"]] as const).map(([v, t]) => (
+                  <label key={v} className={`text-center text-xs font-semibold px-3 py-2.5 rounded-xl border cursor-pointer ${form.pagamento === v ? "border-brand-orange bg-brand-orange/10 text-white" : "border-brand-border text-gray-400"}`}>
+                    <input type="radio" name="pagamento" value={v} checked={form.pagamento === v} onChange={() => setForm({ ...form, pagamento: v })} className="sr-only" />
+                    {t}
+                  </label>
+                ))}
+              </div>
+            </div>
+            <div>
               <label className="block text-sm text-gray-300 mb-1.5">Senha provisória <span className="text-gray-500">(aluno novo)</span></label>
               <div className="flex gap-2">
                 <input value={form.senha} onChange={(e) => setForm({ ...form, senha: e.target.value })} className={input} />
@@ -142,9 +217,24 @@ export default function AdminPage() {
               </div>
             )}
             <button disabled={enviando} className="w-full bg-gradient-brand text-white font-semibold py-3.5 rounded-xl disabled:opacity-60">
-              {enviando ? "Liberando..." : "Confirmar pagamento e liberar acesso"}
+              {enviando ? "Liberando..." : form.pagamento === "cortesia" ? "Liberar acesso (cortesia)" : "Confirmar pagamento e liberar acesso"}
             </button>
           </form>
+
+          {envio && (
+            <div id="mensagem-aluno" className="mt-5 rounded-2xl border border-emerald-500/40 bg-emerald-500/5 p-4 scroll-mt-4">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-sm font-semibold text-white">{envio.titulo}</p>
+                <button type="button" onClick={() => setEnvio(null)} className="text-gray-500 hover:text-white text-lg leading-none">×</button>
+              </div>
+              <textarea readOnly value={envio.texto} rows={11} className="mt-2 w-full bg-brand-dark border border-brand-border rounded-xl px-3 py-2 text-xs text-gray-200 resize-none" />
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                <button type="button" onClick={copiarMensagem} className="text-sm font-semibold py-2.5 rounded-xl border border-brand-border text-gray-200 hover:text-white">{copiado ? "✓ Copiada" : "Copiar mensagem"}</button>
+                <a href={linkWhats(envio.telefone, envio.texto)} target="_blank" rel="noopener" className="text-center text-sm font-semibold py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white">Enviar no WhatsApp</a>
+              </div>
+              {!envio.telefone && <p className="text-[11px] text-gray-500 mt-2">Sem WhatsApp cadastrado: o WhatsApp abre para você escolher o contato.</p>}
+            </div>
+          )}
         </section>
 
         <section className="bg-brand-card border border-brand-border rounded-2xl p-4 sm:p-6 min-w-0">
@@ -194,13 +284,14 @@ export default function AdminPage() {
                     <td className="py-3 pr-3">
                       <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${STATUS[m.status].cls}`}>{STATUS[m.status].label}</span>
                     </td>
-                    <td className="py-3 text-right whitespace-nowrap">
+                    <td className="py-3 text-right whitespace-nowrap"><div className="flex flex-col items-end gap-1.5">
+                      <button onClick={() => novaSenha(m)} className="text-xs text-sky-400 hover:underline">Nova senha</button>
                       {m.status === "CANCELADO" || m.status === "PENDENTE" ? (
                         <button onClick={() => mudarStatus(m, "ATIVO")} className="text-xs text-emerald-400 hover:underline">Liberar</button>
                       ) : (
                         <button onClick={() => mudarStatus(m, "CANCELADO")} className="text-xs text-red-400 hover:underline">Bloquear</button>
                       )}
-                    </td>
+                    </div></td>
                   </tr>
                 ))}
               </tbody>
