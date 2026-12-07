@@ -4,16 +4,36 @@ import { z } from "zod";
 import { authOptions } from "@/lib/auth";
 import prisma from "@/lib/prisma";
 import { garantirCursos } from "@/lib/cursos-sync";
-import { AsaasErro, clienteAsaas, consultarCobranca, criarCobranca, sincronizarCobranca, STATUS_PAGO } from "@/lib/asaas";
+import { AsaasErro, alterarFormaCobranca, clienteAsaas, consultarCobranca, criarCobranca, dadosBoleto, dadosPix, removerCobranca, sincronizarCobranca, STATUS_PAGO, type CobrancaAsaas, type FormaPagamento } from "@/lib/asaas";
 import { consumirLimite, cpfValido } from "@/lib/seguranca";
 
 const schema = z.object({
   slug: z.string().regex(/^[a-z0-9-]{2,80}$/),
   cpf: z.string().min(11).max(18),
   telefone: z.string().max(20).optional(),
+  forma: z.enum(["pix", "boleto", "cartao"]).default("pix"),
 });
 
-// Gera (ou reaproveita) a cobrança do curso no Asaas e devolve o link de pagamento.
+const FORMAS: Record<"pix" | "boleto" | "cartao", FormaPagamento> = { pix: "PIX", boleto: "BOLETO", cartao: "CREDIT_CARD" };
+
+/** Monta a resposta com o que o aluno precisa para pagar, sem sair do site (Pix e boleto). */
+async function resposta(cob: CobrancaAsaas, forma: "pix" | "boleto" | "cartao") {
+  const valor = cob.value;
+  if (forma === "pix") {
+    const p = await dadosPix(cob.id);
+    return { forma, valor, pix: { codigo: p.payload, qrCode: p.encodedImage, expiraEm: p.expirationDate ?? null } };
+  }
+  if (forma === "boleto") {
+    const b = await dadosBoleto(cob.id).catch(() => null);
+    if (!b?.identificationField && !cob.bankSlipUrl) throw new AsaasErro("Não foi possível gerar o boleto agora. Tente o Pix.");
+    return { forma, valor, boleto: { linha: b?.identificationField ?? null, vencimento: cob.dueDate ?? null, pdf: cob.bankSlipUrl ?? null } };
+  }
+  if (!cob.invoiceUrl) throw new AsaasErro("O gateway não retornou a página de pagamento com cartão.");
+  return { forma, valor, invoiceUrl: cob.invoiceUrl };
+}
+
+// Gera (ou reaproveita) a cobrança do curso no Asaas na forma escolhida pelo aluno
+// e devolve o código Pix copia e cola / a linha digitável do boleto / a página do cartão.
 export async function POST(request: NextRequest) {
   const session = await getServerSession(authOptions);
   if (!session?.user?.id) return NextResponse.json({ error: "Faça login para comprar." }, { status: 401 });
@@ -60,8 +80,13 @@ export async function POST(request: NextRequest) {
         await sincronizarCobranca(cob.id);
         return NextResponse.json({ jaMatriculado: true, redirect: "/aluno" });
       }
-      if (cob.status === "PENDING" && !cob.deleted && cob.invoiceUrl) {
-        return NextResponse.json({ invoiceUrl: cob.invoiceUrl });
+      if (cob.status === "PENDING" && !cob.deleted) {
+        // Mesma cobrança, trocando só a forma de pagamento quando o aluno escolhe outra
+        if (cob.billingType === FORMAS[body.forma]) return NextResponse.json(await resposta(cob, body.forma));
+        const alterada = await alterarFormaCobranca(cob.id, FORMAS[body.forma]).catch(() => null);
+        if (alterada) return NextResponse.json(await resposta(alterada, body.forma));
+        await removerCobranca(cob.id);
+        await prisma.payment.update({ where: { id: pendente.id }, data: { status: "RECUSADO" } }).catch(() => {});
       }
     }
 
@@ -79,13 +104,13 @@ export async function POST(request: NextRequest) {
       valor: Number(course.price),
       descricao: `Curso de ${course.title} (${course.hours}h) – Emprego em Foco Cursos – CNPJ 70.376.613/0001-03`,
       referencia: pagamento.id,
+      forma: FORMAS[body.forma],
     });
     await prisma.payment.update({
       where: { id: pagamento.id },
       data: { externalId: cob.id, webhookData: { status: cob.status, invoiceUrl: cob.invoiceUrl ?? null } },
     });
-    if (!cob.invoiceUrl) throw new AsaasErro("O gateway não retornou o link de pagamento.");
-    return NextResponse.json({ invoiceUrl: cob.invoiceUrl });
+    return NextResponse.json(await resposta(cob, body.forma));
   } catch (e) {
     console.error("Erro no checkout Asaas:", e);
     const msg = e instanceof AsaasErro ? e.message : "Não foi possível gerar o pagamento agora.";
