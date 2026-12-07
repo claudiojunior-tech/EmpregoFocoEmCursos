@@ -6,6 +6,7 @@ import prisma from "@/lib/prisma";
 import { garantirCursos } from "@/lib/cursos-sync";
 import { AsaasErro } from "@/lib/asaas";
 import { cobrarCurso } from "@/lib/cobranca";
+import { salvarRastreio } from "@/lib/meta-capi";
 import { consumirLimite, cpfValido } from "@/lib/seguranca";
 
 const schema = z.object({
@@ -43,6 +44,17 @@ export async function POST(request: NextRequest) {
 
   try {
     const r = await cobrarCurso(user, course, cpf, body.forma);
+    // Identificadores do anúncio (cookies do Meta) para ligar a venda à campanha
+    const enr = await prisma.enrollment.findUnique({ where: { userId_courseId: { userId: user.id, courseId: course.id } }, select: { id: true } });
+    if (enr) {
+      await salvarRastreio(enr.id, {
+        fbp: request.cookies.get("_fbp")?.value,
+        fbc: request.cookies.get("_fbc")?.value,
+        ip: (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() || null,
+        ua: request.headers.get("user-agent"),
+        url: request.headers.get("referer"),
+      });
+    }
     if ("jaMatriculado" in r) return NextResponse.json({ jaMatriculado: true, redirect: "/aluno" });
     return NextResponse.json(r);
   } catch (e) {
