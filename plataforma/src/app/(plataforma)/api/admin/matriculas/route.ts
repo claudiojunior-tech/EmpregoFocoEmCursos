@@ -6,6 +6,8 @@ import { exigirAdmin } from "@/lib/sessao";
 import { garantirCursos } from "@/lib/cursos-sync";
 import { percentuais } from "@/lib/progresso";
 import { cpfValido } from "@/lib/seguranca";
+import { cobrarCurso } from "@/lib/cobranca";
+import { AsaasErro } from "@/lib/asaas";
 
 // GET: últimas matrículas (com busca por nome/email)
 export async function GET(request: NextRequest) {
@@ -47,6 +49,7 @@ const liberarSchema = z.object({
   cpf: z.string().trim().optional(),
   slug: z.string().min(2, "Escolha o curso"),
   cortesia: z.boolean().optional(), // acesso gratuito (equipe, revisão): não conta como venda
+  cobrar: z.boolean().optional(), // cria o acesso e gera a cobrança Pix; o curso libera sozinho quando o aluno pagar
 });
 
 // POST: libera o curso para um aluno após o pagamento confirmado (WhatsApp/Pix).
@@ -66,6 +69,7 @@ export async function POST(request: NextRequest) {
 
     const cpf = (body.cpf ?? "").replace(/\D/g, "");
     if (cpf && !cpfValido(cpf)) return NextResponse.json({ error: "CPF inválido. Confira os números ou deixe em branco." }, { status: 400 });
+    if (body.cobrar && !cpf) return NextResponse.json({ error: "Para gerar a cobrança, informe o CPF do aluno (exigência do banco)." }, { status: 400 });
 
     let user = await prisma.user.findUnique({ where: { email } });
     let contaCriada = false;
@@ -93,6 +97,26 @@ export async function POST(request: NextRequest) {
         where: { id: user.id },
         data: { cpf: user.cpf || cpf || null, phone: user.phone || body.telefone || null },
       });
+    }
+
+    // Cobrança manual: gera o Pix do curso; a matrícula fica pendente até o pagamento
+    if (body.cobrar) {
+      if (user.cpf !== cpf) user = await prisma.user.update({ where: { id: user.id }, data: { cpf } });
+      try {
+        const r = await cobrarCurso(user, course, cpf, "pix");
+        return NextResponse.json({
+          ok: true,
+          contaCriada,
+          jaMatriculado: "jaMatriculado" in r,
+          aluno: { nome: user.name, email: user.email, telefone: user.phone },
+          curso: course.title,
+          cobranca: "jaMatriculado" in r ? null : { valor: r.valor, pix: r.pix ?? null },
+        });
+      } catch (e) {
+        console.error("Erro ao gerar cobrança manual:", e);
+        const msg = e instanceof AsaasErro ? e.message : "Não foi possível gerar a cobrança agora.";
+        return NextResponse.json({ error: `A conta do aluno foi ${contaCriada ? "criada" : "mantida"}, mas a cobrança não foi gerada: ${msg}` }, { status: 502 });
+      }
     }
 
     const existente = await prisma.enrollment.findUnique({
