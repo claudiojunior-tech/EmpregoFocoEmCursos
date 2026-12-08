@@ -1,6 +1,6 @@
 import { PDFDocument, StandardFonts, rgb, PDFFont, PDFPage } from "pdf-lib";
 import QRCode from "qrcode";
-import { FUNDO_CERTIFICADO_JPG_BASE64 } from "./fundo-certificado";
+import { LOGO_JPG_BASE64 } from "./logo-certificado";
 
 export const EMPRESA = {
   nome: "Emprego em Foco Cursos",
@@ -104,6 +104,34 @@ function paragrafoMisto(
   return y;
 }
 
+const OURO = rgb(0.84, 0.66, 0.32);
+const OURO_ESCURO = rgb(0.6, 0.45, 0.18);
+const PRETO_LUXO = rgb(0.055, 0.055, 0.06);
+const PAPEL = rgb(0.988, 0.98, 0.962);
+
+/** Texto com espaçamento entre letras (efeito de título de luxo). */
+function espacado(page: PDFPage, texto: string, x: number, y: number, fonte: PDFFont, tam: number, cor: ReturnType<typeof rgb>, esp: number, centralizar = false) {
+  const larg = [...texto].reduce((s, c) => s + fonte.widthOfTextAtSize(c, tam), 0) + esp * (texto.length - 1);
+  let xx = centralizar ? x - larg / 2 : x;
+  for (const c of texto) {
+    page.drawText(c, { x: xx, y, size: tam, font: fonte, color: cor });
+    xx += fonte.widthOfTextAtSize(c, tam) + esp;
+  }
+  return larg;
+}
+
+/** Losango dourado (ornamento). */
+function losango(page: PDFPage, x: number, y: number, r: number, cor = OURO) {
+  page.drawSvgPath(`M 0 ${-r} L ${r} 0 L 0 ${r} L ${-r} 0 Z`, { x, y, color: cor });
+}
+
+/** Linha dourada com losango no meio. */
+function filete(page: PDFPage, cx: number, y: number, meia: number) {
+  page.drawLine({ start: { x: cx - meia, y }, end: { x: cx - 8, y }, thickness: 0.8, color: OURO });
+  page.drawLine({ start: { x: cx + 8, y }, end: { x: cx + meia, y }, thickness: 0.8, color: OURO });
+  losango(page, cx, y, 4);
+}
+
 export async function gerarCertificadoPdf(d: DadosCertificado): Promise<Uint8Array> {
   const pdf = await PDFDocument.create();
   pdf.setTitle(`Certificado - ${d.curso} - ${d.nome}`);
@@ -117,120 +145,133 @@ export async function gerarCertificadoPdf(d: DadosCertificado): Promise<Uint8Arr
   const reg = await pdf.embedFont(StandardFonts.Helvetica);
   const neg = await pdf.embedFont(StandardFonts.HelveticaBold);
   const ita = await pdf.embedFont(StandardFonts.HelveticaOblique);
-  const serifIta = await pdf.embedFont(StandardFonts.TimesRomanItalic);
   const serif = await pdf.embedFont(StandardFonts.TimesRoman);
-  const fundo = await pdf.embedJpg(Buffer.from(FUNDO_CERTIFICADO_JPG_BASE64, "base64"));
-
-  // Arte de fundo (logo, "CERTIFICADO", moldura dourada). O quadro claro do
-  // meio vai de x=115 a 727 e de y=24 a 353.
-  page.drawImage(fundo, { x: 0, y: 0, width: W, height: H });
+  const serifNeg = await pdf.embedFont(StandardFonts.TimesRomanBold);
+  const serifIta = await pdf.embedFont(StandardFonts.TimesRomanItalic);
+  const logo = await pdf.embedJpg(Buffer.from(LOGO_JPG_BASE64, "base64"));
   const cx = W / 2;
-  const larguraQuadro = 580;
 
-  let y = 334;
-  centro(page, "CERTIFICAMOS QUE", y, reg, 11.5, TEXTO);
+  // Papel e moldura dupla dourada com cantos ornamentados
+  page.drawRectangle({ x: 0, y: 0, width: W, height: H, color: PAPEL });
+  page.drawRectangle({ x: 12, y: 12, width: W - 24, height: H - 24, borderColor: OURO_ESCURO, borderWidth: 2.4 });
+  page.drawRectangle({ x: 19, y: 19, width: W - 38, height: H - 38, borderColor: OURO, borderWidth: 0.7 });
+  for (const [x, y] of [[19, 19], [W - 19, 19], [19, H - 19], [W - 19, H - 19]]) losango(page, x, y, 5.5, OURO_ESCURO);
 
-  y -= 36;
-  let tamNome = 30;
-  while (serifIta.widthOfTextAtSize(d.nome, tamNome) > larguraQuadro - 40 && tamNome > 16) tamNome -= 1;
+  // Faixa superior preta com fitas laranja/douradas e a logo
+  const faixa = 108;
+  const yF = H - 20 - faixa;
+  page.drawRectangle({ x: 20, y: yF, width: W - 40, height: faixa, color: PRETO_LUXO });
+  const xr = W - 20;
+  // Fitas diagonais (laranja e douradas) no canto direito da faixa — SVG: y cresce para baixo
+  const fita = (x0: number, larg: number, cor: ReturnType<typeof rgb>) =>
+    page.drawSvgPath(`M ${x0} 0 L ${x0 + larg} 0 L ${x0 + larg + faixa} ${faixa} L ${x0 + faixa} ${faixa} Z`, { x: 20, y: yF + faixa, color: cor });
+  const base0 = W - 40 - faixa;
+  fita(base0 - 150, 9, OURO);
+  fita(base0 - 128, 46, rgb(0.93, 0.45, 0.07));
+  fita(base0 - 72, 5, rgb(1, 0.82, 0.5));
+  fita(base0 - 52, 22, OURO_ESCURO);
+  page.drawRectangle({ x: 20, y: yF - 3, width: W - 40, height: 3, color: OURO });
+  page.drawRectangle({ x: 20, y: yF - 4.2, width: W - 40, height: 1.2, color: rgb(0.93, 0.45, 0.07) });
+
+  page.drawImage(logo, { x: 42, y: yF + 6, width: 96, height: 96 });
+  page.drawLine({ start: { x: 152, y: yF + 22 }, end: { x: 152, y: yF + faixa - 22 }, thickness: 0.8, color: OURO });
+  espacado(page, "CERTIFICADO", 170, yF + 50, serifNeg, 40, OURO, 3);
+  espacado(page, "DE CONCLUSÃO DE CURSO", 172, yF + 28, reg, 11.5, rgb(0.95, 0.95, 0.95), 2.6);
+
+  // Corpo
+  let y = yF - 56;
+  espacado(page, "CERTIFICAMOS QUE", cx, y, reg, 10.5, CINZA, 2.2, true);
+  y -= 48;
+  let tamNome = 34;
+  while (serifIta.widthOfTextAtSize(d.nome, tamNome) > W - 170 && tamNome > 18) tamNome -= 1;
   centro(page, d.nome, y, serifIta, tamNome, ESCURO);
+  y -= 14;
+  filete(page, cx, y, 230);
+  y -= 19;
+  if (d.cpf) {
+    centro(page, `CPF ${d.cpf}`, y, reg, 10.5, CINZA);
+    y -= 25;
+  } else y -= 8;
 
-  y -= 26;
-  if (d.cpf) centro(page, `CPF: ${d.cpf}`, y, reg, 11, TEXTO);
-  y -= 10;
-  page.drawLine({ start: { x: cx - 270, y }, end: { x: cx + 270, y }, thickness: 0.9, color: DOURADO });
-
-  y -= 18;
-  centro(page, "concluiu o Curso Livre de Capacitação Profissional em", y, reg, 10.5, TEXTO);
-
-  y -= 24;
-  const titulo = d.curso.toUpperCase();
-  let tamTit = 16;
-  while (neg.widthOfTextAtSize(titulo, tamTit) > larguraQuadro - 30 && tamTit > 10) tamTit -= 0.5;
-  centro(page, titulo, y, neg, tamTit, ESCURO);
-
-  y -= 20;
-  centro(page, `${EMPRESA.nome}  |  CNPJ: ${EMPRESA.cnpj}`, y, reg, 9.5, TEXTO);
-
-  y -= 22;
-  const periodo = d.inicio ? `, realizado de ${data(d.inicio)} a ${data(d.conclusao)} na modalidade on-line,` : ", na modalidade on-line,";
-  y = paragrafoMisto(
-    page,
-    [
-      { t: `com carga horária de ${d.horas} horas${periodo}` },
-      { t: "tendo cumprido os requisitos de conclusão e aprovação na avaliação final." },
-    ],
-    y,
-    larguraQuadro - 110,
-    10.5,
-    reg,
-    neg,
-    1.5
-  );
-
-  // Quadro de informações: conclusão | carga horária | aproveitamento
-  const caixas: [string, string][] = [
-    ["DATA DE CONCLUSÃO", data(d.conclusao)],
-    ["CARGA HORÁRIA", `${d.horas} HORAS`],
+  const partes: { t: string; b?: boolean }[] = [
+    { t: "concluiu com aproveitamento o curso" },
+    { t: d.curso, b: true },
+    { t: "com carga horária de" },
+    { t: `${d.horas} horas,`, b: true },
+    { t: "na modalidade a distância (on-line e autoinstrucional)," },
   ];
-  if (d.nota != null) caixas.push(["APROVEITAMENTO", `${d.nota}%`]);
-  const bw = caixas.length === 3 ? 420 : 400;
-  const bh = 34;
-  const bx = cx - bw / 2;
-  const by = y - bh + 8;
-  page.drawRectangle({ x: bx, y: by, width: bw, height: bh, color: rgb(0.94, 0.93, 0.9), borderColor: DOURADO, borderWidth: 0.9 });
-  const cw = bw / caixas.length;
-  caixas.forEach(([rot, val], i) => {
-    const x0 = bx + i * cw;
-    if (i) page.drawLine({ start: { x: x0, y: by + 5 }, end: { x: x0, y: by + bh - 5 }, thickness: 0.6, color: DOURADO });
-    const wr = reg.widthOfTextAtSize(rot, 7.5);
-    page.drawText(rot, { x: x0 + (cw - wr) / 2, y: by + bh - 11, size: 7.5, font: reg, color: TEXTO });
-    const wv = neg.widthOfTextAtSize(val, 12.5);
-    page.drawText(val, { x: x0 + (cw - wv) / 2, y: by + 7, size: 12.5, font: neg, color: ESCURO });
-  });
+  if (d.inicio) partes.push({ t: `no período de ${data(d.inicio)} a ${data(d.conclusao)},` });
+  else partes.push({ t: `concluído em ${data(d.conclusao)},` });
+  partes.push({ t: "tendo obtido" }, { t: d.nota != null ? `${d.nota}% de aproveitamento` : "aprovação", b: true }, { t: "na avaliação final." });
+  y = paragrafoMisto(page, partes, y, W - 150, 13.5, reg, neg, 1.65);
 
-  y = by - 15;
-  centro(page, `${EMPRESA.cidade.replace(" - ", " – ")}, ${dataExtenso(d.emissao)}.`, y, reg, 9.5, TEXTO);
+  y -= 8;
+  const base =
+    "Curso livre, de formação inicial e continuada, ofertado nos termos da Lei nº 9.394/1996 (LDB) e do Decreto nº 5.154/2004.";
+  for (const l of quebrar(base, ita, 9, W - 230)) {
+    centro(page, l, y, ita, 9, CINZA);
+    y -= 12.5;
+  }
 
-  // Assinaturas
-  const yLinha = 62;
-  const xAss = 196;
+  // Rodapé: local/data, assinaturas, selo e QR
+  const yRod = 70;
+  page.drawText(`${EMPRESA.cidade}, ${dataExtenso(d.emissao)}.`, { x: 62, y: yRod + 94, size: 10, font: reg, color: TEXTO });
+
+  const yLinha = yRod + 30;
+  const xAss = 62;
   const lAss = 210;
   if (d.assinatura) {
     const img = d.assinatura.mime === "image/png" ? await pdf.embedPng(d.assinatura.imagem) : await pdf.embedJpg(d.assinatura.imagem);
-    const esc = Math.min((lAss - 40) / img.width, 34 / img.height);
+    const esc = Math.min((lAss - 20) / img.width, 42 / img.height);
     const w = img.width * esc;
     const h = img.height * esc;
-    page.drawImage(img, { x: xAss + (lAss - w) / 2, y: yLinha - 2, width: w, height: h });
+    page.drawImage(img, { x: xAss + (lAss - w) / 2, y: yLinha - 4, width: w, height: h });
   }
-  page.drawLine({ start: { x: xAss, y: yLinha }, end: { x: xAss + lAss, y: yLinha }, thickness: 0.8, color: TEXTO });
+  page.drawLine({ start: { x: xAss, y: yLinha }, end: { x: xAss + lAss, y: yLinha }, thickness: 0.8, color: OURO_ESCURO });
   const quem = d.assinatura?.nome || EMPRESA.nome;
-  const cargo = d.assinatura?.cargo ? `${d.assinatura.cargo} · ${EMPRESA.nome}` : EMPRESA.nome;
-  const wq = neg.widthOfTextAtSize(quem, 8.5);
-  page.drawText(quem, { x: xAss + (lAss - wq) / 2, y: yLinha - 11, size: 8.5, font: neg, color: TEXTO });
-  const wc = reg.widthOfTextAtSize(cargo, 7);
-  page.drawText(cargo, { x: xAss + (lAss - wc) / 2, y: yLinha - 20, size: 7, font: reg, color: CINZA });
+  const cargo = d.assinatura?.cargo ? `${d.assinatura.cargo} · ${EMPRESA.nome}` : "Coordenação de Cursos";
+  page.drawText(quem, { x: xAss, y: yLinha - 13, size: 9.5, font: neg, color: TEXTO });
+  page.drawText(cargo, { x: xAss, y: yLinha - 24, size: 8, font: reg, color: CINZA });
+  page.drawText(`CNPJ ${EMPRESA.cnpj}`, { x: xAss, y: yLinha - 34, size: 8, font: reg, color: CINZA });
 
-  const xAluno = 436;
-  const lAluno = 170;
-  page.drawLine({ start: { x: xAluno, y: yLinha }, end: { x: xAluno + lAluno, y: yLinha }, thickness: 0.8, color: TEXTO });
-  const rotAluno = "Assinatura do(a) aluno(a)";
-  page.drawText(rotAluno, { x: xAluno + (lAluno - reg.widthOfTextAtSize(rotAluno, 8.5)) / 2, y: yLinha - 11, size: 8.5, font: reg, color: TEXTO });
+  const xAluno = xAss + lAss + 28;
+  page.drawLine({ start: { x: xAluno, y: yLinha }, end: { x: xAluno + lAss, y: yLinha }, thickness: 0.8, color: OURO_ESCURO });
+  page.drawText("Assinatura do(a) aluno(a)", { x: xAluno, y: yLinha - 13, size: 9.5, font: neg, color: TEXTO });
+  let nomeAluno = d.nome;
+  while (reg.widthOfTextAtSize(nomeAluno, 8) > lAss && nomeAluno.length > 10) nomeAluno = nomeAluno.slice(0, -2);
+  page.drawText(nomeAluno, { x: xAluno, y: yLinha - 24, size: 8, font: reg, color: CINZA });
 
-  // Autenticidade: QR Code + código, no canto do quadro
+  // Selo dourado
+  const sx = xAluno + lAss + 62;
+  const sy = yLinha + 6;
+  page.drawCircle({ x: sx, y: sy, size: 34, color: OURO_ESCURO });
+  page.drawCircle({ x: sx, y: sy, size: 31, color: OURO });
+  page.drawCircle({ x: sx, y: sy, size: 26, borderColor: rgb(1, 0.93, 0.78), borderWidth: 0.8, color: OURO });
+  page.drawSvgPath(`M -12 0 L -20 30 L -9 24 L -4 36 L 0 2 Z`, { x: sx, y: sy - 20, color: OURO_ESCURO });
+  page.drawSvgPath(`M 12 0 L 20 30 L 9 24 L 4 36 L 0 2 Z`, { x: sx, y: sy - 20, color: OURO_ESCURO });
+  page.drawCircle({ x: sx, y: sy, size: 26, borderColor: rgb(1, 0.93, 0.78), borderWidth: 0.8, color: OURO });
+  for (const [t, dy, f, s] of [["CERTIFICADO", 7, neg, 6.2], ["AUTÊNTICO", -1, serifNeg, 8.2], ["EMPREGO EM FOCO", -10, neg, 4.6]] as [string, number, PDFFont, number][]) {
+    page.drawText(t, { x: sx - f.widthOfTextAtSize(t, s) / 2, y: sy + dy - s / 3, size: s, font: f, color: PRETO_LUXO });
+  }
+
+  // QR Code de autenticidade com moldura dourada
   const url = `${EMPRESA.site}/verificar-certificado?code=${encodeURIComponent(d.codigo)}`;
-  const qrPng = await QRCode.toBuffer(url, { errorCorrectionLevel: "M", margin: 1, width: 240, color: { dark: "#1A1A1A", light: "#FAF9F7" } });
+  const qrPng = await QRCode.toBuffer(url, { errorCorrectionLevel: "M", margin: 1, width: 300, color: { dark: "#0E0E0F", light: "#FCFAF5" } });
   const qr = await pdf.embedPng(qrPng);
-  const qs = 50;
-  const xQr = 727 - 10 - qs;
-  page.drawImage(qr, { x: xQr, y: 44, width: qs, height: qs });
-  const cod = d.codigo;
-  page.drawText(cod, { x: xQr + (qs - neg.widthOfTextAtSize(cod, 5.6)) / 2, y: 36, size: 5.6, font: neg, color: MARROM });
-  const verif = "Verifique a autenticidade em";
-  const site = `${EMPRESA.site.replace(/^https?:\/\//, "")}/verificar-certificado`;
-  const tamV = 6.5;
-  const linhaV = `${verif} ${site}  ·  Código ${cod}`;
-  centro(page, linhaV, 31, reg, tamV, CINZA);
+  const qs = 72;
+  const xQr = W - 50 - qs;
+  const yQr = yRod - 22;
+  page.drawRectangle({ x: xQr - 3, y: yQr - 3, width: qs + 6, height: qs + 6, borderColor: OURO, borderWidth: 1 });
+  page.drawImage(qr, { x: xQr, y: yQr, width: qs, height: qs });
+  const linhasVer = ["Código de autenticidade", d.codigo, "Verifique em", "empregofocoemcursos.vercel.app", "/verificar-certificado"];
+  let yv = yQr + qs + 50;
+  void serif;
+  linhasVer.forEach((l, i) => {
+    const f = i === 1 ? neg : reg;
+    const s = i === 1 ? 9.5 : 7.5;
+    page.drawText(l, { x: xQr + qs - f.widthOfTextAtSize(l, s), y: yv, size: s, font: f, color: i === 1 ? OURO_ESCURO : CINZA });
+    yv -= i === 1 ? 12 : 9.5;
+  });
 
   if (d.modulos && d.modulos.length) {
     versoConteudo(pdf.addPage([842, 595]), d, { reg, neg, ita, serif });
