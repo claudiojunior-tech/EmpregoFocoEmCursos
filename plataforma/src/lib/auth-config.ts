@@ -27,7 +27,7 @@ export const AUTH_SECRET = process.env.NEXTAUTH_SECRET || FALLBACK_SECRET;
 // em desenvolvimento local (http://localhost) usamos o nome comum.
 const baseUrl =
   process.env.NEXTAUTH_URL ||
-  (process.env.VERCEL ? "https://empregofocoemcursos.vercel.app" : "http://localhost:3000");
+  (process.env.VERCEL ? "https://www.empregoemfococursos.com.br" : "http://localhost:3000");
 
 export const USE_SECURE_COOKIES = baseUrl.startsWith("https://");
 

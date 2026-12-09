@@ -34,7 +34,7 @@ function mensagemAcesso(o: { nome: string; email: string; curso: string; senha: 
     `Olá, ${primeiro}! 🎓`,
     o.novaSenha ? `Criei uma nova senha para você acessar o curso *${o.curso}*.` : `Seu acesso ao curso *${o.curso}* da Emprego em Foco Cursos está liberado!`,
     "",
-    "👉 Entre por aqui: https://empregofocoemcursos.vercel.app/login",
+    "👉 Entre por aqui: https://www.empregoemfococursos.com.br/login",
     `📧 E-mail: ${o.email}`,
     o.senha ? `🔑 Senha: ${o.senha}` : "🔑 Senha: a mesma que você já usa no site",
     "",
@@ -57,7 +57,7 @@ function mensagemCobranca(o: { nome: string; email: string; curso: string; senha
     "Vou te mandar o código Pix na próxima mensagem. É só copiar e colar no app do seu banco em *Pix → Pix Copia e Cola*.",
     "✅ Assim que o pagamento for confirmado, o seu acesso é liberado automaticamente.",
     "",
-    "👉 Depois do pagamento, entre por aqui: https://empregofocoemcursos.vercel.app/login",
+    "👉 Depois do pagamento, entre por aqui: https://www.empregoemfococursos.com.br/login",
     `📧 E-mail: ${o.email}`,
     o.senha ? `🔑 Senha: ${o.senha}` : "🔑 Senha: a mesma que você já usa no site",
     "",
@@ -121,7 +121,7 @@ export default function AdminPage() {
     const linhas = [
       `✅ Curso "${d.curso}" liberado para ${d.aluno.nome} (${d.aluno.email}).`,
       d.contaCriada
-        ? `Conta criada. Envie ao aluno: site empregofocoemcursos.vercel.app/login — email: ${d.aluno.email} — senha provisória: ${form.senha}`
+        ? `Conta criada. Envie ao aluno: site empregoemfococursos.com.br/login — email: ${d.aluno.email} — senha provisória: ${form.senha}`
         : "O aluno já tinha conta: ele entra com o email e a senha que já usa.",
       d.jaMatriculado ? "Obs.: este aluno já tinha matrícula neste curso — o acesso foi reativado, sem duplicar." : "",
     ].filter(Boolean);

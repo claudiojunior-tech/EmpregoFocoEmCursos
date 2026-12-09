@@ -1,12 +1,13 @@
 import { PDFDocument, StandardFonts, rgb, PDFFont, PDFPage } from "pdf-lib";
 import QRCode from "qrcode";
 import { LOGO_JPG_BASE64 } from "./logo-certificado";
+import { SITE_URL, SITE_DOMINIO } from "./site";
 
 export const EMPRESA = {
   nome: "Emprego em Foco Cursos",
   cnpj: "70.376.613/0001-03",
   cidade: "Goiânia - GO",
-  site: "https://empregofocoemcursos.vercel.app",
+  site: SITE_URL,
 };
 
 export interface DadosCertificado {
@@ -263,7 +264,7 @@ export async function gerarCertificadoPdf(d: DadosCertificado): Promise<Uint8Arr
   const yQr = yRod - 22;
   page.drawRectangle({ x: xQr - 3, y: yQr - 3, width: qs + 6, height: qs + 6, borderColor: OURO, borderWidth: 1 });
   page.drawImage(qr, { x: xQr, y: yQr, width: qs, height: qs });
-  const linhasVer = ["Código de autenticidade", d.codigo, "Verifique em", "empregofocoemcursos.vercel.app", "/verificar-certificado"];
+  const linhasVer = ["Código de autenticidade", d.codigo, "Verifique em", SITE_DOMINIO, "/verificar-certificado"];
   let yv = yQr + qs + 50;
   void serif;
   linhasVer.forEach((l, i) => {

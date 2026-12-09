@@ -18,6 +18,18 @@ const nextConfig: NextConfig = {
       { source: "/api/:path*", headers: [{ key: "Cache-Control", value: "no-store" }] },
     ];
   },
+  // O endereço antigo (.vercel.app) leva para o domínio próprio. As rotas /api
+  // ficam de fora para não quebrar o webhook do Asaas, que ainda aponta para lá.
+  async redirects() {
+    return [
+      {
+        source: "/:path((?!api/).*)",
+        has: [{ type: "host", value: "empregofocoemcursos.vercel.app" }],
+        destination: "https://www.empregoemfococursos.com.br/:path",
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     return [
       {

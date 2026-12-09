@@ -1,5 +1,6 @@
 import { createHash } from "crypto";
 import prisma from "./prisma";
+import { SITE_URL } from "@/lib/site";
 
 // Meta Conversions API: envia a COMPRA direto do servidor quando o pagamento é confirmado.
 // Garante que o Meta conte a venda mesmo quando o aluno paga no app do banco e não volta ao site.
@@ -68,7 +69,7 @@ export async function enviarCompraMeta(paymentId: string) {
         event_time: Math.floor((p.paidAt ?? new Date()).getTime() / 1000),
         event_id: p.id,
         action_source: "website",
-        event_source_url: r?.url || `https://empregofocoemcursos.vercel.app/comprar/${p.enrollment.course.slug}`,
+        event_source_url: r?.url || `${SITE_URL}/comprar/${p.enrollment.course.slug}`,
         user_data,
         custom_data: { currency: "BRL", value: Number(p.amount), content_name: p.enrollment.course.title, content_ids: [p.enrollment.course.slug], content_type: "product" },
       }],
