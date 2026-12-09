@@ -11,7 +11,12 @@ import { enviarCompraMeta } from "./meta-capi";
 // nenhum dado de cartão passa pelo nosso site.
 // ─────────────────────────────────────────────────────────────────────────────
 
-export const SITE_URL = "https://empregofocoemcursos.vercel.app";
+import { SITE_URL } from "./site";
+export { SITE_URL };
+// O Asaas só aceita retorno (callback) para o domínio cadastrado na conta. Enquanto
+// o cadastro lá estiver com o endereço antigo, usamos ele — que já redireciona
+// para o domínio novo.
+const RETORNO_ASAAS = "https://empregofocoemcursos.vercel.app";
 
 function baseUrl() {
   if (process.env.ASAAS_API_URL) return process.env.ASAAS_API_URL;
@@ -113,7 +118,7 @@ export async function criarCobranca(opts: { customer: string; valor: number; des
   try {
     return await chamar<CobrancaAsaas>("/payments", {
       method: "POST",
-      body: { ...base, callback: { successUrl: `${SITE_URL}/aluno?pagamento=ok`, autoRedirect: true } },
+      body: { ...base, callback: { successUrl: `${RETORNO_ASAAS}/aluno?pagamento=ok`, autoRedirect: true } },
     });
   } catch (e) {
     // Se o domínio de retorno não estiver cadastrado na conta Asaas, cria sem redirecionamento
