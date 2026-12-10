@@ -12,6 +12,17 @@ const kaushan = Kaushan_Script({ weight: "400", subsets: ["latin"], variable: "-
 export const metadata: Metadata = {
  title: "Emprego Em Foco Cursos | Plataforma de Ensino",
  description: "Plataforma de cursos profissionalizantes 100% online com certificado de conclusão.",
+ metadataBase: new URL("https://www.empregoemfococursos.com.br"),
+ // Imagem que aparece quando o link é compartilhado (WhatsApp, Instagram, Facebook)
+ openGraph: {
+ type: "website",
+ siteName: "Emprego Em Foco Cursos",
+ locale: "pt_BR",
+ title: "Emprego Em Foco Cursos | Cursos 100% online com certificado",
+ description: "Matrículas abertas! Cursos 100% online com certificado por apenas R$ 35,90.",
+ images: [{ url: "/img/og-emprego-em-foco-cursos.jpg", width: 1200, height: 630, alt: "Logo da Emprego Em Foco Cursos" }],
+ },
+ twitter: { card: "summary_large_image", images: ["/img/og-emprego-em-foco-cursos.jpg"] },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
