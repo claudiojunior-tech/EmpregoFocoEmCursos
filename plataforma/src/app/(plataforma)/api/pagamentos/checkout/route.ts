@@ -11,7 +11,7 @@ import { consumirLimite, cpfValido } from "@/lib/seguranca";
 
 const schema = z.object({
   slug: z.string().regex(/^[a-z0-9-]{2,80}$/),
-  cpf: z.string().min(11).max(18),
+  cpf: z.string().max(18).optional(),
   telefone: z.string().max(20).optional(),
   forma: z.enum(["pix", "boleto", "cartao"]).default("pix"),
 });
@@ -30,8 +30,10 @@ export async function POST(request: NextRequest) {
   try { body = schema.parse(await request.json()); } catch {
     return NextResponse.json({ error: "Dados inválidos." }, { status: 400 });
   }
-  const cpf = body.cpf.replace(/\D/g, "");
-  if (!cpfValido(cpf)) return NextResponse.json({ error: "CPF inválido. Confira os números." }, { status: 400 });
+  // CPF: o informado agora ou o que já está no cadastro do aluno
+  const salvo = await prisma.user.findUnique({ where: { id: session.user.id }, select: { cpf: true } });
+  const cpf = (body.cpf || salvo?.cpf || "").replace(/\D/g, "");
+  if (!cpfValido(cpf)) return NextResponse.json({ error: "CPF inválido. Confira os números.", pedirCpf: true }, { status: 400 });
 
   await garantirCursos();
   const course = await prisma.course.findUnique({ where: { slug: body.slug } });
