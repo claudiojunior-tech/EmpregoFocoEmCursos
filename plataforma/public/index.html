@@ -157,8 +157,12 @@
             </nav>
 
             <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-                <a href="/login" class="inline-flex items-center text-sm font-medium text-gray-200 hover:text-white transition px-2.5 sm:px-3 py-2 rounded-lg border border-brand-border sm:border-0" aria-label="Área do Aluno">
-                    <i class="fa-solid fa-user sm:mr-1.5"></i><span class="hidden sm:inline"> Área do Aluno</span><span class="sm:hidden ml-1.5">Entrar</span>
+                <a href="/carrinho" id="carrinhoBtn" class="relative inline-flex items-center justify-center w-10 h-10 rounded-lg border border-brand-border text-gray-200 hover:text-white transition" aria-label="Carrinho de cursos">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="carrinhoQtd" class="hidden absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-brand-orange text-white text-[11px] font-bold leading-5 text-center"></span>
+                </a>
+                <a href="/login" id="contaLink" class="inline-flex items-center text-sm font-medium text-gray-200 hover:text-white transition px-2.5 sm:px-3 py-2 rounded-lg border border-brand-border sm:border-0" aria-label="Área do Aluno">
+                    <i class="fa-solid fa-user sm:mr-1.5"></i><span class="hidden sm:inline" id="contaTexto"> Área do Aluno</span><span class="sm:hidden ml-1.5" id="contaTextoCel">Entrar</span>
                 </a>
                 <a href="https://wa.me/5562992896710?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Emprego%20Em%20Foco%20e%20tenho%20uma%20d%C3%BAvida%20sobre%20os%20cursos." target="_blank" rel="noopener" class="hidden sm:flex bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm px-4 py-2.5 rounded-lg items-center gap-2 transition">
                     <i class="fa-brands fa-whatsapp text-lg"></i>
@@ -179,7 +183,7 @@
                 <a href="#curriculo-ia" class="menu-link flex items-center gap-3 px-3 py-3 rounded-lg text-brand-amber font-semibold hover:bg-white/5"><i class="fa-solid fa-file-lines w-5 text-brand-orange"></i> Currículo com IA <span class="rounded-full bg-emerald-500 px-2 py-0.5 text-[10px] font-bold text-white">NOVO</span></a>
                 <a href="#duvidas" class="menu-link flex items-center gap-3 px-3 py-3 rounded-lg text-gray-200 hover:bg-white/5"><i class="fa-solid fa-circle-question w-5 text-brand-orange"></i> Perguntas frequentes</a>
                 <a href="/verificar-certificado" class="flex items-center gap-3 px-3 py-3 rounded-lg text-gray-200 hover:bg-white/5"><i class="fa-solid fa-shield-halved w-5 text-brand-orange"></i> Verificar certificado</a>
-                <div class="grid grid-cols-2 gap-2 mt-3">
+                <div id="menuConta" class="grid grid-cols-2 gap-2 mt-3">
                     <a href="/login" class="text-center font-semibold px-3 py-3 rounded-lg border border-brand-border text-white">Entrar</a>
                     <a href="/cadastro" class="text-center font-semibold px-3 py-3 rounded-lg bg-gradient-brand text-white">Criar conta</a>
                 </div>
@@ -489,6 +493,10 @@
                 <details class="group bg-brand-card border border-brand-border rounded-xl">
                     <summary class="flex items-center justify-between gap-4 cursor-pointer list-none p-5 font-semibold text-white">Quanto custa o curso?<i class="faq-icon fa-solid fa-plus text-brand-amber transition-transform"></i></summary>
                     <p class="px-5 pb-5 -mt-1 text-sm text-gray-400 leading-relaxed">Todos os cursos custam R$ 35,90, pagamento único por Pix, cartão ou boleto, direto no site. O valor já inclui a apostila completa, a avaliação final e o certificado de conclusão. Não há mensalidade nem taxa extra, e você tem garantia de 7 dias.</p>
+                </details>
+                <details class="group bg-brand-card border border-brand-border rounded-xl">
+                    <summary class="flex items-center justify-between gap-4 cursor-pointer list-none p-5 font-semibold text-white">Posso comprar vários cursos de uma vez?<i class="faq-icon fa-solid fa-plus text-brand-amber transition-transform"></i></summary>
+                    <p class="px-5 pb-5 -mt-1 text-sm text-gray-400 leading-relaxed">Sim. Toque no ícone do carrinho em cada curso que quiser e depois em Finalizar: você faz um único pagamento (um Pix, um boleto ou uma compra no cartão) e todos os cursos são liberados juntos, automaticamente, assim que o pagamento for confirmado.</p>
                 </details>
                 <details class="group bg-brand-card border border-brand-border rounded-xl">
                     <summary class="flex items-center justify-between gap-4 cursor-pointer list-none p-5 font-semibold text-white">Os cursos têm garantia?<i class="faq-icon fa-solid fa-plus text-brand-amber transition-transform"></i></summary>
@@ -861,12 +869,81 @@
                 novo: true,
                 descricao: "Aprenda técnicas de vigilância patrimonial, rondas, monitoramento, prevenção de perdas e procedimentos de segurança para atuar como Vigia profissional.",
                 topicos: ["Funções e responsabilidades do vigia", "Técnicas de vigilância e observação", "Rondas e controle de acesso", "Prevenção de perdas e furtos", "Relatórios e registro de ocorrências", "Comunicação via rádio e equipamentos de segurança", "Legislação e limites da profissão"]
+            },
+            {
+                titulo: "Frentista",
+                categoria: "operacoes",
+                icone: "fa-gas-pump",
+                imagem: "img/cursos/frentista.jpg",
+                horas: 100,
+                novo: true,
+                descricao: "Aprenda a rotina da pista, tipos de combustíveis, operação das bombas, NR-20, segurança, atendimento, vendas e operação de caixa para atuar como Frentista em postos de combustíveis.",
+                topicos: ["Rotina da pista e tipos de combustíveis", "Operação de bombas e abastecimento seguro", "NR-20, benzeno e uso correto de EPIs", "Prevenção de incêndios, emergências e primeiros socorros", "Atendimento ao cliente e vendas", "Operação de caixa e cálculos de abastecimento", "Meio ambiente e serviços automotivos"]
             }
         ];
 
         const nomeCategoria = id => (CATEGORIAS.find(c => c.id === id) || {}).nome || "";
         const slugDe = curso => (curso.imagem || '').split('/').pop().replace(/\.[a-z]+$/, '');
         const linkCompra = curso => `/comprar/${slugDe(curso)}`;
+
+        // ===== Carrinho (vários cursos, um único pagamento) =====
+        const CHAVE_CARRINHO = 'efc_carrinho';
+        const PRECO_NUM = 35.90;
+        function lerCarrinho() {
+            try { const v = JSON.parse(localStorage.getItem(CHAVE_CARRINHO) || '[]'); return Array.isArray(v) ? v.filter(s => typeof s === 'string') : []; } catch (e) { return []; }
+        }
+        function salvarCarrinho(l) { try { localStorage.setItem(CHAVE_CARRINHO, JSON.stringify([...new Set(l)].slice(0, 30))); } catch (e) {} }
+        function botaoCarrinho(curso, grande) {
+            const slug = slugDe(curso);
+            const tem = lerCarrinho().includes(slug);
+            if (grande) return `<button type="button" data-carrinho="${slug}" class="mt-2 w-full border ${tem ? 'border-emerald-500 text-emerald-400' : 'border-brand-orange/60 text-brand-amber hover:bg-brand-orange/10'} font-semibold py-3 rounded-xl flex items-center justify-center gap-2 transition">${tem ? '<i class="fa-solid fa-check"></i> No carrinho · ver carrinho' : '<i class="fa-solid fa-cart-plus"></i> Adicionar ao carrinho'}</button>`;
+            return `<button type="button" data-carrinho="${slug}" class="w-11 rounded-lg border ${tem ? 'border-emerald-500 text-emerald-400 bg-emerald-500/10' : 'border-brand-border text-gray-200 hover:text-white hover:border-gray-500'} flex items-center justify-center transition" aria-label="${tem ? 'No carrinho' : 'Adicionar ao carrinho'}: ${curso.titulo}" title="${tem ? 'No carrinho' : 'Adicionar ao carrinho'}"><i class="fa-solid ${tem ? 'fa-check' : 'fa-cart-plus'}"></i></button>`;
+        }
+        function atualizarCarrinhoUI() {
+            const n = lerCarrinho().length;
+            const q = document.getElementById('carrinhoQtd');
+            q.textContent = n; q.classList.toggle('hidden', !n);
+            const barra = document.getElementById('barraCarrinho');
+            barra.classList.toggle('hidden', !n);
+            document.getElementById('barraCarrinhoTexto').textContent = `${n} ${n === 1 ? 'curso' : 'cursos'} · ${(n * PRECO_NUM).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}`;
+            document.querySelectorAll('[data-carrinho]').forEach(b => {
+                const curso = cursos.find(c => slugDe(c) === b.dataset.carrinho);
+                if (curso) b.outerHTML = botaoCarrinho(curso, b.classList.contains('w-full'));
+            });
+        }
+        document.addEventListener('click', e => {
+            const b = e.target.closest('[data-carrinho]');
+            if (!b) return;
+            const slug = b.dataset.carrinho;
+            const l = lerCarrinho();
+            if (l.includes(slug)) { if (b.classList.contains('w-full')) { location.href = '/carrinho'; return; } salvarCarrinho(l.filter(s => s !== slug)); }
+            else {
+                salvarCarrinho([...l, slug]);
+                const curso = cursos.find(c => slugDe(c) === slug);
+                try { if (window.fbq) fbq('track', 'AddToCart', { currency: 'BRL', value: PRECO_NUM, content_ids: [slug], content_type: 'product', content_name: curso && curso.titulo }); } catch (err) {}
+                try { if (window.gtag) gtag('event', 'add_to_cart', { currency: 'BRL', value: PRECO_NUM, items: [{ item_id: slug, item_name: curso && curso.titulo, price: PRECO_NUM, quantity: 1 }] }); } catch (err) {}
+            }
+            atualizarCarrinhoUI();
+        });
+        window.addEventListener('storage', e => { if (e.key === CHAVE_CARRINHO) atualizarCarrinhoUI(); });
+        window.addEventListener('pageshow', () => atualizarCarrinhoUI());
+
+        // ===== Aluno logado: mostra "Minha área" em vez de "Entrar" =====
+        function mostrarAlunoLogado() {
+            fetch('/api/auth/session', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : null).then(s => {
+                if (!s || !s.user) return;
+                const nome = ((s.user.name || '').trim().split(/\s+/)[0] || 'Aluno').slice(0, 18);
+                const link = document.getElementById('contaLink');
+                link.href = '/aluno';
+                link.setAttribute('aria-label', 'Minha área do aluno');
+                document.getElementById('contaTexto').textContent = ` Olá, ${nome} · Minha área`;
+                document.getElementById('contaTextoCel').textContent = 'Minha área';
+                const m = document.getElementById('menuConta');
+                m.className = 'mt-3';
+                m.innerHTML = `<a href="/aluno" class="block text-center font-semibold px-3 py-3 rounded-lg bg-gradient-brand text-white"><i class="fa-solid fa-user mr-1.5"></i> Olá, ${nome.replace(/[<>&"]/g, '')} · Minha área do aluno</a>`;
+                document.querySelectorAll('a[href="/login"]').forEach(a => { if (a.id !== 'contaLink') a.href = '/aluno'; });
+            }).catch(() => {});
+        }
         const linkWhats = curso => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Olá! Vim pelo site da Emprego Em Foco e tenho uma dúvida sobre o curso de ${curso.titulo}.`)}`;
 
         let categoriaAtiva = "todos";
@@ -930,9 +1007,10 @@
                             <span class="font-display text-2xl font-extrabold text-white">${PRECO}</span>
                             <span class="text-xs text-gray-400">Pix, cartão ou boleto · certificado incluso · garantia de 7 dias</span>
                         </div>
-                        <div class="grid grid-cols-2 gap-2 pt-3">
+                        <div class="grid grid-cols-[1fr_1fr_auto] gap-2 pt-3">
                             <button type="button" data-open="${idx}" class="border border-brand-border hover:border-gray-500 text-gray-200 hover:text-white font-semibold text-sm py-2.5 rounded-lg transition">Ver detalhes</button>
-                            <a href="${linkCompra(curso)}" data-compra="${curso.titulo}" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm py-2.5 rounded-lg flex items-center justify-center gap-1.5 transition"><i class="fa-solid fa-cart-shopping"></i> Comprar</a>
+                            <a href="${linkCompra(curso)}" data-compra="${curso.titulo}" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm py-2.5 rounded-lg flex items-center justify-center gap-1.5 transition"><i class="fa-solid fa-bolt"></i> Comprar</a>
+                            ${botaoCarrinho(curso, false)}
                         </div>
                     </div>
                 </article>`;
@@ -996,6 +1074,7 @@
                     <a href="${linkCompra(curso)}" data-compra="${curso.titulo}" class="mt-4 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3.5 rounded-xl flex items-center justify-center gap-2 transition">
                         <i class="fa-solid fa-cart-shopping text-lg"></i> Comprar agora · Pix, cartão ou boleto
                     </a>
+                    ${botaoCarrinho(curso, true)}
                     <a href="${linkWhats(curso)}" data-curso="${curso.titulo}" target="_blank" rel="noopener" class="mt-2 text-sm text-gray-400 hover:text-white flex items-center justify-center gap-2 transition">
                         <i class="fa-brands fa-whatsapp"></i> Tirar dúvidas pelo WhatsApp
                     </a>
@@ -1083,7 +1162,20 @@
             renderizarChips();
             aplicarFiltros();
             aplicarCursoDaUrl();
+            atualizarCarrinhoUI();
+            mostrarAlunoLogado();
         });
     </script>
+    <!-- Barra do carrinho (aparece quando há cursos no carrinho) -->
+    <div id="barraCarrinho" class="hidden fixed inset-x-0 bottom-0 z-30 p-3 pr-24 md:p-4 pointer-events-none">
+        <a href="/carrinho" class="pointer-events-auto max-w-xl mx-auto flex items-center gap-3 bg-brand-card/95 backdrop-blur border border-brand-orange/50 rounded-2xl px-4 py-3 shadow-2xl shadow-black/50">
+            <span class="w-10 h-10 rounded-xl bg-gradient-brand text-white flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-cart-shopping"></i></span>
+            <span class="flex-1 min-w-0">
+                <span class="block text-xs text-gray-400">Seu carrinho · um único pagamento</span>
+                <span id="barraCarrinhoTexto" class="block text-white font-semibold"></span>
+            </span>
+            <span class="bg-emerald-600 text-white font-semibold text-sm px-4 py-2.5 rounded-xl flex-shrink-0">Finalizar</span>
+        </a>
+    </div>
 </body>
 </html>
