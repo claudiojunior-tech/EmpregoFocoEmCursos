@@ -57,7 +57,9 @@ export async function cobrarCurso(
       where: { enrollmentId: enrollment.id, provider: "asaas", status: "PENDENTE", externalId: { not: null } },
       orderBy: { createdAt: "desc" },
     });
-    if (pendente?.externalId) {
+    // (uma cobrança do carrinho, que vale para vários cursos, não é reaproveitada aqui)
+    const compartilhada = pendente?.externalId ? (await prisma.payment.count({ where: { externalId: pendente.externalId } })) > 1 : false;
+    if (pendente?.externalId && !compartilhada) {
       const cob = await consultarCobranca(pendente.externalId);
       if (STATUS_PAGO.includes(cob.status)) {
         await sincronizarCobranca(cob.id);
@@ -95,4 +97,86 @@ export async function cobrarCurso(
     });
     return await resposta(cob, body.forma);
   }
+}
+
+
+type CursoCobranca = { id: string; title: string; hours: number; price: Prisma.Decimal };
+
+/**
+ * Carrinho: uma única cobrança no Asaas para vários cursos.
+ * Cada curso continua com a sua matrícula e o seu registro de pagamento
+ * (todos ligados à mesma cobrança); quando ela é paga, todos são liberados juntos.
+ */
+export async function cobrarCarrinho(
+  user: { id: string; name: string; email: string; phone: string | null },
+  cursos: CursoCobranca[],
+  cpf: string,
+  forma: FormaSite,
+): Promise<{ jaMatriculado: true } | (RespostaCobranca & { cobrancaId: string; cursos: string[] })> {
+  // Matrículas (uma por curso); cursos já liberados ficam de fora
+  const itens: { course: CursoCobranca; enrollmentId: string }[] = [];
+  for (const course of cursos) {
+    const enr = await prisma.enrollment.upsert({
+      where: { userId_courseId: { userId: user.id, courseId: course.id } },
+      update: {},
+      create: { userId: user.id, courseId: course.id, status: "PENDENTE" },
+    });
+    if (enr.status === "ATIVO" || enr.status === "CONCLUIDO") continue;
+    if (enr.status === "CANCELADO") await prisma.enrollment.update({ where: { id: enr.id }, data: { status: "PENDENTE" } });
+    itens.push({ course, enrollmentId: enr.id });
+  }
+  if (!itens.length) return { jaMatriculado: true as const };
+
+  const ids = itens.map((i) => i.enrollmentId);
+  const titulos = itens.map((i) => i.course.title);
+
+  // Reaproveita a cobrança do carrinho se o aluno já gerou uma para exatamente estes cursos
+  const pendentes = await prisma.payment.findMany({
+    where: { enrollmentId: { in: ids }, provider: "asaas", status: "PENDENTE", externalId: { not: null } },
+    orderBy: { createdAt: "desc" },
+  });
+  for (const ext of [...new Set(pendentes.map((p) => p.externalId!))]) {
+    const doGrupo = await prisma.payment.findMany({ where: { externalId: ext }, select: { enrollmentId: true, status: true } });
+    const mesmoConjunto =
+      doGrupo.length === ids.length && doGrupo.every((g) => ids.includes(g.enrollmentId) && g.status === "PENDENTE");
+    if (mesmoConjunto) {
+      const cob = await consultarCobranca(ext);
+      if (STATUS_PAGO.includes(cob.status)) {
+        await sincronizarCobranca(cob.id);
+        return { jaMatriculado: true as const };
+      }
+      if (cob.status === "PENDING" && !cob.deleted) {
+        const atual = cob.billingType === FORMAS[forma] ? cob : await alterarFormaCobranca(cob.id, FORMAS[forma]).catch(() => null);
+        if (atual) return { ...(await resposta(atual, forma)), cobrancaId: atual.id, cursos: titulos };
+      }
+    } else if (doGrupo.length === 1) {
+      // Cobrança avulsa antiga de um destes cursos: cancela, para o aluno não pagar duas vezes
+      await removerCobranca(ext);
+      await prisma.payment.updateMany({ where: { externalId: ext, status: "PENDENTE" }, data: { status: "RECUSADO" } });
+    }
+  }
+
+  const pagamentos = [];
+  for (const it of itens) {
+    pagamentos.push(
+      await prisma.payment.create({
+        data: { enrollmentId: it.enrollmentId, amount: it.course.price, status: "PENDENTE", provider: "asaas" },
+      }),
+    );
+  }
+  const total = itens.reduce((s, i) => s + Number(i.course.price), 0);
+  const customer = await clienteAsaas({ id: user.id, name: user.name, email: user.email, cpf, phone: user.phone });
+  const lista = titulos.length > 3 ? `${titulos.slice(0, 3).join(", ")} e mais ${titulos.length - 3}` : titulos.join(", ");
+  const cob = await criarCobranca({
+    customer,
+    valor: Math.round(total * 100) / 100,
+    descricao: `${titulos.length} cursos: ${lista} – Emprego em Foco Cursos – CNPJ 70.376.613/0001-03`,
+    referencia: `pedido:${pagamentos[0].id}`,
+    forma: FORMAS[forma],
+  });
+  await prisma.payment.updateMany({
+    where: { id: { in: pagamentos.map((p) => p.id) } },
+    data: { externalId: cob.id, webhookData: { status: cob.status, invoiceUrl: cob.invoiceUrl ?? null, carrinho: true } },
+  });
+  return { ...(await resposta(cob, forma)), cobrancaId: cob.id, cursos: titulos };
 }

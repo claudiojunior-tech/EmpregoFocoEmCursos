@@ -2385,6 +2385,105 @@ export const UNIDADES: Record<string, { paginas: number; unidades: UnidadeEstudo
     "horas": "10 horas"
    }
   ]
+ },
+ "frentista": {
+  "paginas": 86,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 7,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Introdução à profissão de frentista e rotina dos postos de combustíveis",
+    "de": 8,
+    "ate": 13,
+    "tipo": "modulo",
+    "horas": "8 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Tipos de combustíveis, produtos automotivos e conhecimentos sobre veículos",
+    "de": 14,
+    "ate": 19,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 03 – Operação de bombas abastecedoras e procedimentos de abastecimento",
+    "de": 20,
+    "ate": 25,
+    "tipo": "modulo",
+    "horas": "12 horas"
+   },
+   {
+    "titulo": "Módulo 04 – NR-20: segurança e saúde no trabalho com inflamáveis e combustíveis",
+    "de": 26,
+    "ate": 32,
+    "tipo": "modulo",
+    "horas": "12 horas"
+   },
+   {
+    "titulo": "Módulo 05 – NR-20, Anexo IV: exposição ocupacional ao benzeno",
+    "de": 33,
+    "ate": 38,
+    "tipo": "modulo",
+    "horas": "6 horas"
+   },
+   {
+    "titulo": "Módulo 06 – NR-06, NR-01, NR-09, NR-07, NR-17 e segurança ocupacional",
+    "de": 39,
+    "ate": 45,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 07 – NR-23, prevenção de incêndios, emergências e primeiros socorros",
+    "de": 46,
+    "ate": 51,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Atendimento ao cliente, vendas e inteligência emocional",
+    "de": 52,
+    "ate": 58,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 09 – Operação de caixa, cálculos de abastecimento e controles financeiros",
+    "de": 59,
+    "ate": 64,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Proteção ambiental, serviços automotivos, tecnologia e preparação profissional",
+    "de": 65,
+    "ate": 69,
+    "tipo": "modulo",
+    "horas": "12 horas"
+   },
+   {
+    "titulo": "Projeto prático final e materiais complementares",
+    "de": 70,
+    "ate": 76,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Glossário, inglês aplicado e preparação para o mercado",
+    "de": 77,
+    "ate": 83,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Considerações finais e referências",
+    "de": 84,
+    "ate": 86,
+    "tipo": "encerramento"
+   }
+  ]
  }
 };
 

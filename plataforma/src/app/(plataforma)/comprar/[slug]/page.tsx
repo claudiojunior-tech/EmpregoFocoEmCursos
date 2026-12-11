@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { rastrear } from "@/lib/rastreio-cliente";
+import { adicionarAoCarrinho, lerCarrinho } from "@/lib/carrinho-cliente";
 
 type Forma = "pix" | "boleto" | "cartao";
 interface Resultado {
@@ -51,6 +52,23 @@ function Comprar() {
   const [res, setRes] = useState<Resultado | null>(null);
   const [copiado, setCopiado] = useState(false);
   const [pago, setPago] = useState(false);
+  const [perfil, setPerfil] = useState<{ nome?: string; email?: string; temCpf?: boolean; cpfMascarado?: string | null } | null>(null);
+  const [trocarCpf, setTrocarCpf] = useState(false);
+  const [noCarrinho, setNoCarrinho] = useState(0);
+
+  useEffect(() => { setNoCarrinho(lerCarrinho().length); }, []);
+  // Aluno logado: não pede de novo o que já está no cadastro
+  useEffect(() => {
+    if (status !== "authenticated") return;
+    fetch("/api/aluno/perfil").then((r) => r.json()).then((p) => { setPerfil(p); if (p.telefone) setTel(p.telefone); }).catch(() => {});
+  }, [status]);
+  const pedirCpf = !perfil?.temCpf || trocarCpf;
+
+  function irParaCarrinho() {
+    adicionarAoCarrinho(slug);
+    rastrear("AddToCart", { valor: curso ? Number(curso.price) : undefined, curso: curso?.title, slug });
+    window.location.href = "/carrinho";
+  }
 
   useEffect(() => {
     fetch(`/api/cursos/${slug}`).then(async (r) => {
@@ -67,11 +85,12 @@ function Comprar() {
     if (curso) rastrear("InitiateCheckout", { valor: Number(curso.price), curso: curso.title, slug, forma });
     const r = await fetch("/api/pagamentos/checkout", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ slug, cpf, telefone: tel, forma }),
+      body: JSON.stringify({ slug, cpf: pedirCpf ? cpf : undefined, telefone: tel, forma }),
     });
     const d = await r.json().catch(() => ({}));
     setEnviando(false);
     if (d.redirect) { window.location.href = d.redirect; return; }
+    if (d.pedirCpf) setTrocarCpf(true);
     if (d.forma === "cartao" && d.invoiceUrl) { window.location.href = d.invoiceUrl; return; }
     if (d.pix || d.boleto) { setRes(d); setTimeout(() => document.getElementById("pagamento")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50); return; }
     setErro(d.error || "Não foi possível gerar o pagamento. Tente novamente.");
@@ -134,6 +153,13 @@ function Comprar() {
                 <span className="font-display text-3xl font-extrabold text-white">{brl(curso.price)}</span>
                 <span className="text-sm text-gray-400">pagamento único · Pix, cartão ou boleto · garantia de 7 dias</span>
               </div>
+
+              {!res && (
+                <button type="button" onClick={irParaCarrinho} className="mt-5 w-full border border-brand-orange/60 text-brand-amber hover:bg-brand-orange/10 font-semibold py-3 rounded-xl">
+                  <i className="fa-solid fa-cart-plus mr-2"></i>Adicionar ao carrinho e escolher mais cursos
+                  {noCarrinho > 0 && <span className="ml-2 text-xs text-gray-400">({noCarrinho} no carrinho)</span>}
+                </button>
+              )}
 
               {status === "loading" && <p className="mt-6 text-gray-400 text-sm">Carregando…</p>}
 
@@ -207,20 +233,30 @@ function Comprar() {
 
               {status === "authenticated" && !res && (
                 <form onSubmit={pagar} className="mt-6 space-y-4">
+                  {perfil?.nome && (
+                    <p className="text-xs text-gray-400 bg-brand-dark/50 rounded-lg px-3 py-2">Comprando como <b className="text-white">{perfil.nome}</b> · {perfil.email}</p>
+                  )}
                   <div className="grid sm:grid-cols-2 gap-3">
+                    {pedirCpf ? (
                     <div>
                       <label className="block text-sm text-gray-300 mb-1.5">CPF do aluno</label>
                       <input required inputMode="numeric" value={cpf} onChange={(e) => setCpf(mascaraCpf(e.target.value))} className={input} placeholder="000.000.000-00" />
                     </div>
+                    ) : (
+                    <div>
+                      <span className="block text-sm text-gray-300 mb-1.5">CPF do aluno</span>
+                      <p className="text-sm text-white py-3">{perfil?.cpfMascarado} <button type="button" onClick={() => setTrocarCpf(true)} className="ml-2 text-xs text-gray-400 underline">alterar</button></p>
+                    </div>
+                    )}
                     <div>
                       <label className="block text-sm text-gray-300 mb-1.5">WhatsApp <span className="text-gray-500">(opcional)</span></label>
                       <input inputMode="tel" value={tel} onChange={(e) => setTel(e.target.value.replace(/[^\d()\s+-]/g, "").slice(0, 20))} className={input} placeholder="(62) 9...." />
                     </div>
                   </div>
-                  <label className="flex items-start gap-2 text-xs text-gray-400">
+                  {pedirCpf && <label className="flex items-start gap-2 text-xs text-gray-400">
                     <input type="checkbox" required checked={aceite} onChange={(e) => setAceite(e.target.checked)} className="mt-0.5" />
                     <span>Li e concordo com a <a href="/politica-de-privacidade.html" target="_blank" className="underline">política de privacidade</a>. O CPF é usado apenas para emitir a cobrança e o certificado.</span>
-                  </label>
+                  </label>}
                   <fieldset>
                     <legend className="block text-sm text-gray-300 mb-2">Como você quer pagar?</legend>
                     <div className="space-y-2">

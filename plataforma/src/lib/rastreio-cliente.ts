@@ -38,6 +38,7 @@ export function garantirTags() {
 const GOOGLE: Record<string, string> = {
   ViewContent: "view_item",
   CompleteRegistration: "sign_up",
+  AddToCart: "add_to_cart",
   InitiateCheckout: "begin_checkout",
   AddPaymentInfo: "add_payment_info",
   Purchase: "purchase",
@@ -45,7 +46,7 @@ const GOOGLE: Record<string, string> = {
 
 /** Envia um evento padrão para o Meta e o equivalente para o Google. */
 export function rastrear(
-  nome: "ViewContent" | "CompleteRegistration" | "InitiateCheckout" | "AddPaymentInfo" | "Purchase",
+  nome: "ViewContent" | "CompleteRegistration" | "AddToCart" | "InitiateCheckout" | "AddPaymentInfo" | "Purchase",
   dados: { valor?: number; curso?: string; slug?: string; forma?: string } = {},
   eventId?: string,
 ) {

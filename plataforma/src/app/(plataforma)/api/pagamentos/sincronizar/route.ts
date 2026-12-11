@@ -14,6 +14,8 @@ export async function POST() {
 
   const pendentes = await prisma.payment.findMany({
     where: { provider: "asaas", status: "PENDENTE", externalId: { not: null }, enrollment: { userId: session.user.id } },
+    distinct: ["externalId"], // um carrinho = uma cobrança para vários cursos
+    orderBy: { createdAt: "desc" },
     take: 5,
   });
   let atualizados = 0;

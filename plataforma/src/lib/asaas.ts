@@ -163,47 +163,62 @@ export async function registrarEvento(id: string, evento: string) {
 
 /**
  * Consulta a cobrança DIRETAMENTE no Asaas (fonte oficial) e atualiza
- * pagamento + matrícula. Nunca confia apenas no conteúdo do webhook.
+ * pagamento(s) + matrícula(s). Nunca confia apenas no conteúdo do webhook.
+ * Uma cobrança pode valer para vários cursos (compra pelo carrinho): todos os
+ * pagamentos ligados a ela são atualizados juntos.
  */
 export async function sincronizarCobranca(asaasId: string) {
   const cob = await consultarCobranca(asaasId);
-  const pagamento = await prisma.payment.findFirst({
-    where: { provider: "asaas", OR: [{ externalId: cob.id }, ...(cob.externalReference ? [{ id: cob.externalReference }] : [])] },
+  const ref = cob.externalReference && !cob.externalReference.startsWith("pedido:") ? cob.externalReference : null;
+  const pagamentos = await prisma.payment.findMany({
+    where: { provider: "asaas", OR: [{ externalId: cob.id }, ...(ref ? [{ id: ref }] : [])] },
     include: { enrollment: true },
   });
-  if (!pagamento) return { ok: false, motivo: "cobrança não pertence a este site" };
+  if (!pagamentos.length) return { ok: false, motivo: "cobrança não pertence a este site" };
 
   if (STATUS_PAGO.includes(cob.status) && !cob.deleted) {
-    if (Number(cob.value) + 0.001 < Number(pagamento.amount)) return { ok: false, motivo: "valor pago menor que o devido" };
-    await prisma.$transaction([
-      prisma.payment.update({
-        where: { id: pagamento.id },
-        data: { status: "APROVADO", paidAt: new Date(cob.confirmedDate || cob.paymentDate || Date.now()), externalId: cob.id, webhookData: { status: cob.status, billingType: cob.billingType ?? null, invoiceUrl: cob.invoiceUrl ?? null } },
-      }),
-      prisma.enrollment.update({
-        where: { id: pagamento.enrollmentId },
-        data: { status: pagamento.enrollment.status === "CONCLUIDO" ? "CONCLUIDO" : "ATIVO" },
-      }),
-    ]);
-    // Venda nova: avisa o Meta pelo servidor (Conversions API), uma única vez
-    if (pagamento.status !== "APROVADO") await enviarCompraMeta(pagamento.id);
+    const devido = pagamentos.reduce((s, p) => s + Number(p.amount), 0);
+    if (Number(cob.value) + 0.001 < devido) return { ok: false, motivo: "valor pago menor que o devido" };
+    const novos = pagamentos.filter((p) => p.status !== "APROVADO" && p.status !== "REEMBOLSADO");
+    const dados = { status: cob.status, billingType: cob.billingType ?? null, invoiceUrl: cob.invoiceUrl ?? null };
+    const pagoEm = new Date(cob.confirmedDate || cob.paymentDate || Date.now());
+    await prisma.$transaction(
+      novos.flatMap((p) => [
+        prisma.payment.update({ where: { id: p.id }, data: { status: "APROVADO", paidAt: pagoEm, externalId: cob.id, webhookData: dados } }),
+        prisma.enrollment.update({
+          where: { id: p.enrollmentId },
+          data: { status: p.enrollment.status === "CONCLUIDO" ? "CONCLUIDO" : "ATIVO" },
+        }),
+      ]),
+    );
+    // Venda nova: avisa o Meta pelo servidor (Conversions API), uma vez por curso
+    for (const p of novos) await enviarCompraMeta(p.id);
     return { ok: true, status: "APROVADO" };
   }
   if (STATUS_ESTORNO.includes(cob.status)) {
-    await prisma.$transaction([
-      prisma.payment.update({ where: { id: pagamento.id }, data: { status: "REEMBOLSADO", webhookData: { status: cob.status } } }),
-      prisma.enrollment.update({ where: { id: pagamento.enrollmentId }, data: { status: "CANCELADO" } }),
-    ]);
+    await prisma.$transaction(
+      pagamentos.flatMap((p) => [
+        prisma.payment.update({ where: { id: p.id }, data: { status: "REEMBOLSADO", webhookData: { status: cob.status } } }),
+        prisma.enrollment.update({ where: { id: p.enrollmentId }, data: { status: "CANCELADO" } }),
+      ]),
+    );
     return { ok: true, status: "REEMBOLSADO" };
   }
   if (cob.deleted) {
-    await prisma.payment.update({ where: { id: pagamento.id }, data: { status: "RECUSADO", webhookData: { status: "DELETED" } } });
+    await prisma.payment.updateMany({
+      where: { id: { in: pagamentos.filter((p) => p.status === "PENDENTE").map((p) => p.id) } },
+      data: { status: "RECUSADO", webhookData: { status: "DELETED" } },
+    });
     return { ok: true, status: "CANCELADA" };
   }
   return { ok: true, status: cob.status, invoiceUrl: cob.invoiceUrl };
 }
 
 /** Estorna (devolve) uma cobrança paga — usado na garantia de 7 dias. Pix e cartão. */
-export async function estornarCobranca(asaasId: string, descricao: string) {
-  return chamar<CobrancaAsaas>(`/payments/${encodeURIComponent(asaasId)}/refund`, { method: "POST", body: { description: descricao } });
+export async function estornarCobranca(asaasId: string, descricao: string, valor?: number) {
+  // valor: estorno parcial (um curso de uma compra com vários cursos)
+  return chamar<CobrancaAsaas>(`/payments/${encodeURIComponent(asaasId)}/refund`, {
+    method: "POST",
+    body: { description: descricao, ...(valor ? { value: valor } : {}) },
+  });
 }
