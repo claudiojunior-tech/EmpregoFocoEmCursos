@@ -1,7 +1,7 @@
 "use client";
 
-import { Suspense, useState } from "react";
-import { signIn } from "next-auth/react";
+import { Suspense, useEffect, useState } from "react";
+import { signIn, useSession } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 
@@ -19,6 +19,13 @@ function LoginForm() {
  : ""
  );
  const registered = searchParams.get("registered") === "true";
+ // Já está logado (login salvo): segue direto, sem pedir a senha de novo
+ const { status } = useSession();
+ useEffect(() => {
+ if (status !== "authenticated") return;
+ const cb = searchParams.get("callbackUrl");
+ router.replace(cb && cb.startsWith("/") && !cb.startsWith("//") ? cb : "/aluno");
+ }, [status, searchParams, router]);
  const [loading, setLoading] = useState(false);
 
  async function handleSubmit(e: React.FormEvent) {
