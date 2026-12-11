@@ -1189,5 +1189,47 @@ export const CONTEUDO_PROGRAMATICO: Record<string, ModuloCurso[]> = {
       "titulo": "Recursos intermediários e projeto",
       "horas": "10 horas"
     }
+  ],
+  "frentista": [
+    {
+      "titulo": "Introdução à profissão de frentista e rotina dos postos de combustíveis",
+      "horas": "8 horas"
+    },
+    {
+      "titulo": "Tipos de combustíveis, produtos automotivos e conhecimentos sobre veículos",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Operação de bombas abastecedoras e procedimentos de abastecimento",
+      "horas": "12 horas"
+    },
+    {
+      "titulo": "NR-20: segurança e saúde no trabalho com inflamáveis e combustíveis",
+      "horas": "12 horas"
+    },
+    {
+      "titulo": "NR-20, Anexo IV: exposição ocupacional ao benzeno",
+      "horas": "6 horas"
+    },
+    {
+      "titulo": "NR-06, NR-01, NR-09, NR-07, NR-17 e segurança ocupacional",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "NR-23, prevenção de incêndios, emergências e primeiros socorros",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Atendimento ao cliente, vendas e inteligência emocional",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Operação de caixa, cálculos de abastecimento e controles financeiros",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Proteção ambiental, serviços automotivos, tecnologia e preparação profissional",
+      "horas": "12 horas"
+    }
   ]
 };

@@ -97,7 +97,13 @@ export async function solicitarReembolso(userId: string, courseId: string, motiv
 
   if (pag.provider === "asaas" && pag.externalId && asaasConfigurado()) {
     try {
-      await estornarCobranca(pag.externalId, `Garantia de ${DIAS_GARANTIA} dias - cancelamento solicitado pelo aluno`);
+      // Compra de vários cursos numa cobrança só: devolve apenas o valor deste curso
+      const juntos = await prisma.payment.count({ where: { externalId: pag.externalId } });
+      await estornarCobranca(
+        pag.externalId,
+        `Garantia de ${DIAS_GARANTIA} dias - cancelamento solicitado pelo aluno`,
+        juntos > 1 ? Number(pag.amount) : undefined,
+      );
       status = "reembolsado";
       detalhe = "Estorno enviado ao Asaas. O valor volta pelo mesmo meio de pagamento (Pix ou cartão).";
     } catch (e) {

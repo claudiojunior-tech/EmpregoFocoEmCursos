@@ -2369,5 +2369,107 @@ export const PROVAS: Record<string, QuestaoProva[]> = {
       ],
       "correctIndex": 2
     }
+  ],
+  "frentista": [
+    {
+      "question": "Um motorista de caminhão-tanque pede ao frentista recém-contratado que ajude a conectar a mangueira de descarga. O frentista não recebeu treinamento para isso. Qual é a conduta correta?",
+      "options": [
+        "Ajudar, pois o motorista tem experiência.",
+        "Recusar com educação e chamar o encarregado.",
+        "Conectar só a mangueira, sem abrir a válvula.",
+        "Pedir que o motorista assine um termo e ajudar."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Uma picape tem a inscrição \"Diesel S10\" na tampa do tanque. Qual combustível deve ser abastecido?",
+      "options": [
+        "Gasolina comum.",
+        "Etanol hidratado.",
+        "Óleo diesel S10.",
+        "Óleo diesel S500, por ser mais barato."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "O bico desarmou com R$ 97,40 e o cliente pede para \"arredondar para R$ 100\". O que fazer?",
+      "options": [
+        "Completar devagar.",
+        "Completar e não cobrar a diferença.",
+        "Não completar e explicar o motivo de segurança.",
+        "Trocar de bico e completar."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "Segundo a NR-20, um posto de serviço com inflamáveis é enquadrado como instalação:",
+      "options": [
+        "Classe I.",
+        "Classe II.",
+        "Classe III.",
+        "Não se enquadra na NR-20."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "Qual prática é proibida pelo Anexo IV da NR-20?",
+      "options": [
+        "Usar uniforme fornecido pelo empregador.",
+        "Usar flanela ou estopa para conter respingos.",
+        "Fazer hemograma semestral.",
+        "Usar material absorvente do kit."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Sobre o EPI, de acordo com a NR-06, é correto afirmar:",
+      "options": [
+        "O trabalhador deve comprar o próprio EPI.",
+        "Qualquer luva protege contra combustíveis.",
+        "O empregador deve fornecê-lo gratuitamente, adequado ao risco e com CA.",
+        "O EPI substitui as proteções coletivas."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "Qual agente NÃO deve ser lançado em jato sobre gasolina em chamas?",
+      "options": [
+        "Pó químico.",
+        "Água.",
+        "Espuma.",
+        "Dióxido de carbono."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Um cliente recusa a oferta de aditivo. A atitude correta é:",
+      "options": [
+        "Insistir até ele aceitar.",
+        "Dizer que o carro vai estragar.",
+        "Respeitar a decisão e seguir o atendimento cordialmente.",
+        "Chamar o gerente para convencê-lo."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "O cliente pede R$ 120,00 de combustível a R$ 6,00 o litro e paga com R$ 150,00. Quantos litros e qual o troco?",
+      "options": [
+        "20 L e R$ 30,00.",
+        "25 L e R$ 30,00.",
+        "20 L e R$ 20,00.",
+        "18 L e R$ 30,00."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "O destino correto do óleo lubrificante usado é:",
+      "options": [
+        "Canaleta da pista.",
+        "Lixo comum.",
+        "Recipiente próprio e coleta por empresa autorizada para rerrefino.",
+        "Rede de esgoto, diluído em água."
+      ],
+      "correctIndex": 2
+    }
   ]
 };

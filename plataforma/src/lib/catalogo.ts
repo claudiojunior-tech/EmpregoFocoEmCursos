@@ -246,6 +246,16 @@ export const CATALOGO: CursoCatalogo[] = [
     "avaliacaoUrl": "https://forms.gle/JxhHeZuAxTnbizsG6"
   },
   {
+    "slug": "frentista",
+    "title": "Frentista",
+    "category": "Operações e Segurança",
+    "icon": "fa-gas-pump",
+    "image": "/img/cursos/frentista.jpg",
+    "hours": 100,
+    "description": "Aprenda a rotina da pista, tipos de combustíveis, operação das bombas, NR-20, segurança, atendimento, vendas e operação de caixa para atuar como Frentista em postos de combustíveis.",
+    "avaliacaoUrl": null
+  },
+  {
     "slug": "vendedor",
     "title": "Vendedor(a)",
     "category": "Atendimento e Vendas",
