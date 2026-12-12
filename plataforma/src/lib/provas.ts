@@ -2471,5 +2471,617 @@ export const PROVAS: Record<string, QuestaoProva[]> = {
       ],
       "correctIndex": 2
     }
+  ],
+  "fiscal-loja": [
+    {
+      "question": "Qual alternativa descreve corretamente a atuação do fiscal de loja?",
+      "options": [
+        "Realizar revistas pessoais em clientes sempre que houver suspeita.",
+        "Atuar na prevenção de perdas observando fatos e procedimentos, registrando e comunicando a liderança.",
+        "Portar arma e exercer as atividades privativas do vigilante.",
+        "Deter clientes até a chegada da polícia sempre que a antena disparar."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Um produto vencido retirado da gôndola e registrado é um exemplo de:",
+      "options": [
+        "Perda desconhecida.",
+        "Roubo.",
+        "Perda conhecida de natureza operacional.",
+        "Fraude comercial."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "Qual é a diferença entre DVR e NVR?",
+      "options": [
+        "O DVR grava câmeras analógicas; o NVR grava câmeras IP pela rede.",
+        "O DVR é uma câmera de teto e o NVR é uma câmera externa.",
+        "Os dois são antenas antifurto de modelos diferentes.",
+        "O NVR só funciona sem energia elétrica."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "Um prestador de serviço chega para consertar um equipamento sem ordem de serviço. O procedimento correto é:",
+      "options": [
+        "Liberar a entrada, pois a manutenção é urgente.",
+        "Impedir a entrada segurando o prestador pelo braço.",
+        "Pedir que ele entre pela porta dos clientes sem registro.",
+        "Solicitar identificação, confirmar a autorização com o responsável e registrar a entrada."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "question": "A antena antifurto dispara e a cliente apresenta o comprovante, mas se recusa a mostrar a sacola. O fiscal deve:",
+      "options": [
+        "Respeitar a recusa, não insistir nem reter a cliente, registrar e comunicar a liderança.",
+        "Bloquear a porta até que ela mostre a sacola.",
+        "Pedir em voz alta que ela abra a sacola na frente dos demais clientes.",
+        "Chamar a cliente de suspeita no relatório."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "O sistema registra 150 unidades e a contagem física encontrou 142. Com custo unitário de R$ 25,00, a divergência e o seu valor são:",
+      "options": [
+        "+8 unidades e R$ 200,00 de sobra.",
+        "−8 unidades e R$ 175,00.",
+        "−8 unidades e R$ 200,00, sem que isso comprove furto.",
+        "−8 unidades, comprovando automaticamente um furto."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "Um produto tem preço de R$ 7,99 na gôndola e R$ 8,49 no sistema do caixa. O cliente deve pagar:",
+      "options": [
+        "R$ 8,49, pois vale o preço do sistema.",
+        "R$ 7,99, o menor preço, conforme a legislação de afixação de preços.",
+        "A média entre os dois preços.",
+        "O preço que o gerente decidir no momento."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Qual atitude representa uma técnica verbal de desescalada?",
+      "options": [
+        "Falar mais alto que o cliente para impor respeito.",
+        "Dizer \"calma!\" e encerrar a conversa.",
+        "Ameaçar chamar a polícia para assustar o cliente.",
+        "Falar em tom baixo, validar o sentimento e oferecer escolhas ao cliente."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "question": "Sobre o certificado deste curso livre e a Lei nº 14.967/2024 (Estatuto da Segurança Privada), é correto afirmar que:",
+      "options": [
+        "O certificado não habilita para atividades de segurança privada, como a de vigilante, que exigem formação em escola autorizada pela Polícia Federal.",
+        "O certificado substitui o curso de formação de vigilante.",
+        "O fiscal de loja pode portar arma após concluir o curso.",
+        "A lei permite que o fiscal realize revistas pessoais."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "Uma loja teve perdas de R$ 4.000,00 e faturamento de R$ 200.000,00 no mês. O percentual de perdas é:",
+      "options": [
+        "0,5%.",
+        "20%.",
+        "4%.",
+        "2%."
+      ],
+      "correctIndex": 3
+    }
+  ],
+  "assistente-ia": [
+    {
+      "question": "Uma empresa quer explicar aos colaboradores a relação entre os conceitos de IA. Qual afirmação está correta?",
+      "options": [
+        "A IA generativa é a área mais ampla e inclui toda a inteligência artificial.",
+        "Machine Learning é uma parte da inteligência artificial, e o Deep Learning é uma parte do Machine Learning.",
+        "Deep Learning e Machine Learning são técnicas sem relação com a inteligência artificial.",
+        "Sistemas baseados em regras são um tipo de Deep Learning."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Um assistente gerou um relatório citando uma pesquisa com nome, ano e percentuais, mas a pesquisa não foi encontrada em nenhuma fonte. Esse fenômeno é chamado de:",
+      "options": [
+        "Janela de contexto.",
+        "Tokenização.",
+        "Multimodalidade.",
+        "Alucinação."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "question": "Qual prompt segue melhor as boas práticas de engenharia de prompts para um relatório?",
+      "options": [
+        "\"Atue como assistente administrativo. Com os dados fictícios fornecidos, elabore um relatório mensal de atendimento em tabelas, com conclusão objetiva, sem inventar informações ausentes.\"",
+        "\"Faça um relatório.\"",
+        "\"Escreva um relatório muito bom e completo sobre tudo.\"",
+        "\"Relatório de atendimento, rápido.\""
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "Em Python, o comando idade = input(\"Idade: \") recebe o valor 30. O que é necessário para somar 5 a esse valor?",
+      "options": [
+        "Nada, pois input() sempre devolve um número.",
+        "Usar print() antes da soma.",
+        "Converter o valor com int(), pois input() devolve texto.",
+        "Colocar a soma entre aspas."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "Ao treinar um modelo de Machine Learning, por que se separa uma parte dos dados para teste?",
+      "options": [
+        "Para medir o desempenho do modelo em dados que ele não viu durante o treinamento.",
+        "Para aumentar a quantidade de dados de treino.",
+        "Para eliminar a necessidade de rotular os dados.",
+        "Para garantir que o modelo tenha 100% de acurácia."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "Uma automação recebeu da API o código de resposta 429. Qual é a interpretação e a ação adequadas?",
+      "options": [
+        "Recurso não encontrado; trocar o endpoint.",
+        "Limite de requisições excedido; aguardar e tentar novamente de forma controlada.",
+        "Requisição criada com sucesso; nenhuma ação.",
+        "Erro de sintaxe no Python; reinstalar a biblioteca."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Uma escola quer que seu assistente virtual responda com base no regulamento atualizado e cite a fonte. Qual técnica é a mais indicada?",
+      "options": [
+        "Aumentar a temperatura do modelo.",
+        "Usar apenas um chatbot de menu fixo.",
+        "Fazer o fine-tuning a cada nova pergunta.",
+        "RAG (Retrieval-Augmented Generation), que busca trechos dos documentos antes de gerar a resposta."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "question": "Em um fluxo automatizado que usa IA para preparar respostas a clientes, qual etapa reduz o risco de enviar uma resposta incorreta?",
+      "options": [
+        "Enviar automaticamente todas as respostas geradas.",
+        "Remover o tratamento de erros para o fluxo ficar mais rápido.",
+        "Incluir validação da resposta e aprovação humana antes do envio.",
+        "Usar mensagens em massa para todos os contatos."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "Um colega deseja colar a planilha com dados reais de clientes em uma ferramenta de IA gratuita não autorizada pela empresa. Qual a conduta correta?",
+      "options": [
+        "Orientar a não usar dados reais em ferramentas não autorizadas, seguindo a política da empresa e a LGPD.",
+        "Permitir, desde que a ferramenta seja famosa.",
+        "Permitir, se a planilha for enviada à noite.",
+        "Apagar a planilha original para evitar vazamentos."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "Um projeto de IA atendeu 600 solicitações no mês, com custo total de R$ 120,00 no período. Qual é o custo médio por atendimento, considerando apenas esse custo?",
+      "options": [
+        "R$ 2,00",
+        "R$ 0,20",
+        "R$ 0,02",
+        "R$ 5,00"
+      ],
+      "correctIndex": 1
+    }
+  ],
+  "oratoria": [
+    {
+      "question": "No processo de comunicação, o que é o feedback?",
+      "options": [
+        "O canal utilizado para transmitir a mensagem, como a voz ou o vídeo.",
+        "A resposta do receptor, que permite ao emissor verificar se a mensagem foi compreendida.",
+        "Qualquer ruído que atrapalha a transmissão da mensagem.",
+        "O conteúdo principal que o emissor deseja transmitir."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Durante uma apresentação, Joana esquece o próximo tópico e sente o coração acelerar. Segundo o protocolo estudado, qual é a conduta mais adequada?",
+      "options": [
+        "Pedir desculpas várias vezes ao público e encerrar a apresentação.",
+        "Acelerar a fala para que ninguém perceba o esquecimento.",
+        "Explicar ao público, em detalhes, todos os sintomas que está sentindo.",
+        "Fazer uma breve pausa, respirar, consultar as palavras-chave e retomar o raciocínio."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "question": "Qual é a orientação correta para treinar trava-línguas?",
+      "options": [
+        "Priorizar a clareza: começar devagar e aumentar a velocidade apenas quando a articulação estiver adequada.",
+        "Falar o mais rápido possível desde a primeira repetição.",
+        "Treinar somente em silêncio, lendo mentalmente.",
+        "Forçar a voz em volume alto para fortalecer as pregas vocais."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "Sobre a interpretação da linguagem corporal, assinale a afirmativa correta.",
+      "options": [
+        "Braços cruzados sempre indicam que a pessoa está mentindo.",
+        "Desviar o olhar é prova de insegurança e desonestidade.",
+        "Nenhum gesto isolado permite determinar com segurança se alguém está mentindo ou inseguro.",
+        "A linguagem corporal é um método infalível para ler pensamentos."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "Em uma entrevista, pedem: \"Conte uma situação em que você resolveu um problema.\" Qual método é o mais indicado e o que significa?",
+      "options": [
+        "PREP: Ponto, Razão, Exemplo e Ponto.",
+        "STAR: Situação, Tarefa, Ação e Resultado.",
+        "5W2H: sete perguntas para planejar uma ação.",
+        "Técnica dos três pontos: três ideias principais."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Um colega pede, pela terceira vez no mês, que você cubra o turno dele, mas você tem um compromisso. Qual resposta é assertiva?",
+      "options": [
+        "\"Desta vez não vou conseguir, já tenho um compromisso. Posso ajudar a procurar outra pessoa.\"",
+        "\"Tá bom, de novo...\" (aceitando, mas irritado).",
+        "\"Você é folgado e só pensa em você!\"",
+        "\"Nossa, que surpresa você me pedir isso...\" (em tom irônico)."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "Ao final de uma apresentação com sessão de perguntas, qual é a prática recomendada?",
+      "options": [
+        "Encerrar com \"bom, acho que é isso\".",
+        "Terminar imediatamente após a última pergunta, mesmo que tenha sido fraca.",
+        "Pedir desculpas pelos erros cometidos durante a fala.",
+        "Após as perguntas, fazer um encerramento curto com resumo e chamada para ação."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "question": "Um candidato ficou dois anos fora do mercado cuidando de um familiar. Como deve comunicar isso na entrevista?",
+      "options": [
+        "Omitir o período e inventar um emprego para não perder a vaga.",
+        "Fazer uma explicação longa, com muitos detalhes pessoais e pedidos de desculpa.",
+        "Explicar com honestidade e brevidade, mostrando o que desenvolveu e sua disponibilidade atual.",
+        "Dizer que não quer falar sobre o assunto e mudar de tema."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "Qual é um cuidado correto ao usar assistentes de inteligência artificial para treinar oratória?",
+      "options": [
+        "Não compartilhar dados confidenciais, informações de clientes ou gravações de terceiros sem autorização.",
+        "Usar a IA para diagnosticar transtornos de ansiedade.",
+        "Decorar palavra por palavra as respostas geradas pela IA.",
+        "Aceitar todas as avaliações da IA como definitivas, sem análise crítica."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "Durante a apresentação de resultados à diretoria, você recebe uma pergunta cuja resposta não sabe. Qual é a conduta mais profissional?",
+      "options": [
+        "Inventar um número aproximado para não demonstrar insegurança.",
+        "Dizer: \"Não disponho dessa informação neste momento, mas posso verificá-la e retornar.\"",
+        "Ignorar a pergunta e seguir para o próximo slide.",
+        "Responder que a pergunta não é relevante para a reunião."
+      ],
+      "correctIndex": 1
+    }
+  ],
+  "lideranca-equipe": [
+    {
+      "question": "Daniela foi promovida a encarregada e passou a fazer sozinha as tarefas atrasadas para evitar cobrar ex-colegas. Qual atitude está mais alinhada à liderança eficiente?",
+      "options": [
+        "Continuar fazendo as tarefas para preservar as amizades.",
+        "Advertir publicamente os ex-colegas para mostrar autoridade.",
+        "Conversar individualmente com fatos, aplicar as mesmas regras a todos e acompanhar os combinados.",
+        "Pedir ao gerente que transfira os ex-colegas de setor."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "Sobre o uso do DISC e do modelo dos quatro animais nas empresas, é correto afirmar:",
+      "options": [
+        "São diagnósticos psicológicos e devem definir contratações.",
+        "São ferramentas de reflexão sobre tendências comportamentais e não devem ser critério exclusivo de contratação, promoção ou desligamento.",
+        "Classificam as pessoas de forma definitiva.",
+        "Substituem a entrevista por competências."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Um líder percebe que uma colaboradora tem chorado e feito muitas horas extras. Qual a conduta adequada?",
+      "options": [
+        "Dizer que ela provavelmente está com depressão.",
+        "Ignorar, pois saúde é assunto pessoal.",
+        "Conversar em particular, ajustar a distribuição do trabalho e encaminhar ao RH/apoio especializado, sem diagnosticar.",
+        "Comentar a situação com a equipe para que todos ajudem."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "A técnica SBI orienta o feedback a partir de:",
+      "options": [
+        "Situação, Comportamento observável e Impacto.",
+        "Salário, Benefícios e Incentivos.",
+        "Sentimento, Bronca e Intimidação.",
+        "Sinceridade, Brevidade e Ironia."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "Em uma pesquisa eNPS com 50 respostas, houve 22 promotores, 18 neutros e 10 detratores. O eNPS é:",
+      "options": [
+        "+12.",
+        "+24.",
+        "+44.",
+        "−24."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Qual prática está correta em um processo seletivo?",
+      "options": [
+        "Perguntar à candidata se pretende engravidar.",
+        "Exigir \"boa aparência\" e idade máxima no anúncio.",
+        "Usar entrevista estruturada com perguntas por competências e critérios definidos previamente.",
+        "Escolher o candidato com quem o entrevistador mais se identificou."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "Uma avaliação de desempenho justa deve considerar:",
+      "options": [
+        "Apenas a impressão do último mês.",
+        "Evidências, condições de trabalho, recursos disponíveis e critérios previamente comunicados.",
+        "A simpatia do colaborador.",
+        "A mesma nota para todos, para evitar conflitos."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Em um mês houve 4 admissões, 2 desligamentos e média de 50 colaboradores. Pela metodologia que usa a média de admissões e desligamentos, o turnover é:",
+      "options": [
+        "4%.",
+        "6%.",
+        "8%.",
+        "12%."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Desde 26 de maio de 2026, a NR-01 exige expressamente que o gerenciamento de riscos ocupacionais inclua os fatores de riscos psicossociais. Esse gerenciamento deve focar principalmente:",
+      "options": [
+        "Nas condições e na organização do trabalho, como metas, jornada, autonomia e relações.",
+        "No diagnóstico psicológico individual feito pelo líder.",
+        "Apenas em palestras motivacionais.",
+        "Na identificação dos colaboradores \"mais fracos\"."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "Sobre o uso de inteligência artificial na gestão de pessoas, é correto:",
+      "options": [
+        "Inserir atestados e avaliações nominais para a IA decidir desligamentos.",
+        "Usar dados fictícios ou anonimizados, revisar o resultado e manter as decisões sobre pessoas com o julgamento humano.",
+        "Aceitar as respostas sem revisão, pois a IA não erra.",
+        "Usar a IA para ranquear e excluir candidatos automaticamente."
+      ],
+      "correctIndex": 1
+    }
+  ],
+  "assistente-compras": [
+    {
+      "question": "Um assistente de compras recebe de um colega o pedido para aprovar uma compra de R$ 15.000,00, embora sua alçada não permita. Qual a atitude correta?",
+      "options": [
+        "Aprovar, pois o colega é de confiança.",
+        "Recusar e orientar que a aprovação seja feita por quem tem a alçada definida na política.",
+        "Dividir a compra em dois pedidos menores para caber na sua alçada.",
+        "Emitir o pedido e pedir a aprovação depois."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Uma solicitação chega com o texto \"comprar luvas\", sem tipo, tamanho, unidade e quantidade. O que fazer antes de cotar?",
+      "options": [
+        "Cotar o modelo mais barato do mercado.",
+        "Comprar a mesma quantidade da última compra.",
+        "Cotar vários modelos e deixar o fornecedor decidir.",
+        "Devolver ao solicitante pedindo as informações que faltam para completar a solicitação."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "question": "Na matriz com pesos Qualidade 30%, Preço 25%, Prazo 25%, Atendimento 10% e Documentação 10%, um fornecedor tem notas 9, 7, 8, 9 e 10. Qual a nota ponderada?",
+      "options": [
+        "8,35",
+        "8,60",
+        "7,90",
+        "8,00"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "Fornecedor A: 100 unidades a R$ 25,00 + frete de R$ 200,00. Fornecedor B: 100 unidades a R$ 26,00 com frete grátis. Considerando apenas o custo total, qual a conclusão?",
+      "options": [
+        "A é melhor, pois tem menor preço unitário.",
+        "Os dois têm o mesmo custo total.",
+        "B é melhor, com custo total de R$ 2.600,00 contra R$ 2.700,00 de A.",
+        "Não é possível comparar sem saber a marca."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "O que significa BATNA em uma negociação de compras?",
+      "options": [
+        "O preço máximo que o fornecedor aceita receber.",
+        "A melhor alternativa disponível caso não se chegue a um acordo.",
+        "O desconto mínimo exigido pela política.",
+        "A faixa em que comprador e vendedor podem fechar negócio."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Um pedido de 1.000 caixas teve entregas de 400 e 350 caixas. Qual o saldo pendente (backorder)?",
+      "options": [
+        "250 caixas.",
+        "350 caixas.",
+        "600 caixas.",
+        "750 caixas."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "Consumo médio diário de 20 unidades, prazo de reposição de 5 dias e estoque de segurança de 30 unidades. Qual o ponto de pedido?",
+      "options": [
+        "100 unidades.",
+        "150 unidades.",
+        "30 unidades.",
+        "130 unidades."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "question": "O que é o three-way match?",
+      "options": [
+        "A cotação com três fornecedores.",
+        "O pagamento em três parcelas.",
+        "A conferência entre pedido de compra, nota fiscal e mercadoria recebida antes de liberar o pagamento.",
+        "A aprovação da compra por três gestores."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "De 100 pedidos avaliados, 85 foram entregues no prazo e completos. Qual indicador e resultado correspondem a essa informação?",
+      "options": [
+        "OTIF de 85%.",
+        "Saving de 85%.",
+        "Giro de estoque de 85 vezes.",
+        "Índice de compras emergenciais de 15%."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "Um fornecedor oferece um \"agrado\" pessoal ao assistente caso seja escolhido na cotação. Qual a conduta correta?",
+      "options": [
+        "Aceitar, desde que o fornecedor tenha o menor preço.",
+        "Recusar a vantagem e comunicar pelos canais da empresa, mantendo a escolha por critérios objetivos.",
+        "Aceitar e não contar a ninguém.",
+        "Escolher o fornecedor, mas recusar o presente depois."
+      ],
+      "correctIndex": 1
+    }
+  ],
+  "gerente": [
+    {
+      "question": "Um gerente de supermercado monta a escala de caixas e repositores por horário de pico. Qual função administrativa ele está exercendo principalmente?",
+      "options": [
+        "Controle",
+        "Organização",
+        "Direção",
+        "Planejamento estratégico"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Segundo a liderança situacional, qual estilo é mais indicado para um colaborador recém-contratado, entusiasmado, mas que ainda comete erros de procedimento?",
+      "options": [
+        "Delegar",
+        "Apoiar",
+        "Direcionar (muita orientação)",
+        "Liberal (não interferir)"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "Efetivo médio de 50 pessoas, 7 admissões e 3 desligamentos no mês. Pela metodologia [(admissões + desligamentos) ÷ 2] ÷ efetivo médio, o turnover é:",
+      "options": [
+        "6%",
+        "10%",
+        "14%",
+        "20%"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Qual fala representa uma comunicação assertiva diante de atrasos de um colaborador?",
+      "options": [
+        "\"Tudo bem, não tem problema.\"",
+        "\"Você é irresponsável, da próxima vez está na rua!\"",
+        "\"Você chegou 30 minutos atrasado hoje e na segunda. Preciso que esteja no horário. O que está acontecendo?\"",
+        "Ignorar o fato para evitar conflito."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "Na Matriz GUT, um problema com Gravidade 5, Urgência 4 e Tendência 3 tem prioridade igual a:",
+      "options": [
+        "12",
+        "20",
+        "60",
+        "35"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "Uma loja faturou R$ 100.000,00 em 500 vendas. O ticket médio é:",
+      "options": [
+        "R$ 50,00",
+        "R$ 200,00",
+        "R$ 500,00",
+        "R$ 2.000,00"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Custos e despesas fixas de R$ 30.000,00 e margem de contribuição de 40%. O ponto de equilíbrio é:",
+      "options": [
+        "R$ 12.000,00",
+        "R$ 42.000,00",
+        "R$ 75.000,00",
+        "R$ 120.000,00"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "Consumo médio de 40 unidades por dia, prazo de entrega de 5 dias e estoque de segurança de 120 unidades. O ponto de reposição é:",
+      "options": [
+        "200 unidades",
+        "160 unidades",
+        "320 unidades",
+        "600 unidades"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "Sobre o cargo de gerente e o controle de jornada, é correto afirmar:",
+      "options": [
+        "Todo gerente está automaticamente dispensado de controle de ponto e horas extras.",
+        "A exclusão do controle de jornada exige poderes reais de gestão e padrão salarial com gratificação de, no mínimo, 40%, conforme o art. 62, II, da CLT.",
+        "Basta constar o título \"gerente\" na carteira de trabalho.",
+        "Gerentes nunca podem receber horas extras."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Qual atitude representa uso responsável de inteligência artificial na gestão?",
+      "options": [
+        "Colar a planilha com nomes, CPF e salários dos colaboradores em uma ferramenta gratuita.",
+        "Deixar a IA decidir quem será desligado.",
+        "Usar dados fictícios ou anonimizados e revisar o conteúdo gerado antes de utilizá-lo.",
+        "Enviar o texto da IA à diretoria sem conferir os números."
+      ],
+      "correctIndex": 2
+    }
   ]
 };

@@ -1231,5 +1231,257 @@ export const CONTEUDO_PROGRAMATICO: Record<string, ModuloCurso[]> = {
       "titulo": "Proteção ambiental, serviços automotivos, tecnologia e preparação profissional",
       "horas": "12 horas"
     }
+  ],
+  "fiscal-loja": [
+    {
+      "titulo": "Fundamentos da profissão de fiscal de loja",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Prevenção de perdas e proteção do patrimônio",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Monitoramento eletrônico, CFTV e equipamentos de segurança",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Fiscalização do ambiente comercial e controle de acesso",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Identificação de irregularidades, comunicação de ocorrências e limites de abordagem",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Controle de estoque, inventário, recebimento e movimentação de mercadorias",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Fiscalização de caixas, operações comerciais e prevenção de fraudes",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Atendimento ao cliente, inteligência emocional e gestão de conflitos",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Legislação, ética, segurança do trabalho e procedimentos de emergência",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Relatórios, indicadores, Excel, tecnologia e preparação profissional",
+      "horas": "10 horas"
+    }
+  ],
+  "assistente-ia": [
+    {
+      "titulo": "Fundamentos da inteligência artificial e mercado de trabalho",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Inteligência artificial generativa e ferramentas do mercado",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Engenharia de prompts e comandos profissionais",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Lógica de programação e Python aplicado à IA",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Ciência de dados, preparação de dados e Machine Learning",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "APIs, integração de sistemas e desenvolvimento de soluções",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Chatbots, assistentes virtuais e agentes de inteligência artificial",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Automação de processos, No-Code e Low-Code",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Testes, qualidade, segurança, ética e LGPD",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Desenvolvimento de projetos e preparação profissional",
+      "horas": "10 horas"
+    }
+  ],
+  "oratoria": [
+    {
+      "titulo": "Fundamentos da oratória e comunicação humana",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Controle do nervosismo, timidez, medo e ansiedade",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Técnicas de voz, dicção, respiração e expressão verbal",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Linguagem corporal, postura e presença profissional",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Organização do pensamento, improvisação e discursos",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Comunicação assertiva, inteligência emocional e persuasão",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Storytelling, apresentações, palestras e treinamentos",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Oratória aplicada a entrevistas e ambientes empresariais",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Oratória digital e inteligência artificial",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Técnicas avançadas, desenvolvimento profissional e projeto final",
+      "horas": "10 horas"
+    }
+  ],
+  "lideranca-equipe": [
+    {
+      "titulo": "Fundamentos da liderança e gestão de pessoas",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Estilos de liderança e perfis comportamentais",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Inteligência emocional e psicologia comportamental",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Comunicação, feedback e gestão de conflitos",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Motivação, engajamento, cultura e clima organizacional",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Recrutamento, seleção e desenvolvimento de talentos",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Treinamento, avaliação de desempenho e PDI",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Equipes de alto desempenho, metas e produtividade",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Legislação trabalhista, ética e responsabilidade",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Gestão estratégica, People Analytics, Excel e IA",
+      "horas": "10 horas"
+    }
+  ],
+  "assistente-compras": [
+    {
+      "titulo": "Fundamentos do departamento de compras e suprimentos",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Solicitação de compras e planejamento de aquisições",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Cadastro, homologação e avaliação de fornecedores",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Cotação de preços e análise de propostas",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Negociação comercial e relacionamento com fornecedores",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Pedidos de compras, contratos e acompanhamento de entregas",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Controle de estoque, logística e planejamento de materiais",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Documentação fiscal, custos e controle financeiro",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Excel, sistemas ERP e indicadores de desempenho",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Compras estratégicas, inteligência artificial, compliance e carreira",
+      "horas": "10 horas"
+    }
+  ],
+  "gerente": [
+    {
+      "titulo": "Fundamentos da administração e gestão empresarial",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Liderança, gestão de equipes e inteligência emocional",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Gestão de pessoas, recrutamento, treinamento e desempenho",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Comunicação assertiva, negociação e gestão de conflitos",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Planejamento estratégico, metas e ferramentas de gestão",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Gestão comercial, vendas, marketing e atendimento ao cliente",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Gestão financeira, custos, orçamentos e resultados",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Gestão operacional, estoques, compras e qualidade",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Legislação trabalhista, ética, compliance e responsabilidade gerencial",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Excel gerencial, inteligência artificial, indicadores e desenvolvimento profissional",
+      "horas": "10 horas"
+    }
   ]
 };
