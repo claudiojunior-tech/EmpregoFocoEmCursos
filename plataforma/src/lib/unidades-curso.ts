@@ -2484,6 +2484,618 @@ export const UNIDADES: Record<string, { paginas: number; unidades: UnidadeEstudo
     "tipo": "encerramento"
    }
   ]
+ },
+ "fiscal-loja": {
+  "paginas": 161,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 13,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Fundamentos da profissão de fiscal de loja",
+    "de": 14,
+    "ate": 24,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Prevenção de perdas e proteção do patrimônio",
+    "de": 25,
+    "ate": 34,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 03 – Monitoramento eletrônico, CFTV e equipamentos de segurança",
+    "de": 35,
+    "ate": 42,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 04 – Fiscalização do ambiente comercial e controle de acesso",
+    "de": 43,
+    "ate": 49,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Identificação de irregularidades, comunicação de ocorrências e limites de abordagem",
+    "de": 50,
+    "ate": 64,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 06 – Controle de estoque, inventário, recebimento e movimentação de mercadorias",
+    "de": 65,
+    "ate": 75,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 07 – Fiscalização de caixas, operações comerciais e prevenção de fraudes",
+    "de": 76,
+    "ate": 82,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Atendimento ao cliente, inteligência emocional e gestão de conflitos",
+    "de": 83,
+    "ate": 91,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 09 – Legislação, ética, segurança do trabalho e procedimentos de emergência",
+    "de": 92,
+    "ate": 101,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Relatórios, indicadores, Excel, tecnologia e preparação profissional",
+    "de": 102,
+    "ate": 110,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Projeto prático final e guias profissionais",
+    "de": 111,
+    "ate": 135,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Materiais complementares, glossário e inglês profissional",
+    "de": 136,
+    "ate": 152,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Preparação para o mercado, considerações finais e referências",
+    "de": 153,
+    "ate": 161,
+    "tipo": "encerramento"
+   }
+  ]
+ },
+ "assistente-ia": {
+  "paginas": 218,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 13,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Fundamentos da inteligência artificial e mercado de trabalho",
+    "de": 14,
+    "ate": 24,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Inteligência artificial generativa e ferramentas do mercado",
+    "de": 25,
+    "ate": 35,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 03 – Engenharia de prompts e comandos profissionais",
+    "de": 36,
+    "ate": 45,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 04 – Lógica de programação e Python aplicado à IA",
+    "de": 46,
+    "ate": 58,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Ciência de dados, preparação de dados e Machine Learning",
+    "de": 59,
+    "ate": 70,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 06 – APIs, integração de sistemas e desenvolvimento de soluções",
+    "de": 71,
+    "ate": 82,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 07 – Chatbots, assistentes virtuais e agentes de inteligência artificial",
+    "de": 83,
+    "ate": 93,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Automação de processos, No-Code e Low-Code",
+    "de": 94,
+    "ate": 101,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 09 – Testes, qualidade, segurança, ética e LGPD",
+    "de": 102,
+    "ate": 111,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Desenvolvimento de projetos e preparação profissional",
+    "de": 112,
+    "ate": 119,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Projeto prático final e materiais complementares",
+    "de": 120,
+    "ate": 132,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Guias de ferramentas, prompts e Python",
+    "de": 133,
+    "ate": 170,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Guias de testes, indicadores e aplicações por segmento",
+    "de": 171,
+    "ate": 196,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Glossário, inglês técnico, preparação para o mercado e considerações finais",
+    "de": 197,
+    "ate": 218,
+    "tipo": "encerramento"
+   }
+  ]
+ },
+ "oratoria": {
+  "paginas": 216,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 8,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Fundamentos da oratória e comunicação humana",
+    "de": 9,
+    "ate": 18,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Controle do nervosismo, timidez, medo e ansiedade",
+    "de": 19,
+    "ate": 29,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 03 – Técnicas de voz, dicção, respiração e expressão verbal",
+    "de": 30,
+    "ate": 41,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 04 – Linguagem corporal, postura e presença profissional",
+    "de": 42,
+    "ate": 49,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Organização do pensamento, improvisação e discursos",
+    "de": 50,
+    "ate": 60,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 06 – Comunicação assertiva, inteligência emocional e persuasão",
+    "de": 61,
+    "ate": 75,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 07 – Storytelling, apresentações, palestras e treinamentos",
+    "de": 76,
+    "ate": 85,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Oratória aplicada a entrevistas e ambientes empresariais",
+    "de": 86,
+    "ate": 96,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 09 – Oratória digital e inteligência artificial",
+    "de": 97,
+    "ate": 103,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Técnicas avançadas, desenvolvimento profissional e projeto final",
+    "de": 104,
+    "ate": 109,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Programa de treinamento de 30 dias e guia de 100 exercícios",
+    "de": 110,
+    "ate": 139,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Guias de dicção, improvisação, vocabulário e situações difíceis",
+    "de": 140,
+    "ate": 157,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Guias de entrevistas, storytelling e inteligência artificial",
+    "de": 158,
+    "ate": 180,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Aplicações profissionais e materiais complementares",
+    "de": 181,
+    "ate": 204,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Projeto prático final, glossário, considerações finais e referências",
+    "de": 205,
+    "ate": 216,
+    "tipo": "encerramento"
+   }
+  ]
+ },
+ "lideranca-equipe": {
+  "paginas": 134,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 11,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Fundamentos da liderança e gestão de pessoas",
+    "de": 12,
+    "ate": 22,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Estilos de liderança e perfis comportamentais",
+    "de": 23,
+    "ate": 31,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 03 – Inteligência emocional e psicologia comportamental",
+    "de": 32,
+    "ate": 39,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 04 – Comunicação, feedback e gestão de conflitos",
+    "de": 40,
+    "ate": 51,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Motivação, engajamento, cultura e clima organizacional",
+    "de": 52,
+    "ate": 60,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 06 – Recrutamento, seleção e desenvolvimento de talentos",
+    "de": 61,
+    "ate": 68,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 07 – Treinamento, avaliação de desempenho e PDI",
+    "de": 69,
+    "ate": 77,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Equipes de alto desempenho, metas e produtividade",
+    "de": 78,
+    "ate": 87,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 09 – Legislação trabalhista, ética e responsabilidade",
+    "de": 88,
+    "ate": 95,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Gestão estratégica, People Analytics, Excel e IA",
+    "de": 96,
+    "ate": 103,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Projeto prático final e guias de feedback, indicadores e IA",
+    "de": 104,
+    "ate": 114,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Materiais complementares, glossário e inglês corporativo",
+    "de": 115,
+    "ate": 124,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Preparação para o mercado, plano de 90 dias e considerações finais",
+    "de": 125,
+    "ate": 134,
+    "tipo": "encerramento"
+   }
+  ]
+ },
+ "assistente-compras": {
+  "paginas": 164,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 9,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Fundamentos do departamento de compras e suprimentos",
+    "de": 10,
+    "ate": 20,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Solicitação de compras e planejamento de aquisições",
+    "de": 21,
+    "ate": 28,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 03 – Cadastro, homologação e avaliação de fornecedores",
+    "de": 29,
+    "ate": 36,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 04 – Cotação de preços e análise de propostas",
+    "de": 37,
+    "ate": 45,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Negociação comercial e relacionamento com fornecedores",
+    "de": 46,
+    "ate": 57,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 06 – Pedidos de compras, contratos e acompanhamento de entregas",
+    "de": 58,
+    "ate": 65,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 07 – Controle de estoque, logística e planejamento de materiais",
+    "de": 66,
+    "ate": 75,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Documentação fiscal, custos e controle financeiro",
+    "de": 76,
+    "ate": 85,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 09 – Excel, sistemas ERP e indicadores de desempenho",
+    "de": 86,
+    "ate": 97,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Compras estratégicas, inteligência artificial, compliance e carreira",
+    "de": 98,
+    "ate": 105,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Projeto prático final e materiais complementares",
+    "de": 106,
+    "ate": 113,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Guias de e-mails, indicadores, ferramentas de gestão e IA",
+    "de": 114,
+    "ate": 149,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Glossário, inglês profissional, preparação para o mercado e considerações finais",
+    "de": 150,
+    "ate": 164,
+    "tipo": "encerramento"
+   }
+  ]
+ },
+ "gerente": {
+  "paginas": 173,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 15,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Fundamentos da administração e gestão empresarial",
+    "de": 16,
+    "ate": 26,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Liderança, gestão de equipes e inteligência emocional",
+    "de": 27,
+    "ate": 38,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 03 – Gestão de pessoas, recrutamento, treinamento e desempenho",
+    "de": 39,
+    "ate": 49,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 04 – Comunicação assertiva, negociação e gestão de conflitos",
+    "de": 50,
+    "ate": 61,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Planejamento estratégico, metas e ferramentas de gestão",
+    "de": 62,
+    "ate": 75,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 06 – Gestão comercial, vendas, marketing e atendimento ao cliente",
+    "de": 76,
+    "ate": 85,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 07 – Gestão financeira, custos, orçamentos e resultados",
+    "de": 86,
+    "ate": 99,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Gestão operacional, estoques, compras e qualidade",
+    "de": 100,
+    "ate": 109,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 09 – Legislação trabalhista, ética, compliance e responsabilidade gerencial",
+    "de": 110,
+    "ate": 120,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Excel gerencial, inteligência artificial, indicadores e desenvolvimento profissional",
+    "de": 121,
+    "ate": 129,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Projeto prático final e materiais complementares",
+    "de": 130,
+    "ate": 139,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Guias de indicadores gerenciais e inteligência artificial",
+    "de": 140,
+    "ate": 152,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Glossário, inglês corporativo, preparação para o mercado e considerações finais",
+    "de": 153,
+    "ate": 173,
+    "tipo": "encerramento"
+   }
+  ]
  }
 };
 

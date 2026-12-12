@@ -264,5 +264,65 @@ export const CATALOGO: CursoCatalogo[] = [
     "hours": 100,
     "description": "Aprenda técnicas de vendas, atendimento consultivo, negociação, fechamento e pós-venda para atuar como Vendedor(a) no comércio e em empresas.",
     "avaliacaoUrl": "https://forms.gle/3h81LGUKrLChK2jq5"
+  },
+  {
+    "slug": "fiscal-loja",
+    "title": "Fiscal de Loja",
+    "category": "Operações e Segurança",
+    "icon": "fa-user-shield",
+    "image": "/img/cursos/fiscal-loja.jpg",
+    "hours": 100,
+    "description": "Aprenda prevenção de perdas, monitoramento por CFTV, controle de acesso, inventário, fiscalização de caixas, gestão de conflitos e os limites legais da abordagem para atuar como Fiscal de Loja no varejo.",
+    "avaliacaoUrl": null
+  },
+  {
+    "slug": "assistente-ia",
+    "title": "Assistente de Desenvolvimento de Inteligência Artificial",
+    "category": "Informática",
+    "icon": "fa-robot",
+    "image": "/img/cursos/assistente-ia.jpg",
+    "hours": 100,
+    "description": "Aprenda IA generativa, engenharia de prompts, Python, ciência de dados, APIs, chatbots, automação, segurança e LGPD para atuar como Assistente de Desenvolvimento de Inteligência Artificial.",
+    "avaliacaoUrl": null
+  },
+  {
+    "slug": "oratoria",
+    "title": "Oratória: Estratégias para Falar em Público",
+    "category": "Liderança e Carreira",
+    "icon": "fa-microphone",
+    "image": "/img/cursos/oratoria.jpg",
+    "hours": 100,
+    "description": "Vença o nervosismo e aprenda técnicas de voz, dicção, linguagem corporal, improvisação, storytelling e comunicação assertiva para falar com segurança em entrevistas, reuniões, apresentações e vídeos.",
+    "avaliacaoUrl": null
+  },
+  {
+    "slug": "lideranca-equipe",
+    "title": "Liderança de Equipe e Gestão de Pessoas",
+    "category": "Liderança e Carreira",
+    "icon": "fa-people-group",
+    "image": "/img/cursos/lideranca-equipe.jpg",
+    "hours": 100,
+    "description": "Aprenda a liderar pessoas com estilos de liderança, inteligência emocional, feedback, gestão de conflitos, motivação, avaliação de desempenho e indicadores para coordenar equipes com resultados.",
+    "avaliacaoUrl": null
+  },
+  {
+    "slug": "assistente-compras",
+    "title": "Assistente de Compras",
+    "category": "Administração",
+    "icon": "fa-cart-flatbed",
+    "image": "/img/cursos/assistente-compras.jpg",
+    "hours": 100,
+    "description": "Aprenda a rotina do setor de compras: solicitações, cadastro e avaliação de fornecedores, cotação, negociação, pedidos, controle de estoque, documentação fiscal, custos e indicadores para atuar como Assistente de Compras.",
+    "avaliacaoUrl": null
+  },
+  {
+    "slug": "gerente",
+    "title": "Gerente",
+    "category": "Liderança e Carreira",
+    "icon": "fa-user-tie",
+    "image": "/img/cursos/gerente.jpg",
+    "hours": 100,
+    "description": "Aprenda administração, liderança de equipes, gestão de pessoas, planejamento, vendas, finanças, operações, legislação trabalhista e indicadores para assumir a gerência de lojas, setores e pequenas empresas.",
+    "avaliacaoUrl": null
   }
 ];
