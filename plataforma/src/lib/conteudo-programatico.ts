@@ -1483,5 +1483,47 @@ export const CONTEUDO_PROGRAMATICO: Record<string, ModuloCurso[]> = {
       "titulo": "Excel gerencial, inteligência artificial, indicadores e desenvolvimento profissional",
       "horas": "10 horas"
     }
+  ],
+  "telemarketing": [
+    {
+      "titulo": "Fundamentos do telemarketing e rotinas profissionais",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Comunicação, oratória, dicção e atendimento humanizado",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Telemarketing receptivo, SAC e resolução de problemas",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Telemarketing ativo, prospecção, televendas e negociação",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Informática, digitação, sistemas de atendimento e CRM",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Cobrança, retenção e fidelização de clientes",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Inteligência emocional, estresse e gestão de conflitos",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Metas, indicadores e monitoria de qualidade",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Legislação, NR-17, consumidor, LGPD e segurança",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Atendimento digital, inteligência artificial e empregabilidade",
+      "horas": "10 horas"
+    }
   ]
 };

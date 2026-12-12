@@ -3096,6 +3096,111 @@ export const UNIDADES: Record<string, { paginas: number; unidades: UnidadeEstudo
     "tipo": "encerramento"
    }
   ]
+ },
+ "telemarketing": {
+  "paginas": 210,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 10,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Fundamentos do telemarketing e rotinas profissionais",
+    "de": 11,
+    "ate": 21,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Comunicação, oratória, dicção e atendimento humanizado",
+    "de": 22,
+    "ate": 34,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 03 – Telemarketing receptivo, SAC e resolução de problemas",
+    "de": 35,
+    "ate": 48,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 04 – Telemarketing ativo, prospecção, televendas e negociação",
+    "de": 49,
+    "ate": 59,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Informática, digitação, sistemas de atendimento e CRM",
+    "de": 60,
+    "ate": 70,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 06 – Cobrança, retenção e fidelização de clientes",
+    "de": 71,
+    "ate": 81,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 07 – Inteligência emocional, estresse e gestão de conflitos",
+    "de": 82,
+    "ate": 89,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Metas, indicadores e monitoria de qualidade",
+    "de": 90,
+    "ate": 98,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 09 – Legislação, NR-17, consumidor, LGPD e segurança",
+    "de": 99,
+    "ate": 108,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Atendimento digital, inteligência artificial e empregabilidade",
+    "de": 109,
+    "ate": 114,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Projeto prático final e guia de scripts",
+    "de": 115,
+    "ate": 146,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Guias de objeções, comunicação, digitação, português, indicadores e IA",
+    "de": 147,
+    "ate": 181,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Entrevistas, simulações, currículos e treinamento de 30 dias",
+    "de": 182,
+    "ate": 194,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Materiais complementares, glossário, inglês e considerações finais",
+    "de": 195,
+    "ate": 210,
+    "tipo": "encerramento"
+   }
+  ]
  }
 };
 

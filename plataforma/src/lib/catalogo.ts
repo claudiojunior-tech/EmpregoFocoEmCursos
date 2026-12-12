@@ -324,5 +324,15 @@ export const CATALOGO: CursoCatalogo[] = [
     "hours": 100,
     "description": "Aprenda administração, liderança de equipes, gestão de pessoas, planejamento, vendas, finanças, operações, legislação trabalhista e indicadores para assumir a gerência de lojas, setores e pequenas empresas.",
     "avaliacaoUrl": null
+  },
+  {
+    "slug": "telemarketing",
+    "title": "Operador de Telemarketing",
+    "category": "Atendimento e Vendas",
+    "icon": "fa-headset",
+    "image": "/img/cursos/telemarketing.jpg",
+    "hours": 100,
+    "description": "Aprenda telemarketing ativo e receptivo, SAC, atendimento humanizado, vendas e negociação, CRM e digitação, cobrança e retenção, metas e indicadores, NR-17, CDC e LGPD para atuar como Operador de Telemarketing.",
+    "avaliacaoUrl": null
   }
 ];

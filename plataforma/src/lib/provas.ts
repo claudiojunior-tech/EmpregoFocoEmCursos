@@ -3083,5 +3083,107 @@ export const PROVAS: Record<string, QuestaoProva[]> = {
       ],
       "correctIndex": 2
     }
+  ],
+  "telemarketing": [
+    {
+      "question": "No telemarketing receptivo:",
+      "options": [
+        "A empresa liga para o cliente para oferecer produtos e serviços.",
+        "O cliente procura a empresa pelo telefone ou pelos canais digitais.",
+        "O atendimento acontece apenas de forma presencial.",
+        "Todo o atendimento é feito somente por robôs."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Qual técnica ajuda a evitar erros e retrabalho, confirmando que o operador entendeu corretamente o pedido do cliente?",
+      "options": [
+        "Paráfrase: repetir com as próprias palavras o que o cliente disse e confirmar.",
+        "Falar mais rápido para encerrar a ligação logo.",
+        "Interromper o cliente para ganhar tempo.",
+        "Usar gírias para criar intimidade com o cliente."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "Sobre transferências e escalonamentos no SAC, qual é a conduta correta?",
+      "options": [
+        "Transferir sempre que a ligação ficar difícil, para encerrar logo o atendimento.",
+        "Desligar sem avisar quando não souber a resposta.",
+        "Transferir ou escalonar somente conforme as regras, explicando ao cliente e repassando o histórico, nunca para se livrar dele.",
+        "Pedir que o cliente ligue mais tarde, sem informar protocolo."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "Na venda consultiva por telefone, o operador deve:",
+      "options": [
+        "Oferecer o produto mais caro logo no início da ligação.",
+        "Insistir até o cliente aceitar a oferta.",
+        "Prometer benefícios que o produto não tem para fechar a venda.",
+        "Entender as necessidades do cliente antes de oferecer e apresentar os benefícios, sempre com verdade."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "question": "Um candidato digitou 1.500 toques em 5 minutos em um teste de digitação. Considerando que cada palavra corresponde a 5 toques, qual foi a velocidade em palavras por minuto (PPM)?",
+      "options": [
+        "300 PPM",
+        "60 PPM",
+        "75 PPM",
+        "30 PPM"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Uma dívida de R$ 600,00 recebeu 20% de desconto para acordo e foi parcelada em 4 vezes iguais. Qual é o valor de cada parcela?",
+      "options": [
+        "R$ 120,00",
+        "R$ 150,00",
+        "R$ 30,00",
+        "R$ 480,00"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "Durante uma ligação, o cliente passa a ofender e ameaçar o operador. A conduta adequada é:",
+      "options": [
+        "Responder no mesmo tom para impor respeito.",
+        "Desligar imediatamente sem registrar nada.",
+        "Seguir a política da empresa, registrar a ocorrência e acionar a supervisão.",
+        "Expor o cliente nas redes sociais."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "O que o indicador FCR (First Contact Resolution) mede?",
+      "options": [
+        "O tempo médio de duração dos atendimentos.",
+        "A resolução da demanda do cliente já no primeiro contato.",
+        "O percentual de ligações abandonadas na fila.",
+        "O tempo de espera até o cliente ser atendido."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Um cliente pergunta se precisa informar a senha do cartão para confirmar o cadastro. O operador deve:",
+      "options": [
+        "Orientar que nunca informe senhas ou códigos, pois eles não devem ser solicitados no atendimento.",
+        "Pedir a senha para agilizar a confirmação.",
+        "Anotar a senha no CRM para os próximos atendimentos.",
+        "Pedir que o cliente envie a senha pelo WhatsApp."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "Qual é o uso responsável da inteligência artificial no telemarketing?",
+      "options": [
+        "Colar dados reais de clientes em ferramentas de IA para gerar respostas.",
+        "Deixar o chatbot responder tudo, sem passar o histórico ao operador.",
+        "Usar abreviações nas mensagens para ganhar tempo.",
+        "Usar a IA para treinar e revisar textos, sem inserir dados de clientes."
+      ],
+      "correctIndex": 3
+    }
   ]
 };
