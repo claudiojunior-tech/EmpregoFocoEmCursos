@@ -87,7 +87,7 @@ export async function cobrarCurso(
     const cob = await criarCobranca({
       customer,
       valor: Number(course.price),
-      descricao: `Curso de ${course.title} (${course.hours}h) – Emprego em Foco Cursos – CNPJ 70.376.613/0001-03`,
+      descricao: `Curso de ${course.title} – Emprego em Foco Cursos`,
       referencia: pagamento.id,
       forma: FORMAS[body.forma],
     });
@@ -170,7 +170,7 @@ export async function cobrarCarrinho(
   const cob = await criarCobranca({
     customer,
     valor: Math.round(total * 100) / 100,
-    descricao: `${titulos.length} cursos: ${lista} – Emprego em Foco Cursos – CNPJ 70.376.613/0001-03`,
+    descricao: `Cursos de ${lista} – Emprego em Foco Cursos`,
     referencia: `pedido:${pagamentos[0].id}`,
     forma: FORMAS[forma],
   });
