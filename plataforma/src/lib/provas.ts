@@ -3185,5 +3185,311 @@ export const PROVAS: Record<string, QuestaoProva[]> = {
       ],
       "correctIndex": 3
     }
+  ],
+  "auxiliar-faturamento": [
+    {
+      "question": "Uma empresa faturou hoje uma venda de R$ 4.800,00 com boleto para 30 dias. O que é correto afirmar?",
+      "options": [
+        "O valor já entrou no caixa e é o lucro da venda.",
+        "A venda gerou uma conta a receber; o dinheiro entra no pagamento do boleto.",
+        "Como é a prazo, a nota fiscal só deve ser emitida no vencimento.",
+        "O valor deve ser registrado como despesa."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Ao conferir um pedido, o auxiliar percebe desconto de 15%, acima da alçada do vendedor (10%). Qual a conduta correta?",
+      "options": [
+        "Emitir a nota e avisar depois.",
+        "Reduzir o desconto por conta própria.",
+        "Não emitir e solicitar autorização ao responsável pela alçada.",
+        "Cancelar o pedido no sistema."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "Qual afirmação sobre DANFE e XML está correta?",
+      "options": [
+        "O DANFE é o documento fiscal; o XML é opcional.",
+        "O XML autorizado é o documento fiscal; o DANFE é sua representação auxiliar.",
+        "DANFE e XML são documentos de operações diferentes.",
+        "O XML só é necessário em vendas a consumidor final."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Uma distribuidora de Goiás revende mercadoria a um cliente contribuinte de Minas Gerais. O CFOP dessa saída começará, em regra, por qual dígito?",
+      "options": [
+        "1",
+        "2",
+        "5",
+        "6"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "question": "Pedido de R$ 2.000,00 com desconto de 10%. Qual o valor após o desconto?",
+      "options": [
+        "R$ 1.800,00",
+        "R$ 1.900,00",
+        "R$ 2.200,00",
+        "R$ 200,00"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "Após transmitir uma NF-e, quando ela pode ser considerada autorizada?",
+      "options": [
+        "Assim que o botão “Transmitir” é clicado.",
+        "Quando o DANFE é impresso.",
+        "Quando há retorno de autorização com protocolo do sistema autorizador.",
+        "Quando o cliente recebe o e-mail."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "A NF-e saiu com o número do endereço do destinatário digitado errado; o cliente é o mesmo e os valores estão corretos. Qual procedimento é o mais adequado, em regra?",
+      "options": [
+        "Carta de Correção Eletrônica.",
+        "Inutilização da numeração.",
+        "Nota complementar.",
+        "Emitir outra nota igual sem cancelar a primeira."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "Uma nota de R$ 6.000,00 foi parcelada em 3 vezes iguais e o cliente pagou a primeira parcela. Qual o saldo pendente?",
+      "options": [
+        "R$ 2.000,00",
+        "R$ 3.000,00",
+        "R$ 4.000,00",
+        "R$ 6.000,00"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "Sobre a Reforma Tributária do consumo, é correto afirmar que:",
+      "options": [
+        "ICMS e ISS já foram extintos.",
+        "A CBS substitui PIS e COFINS, e o IBS substituirá gradualmente ICMS e ISS, com convivência de tributos durante a transição.",
+        "O IBS é um imposto exclusivamente federal.",
+        "As notas fiscais não terão nenhuma alteração."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Qual uso da inteligência artificial é adequado na rotina de faturamento?",
+      "options": [
+        "Inserir XML reais de clientes para a IA conferir.",
+        "Usar a IA como fonte única para definir o CFOP de produtos novos.",
+        "Pedir à IA exercícios de cálculo com dados fictícios e revisar as respostas.",
+        "Compartilhar a senha do certificado para a IA emitir notas."
+      ],
+      "correctIndex": 2
+    }
+  ],
+  "lideranca-estacionamentos": [
+    {
+      "question": "Rafael foi promovido de manobrista a líder e dois antigos colegas passaram a chegar atrasados e a fazer piadas sobre a promoção diante de clientes. Qual é a conduta mais adequada?",
+      "options": [
+        "Ignorar para manter a amizade e evitar conflitos.",
+        "Repreender os dois em voz alta na frente da equipe para mostrar autoridade.",
+        "Conversar com cada um em particular, apresentar os fatos e combinar expectativas iguais para todos.",
+        "Pedir ao supervisor que transfira os dois para outra unidade imediatamente."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "Sobre os modelos DISC e dos quatro animais, é correto afirmar que:",
+      "options": [
+        "Servem para decidir sozinhos quem será contratado ou desligado.",
+        "São ferramentas educativas para adaptar a comunicação e não são diagnósticos psicológicos.",
+        "Medem a inteligência e a capacidade profissional do colaborador.",
+        "Só podem ser usados com manobristas experientes."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Um manobrista entregou um veículo sem conferir o ticket. Qual feedback segue o método SBI?",
+      "options": [
+        "“Você é desatento e sempre faz tudo errado.”",
+        "“Hoje, às 10h, na entrega do térreo, você entregou o veículo sem conferir o ticket, e a chave poderia ter ido para a pessoa errada.”",
+        "“Se acontecer de novo, você está fora.”",
+        "“Todo mundo erra, deixa para lá.”"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Na seleção de manobristas, a avaliação prática de condução deve ser:",
+      "options": [
+        "Dispensada se o candidato tiver CNH.",
+        "Feita com o veículo de um cliente, para ser mais realista.",
+        "Presencial, em área controlada, por profissional autorizado pela empresa.",
+        "Substituída pela conclusão deste curso online."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "Em um sábado de evento, três manobristas faltam. Qual medida é adequada?",
+      "options": [
+        "Suprimir os intervalos dos presentes para cobrir as ausências.",
+        "Acionar volantes ou reserva, priorizar postos críticos, comunicar o supervisor e registrar as ausências.",
+        "Pedir que os operadores de caixa sem habilitação ajudem a manobrar.",
+        "Aumentar a velocidade das manobras para compensar."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Um cliente alega dano no veículo na entrega. O líder deve:",
+      "options": [
+        "Prometer ressarcimento imediato para evitar reclamação.",
+        "Negar o dano e encerrar o atendimento.",
+        "Acolher o cliente, registrar os fatos com fotos autorizadas e encaminhar ao setor responsável, sem prometer indenização.",
+        "Descontar o valor do manobrista que recebeu o veículo."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "Um cliente apresenta o comprovante de PIX na tela do celular. A conduta correta do caixa é:",
+      "options": [
+        "Liberar a saída apenas pelo comprovante mostrado.",
+        "Confirmar o recebimento no sistema ou extrato autorizado antes de liberar.",
+        "Pedir que o cliente envie o comprovante para o WhatsApp pessoal do caixa.",
+        "Recusar qualquer pagamento por PIX."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Na avaliação de desempenho, a prática correta é:",
+      "options": [
+        "Avaliar com base apenas na simpatia pelo colaborador.",
+        "Considerar somente os acontecimentos da última semana.",
+        "Usar critérios objetivos e evidências, evitando favoritismo e discriminação.",
+        "Penalizar ausências justificadas por atestado."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "Após um raspão leve, o encarregado quer descontar o conserto do salário do manobrista. Segundo o art. 462 da CLT:",
+      "options": [
+        "O desconto é sempre permitido, sem análise.",
+        "O desconto por dano só é possível se acordado ou em caso de dolo, após apuração e análise do RH/DP.",
+        "O líder pode decidir e anunciar o desconto à equipe.",
+        "O desconto é obrigatório em todos os casos."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Uma unidade atendeu 5.000 veículos e registrou 5 avarias. Qual é o índice de avarias registradas?",
+      "options": [
+        "1%",
+        "0,5%",
+        "0,10%",
+        "10%"
+      ],
+      "correctIndex": 2
+    }
+  ],
+  "marketing-digital": [
+    {
+      "question": "Uma marmitaria percebe que 70% dos pedidos vêm de trabalhadores de um prédio comercial e passa a criar conteúdos e ofertas pensando em \"Carlos, 41 anos, gerente, que tem 40 minutos de almoço\". O que a empresa criou?",
+      "options": [
+        "Um funil de vendas",
+        "Uma persona baseada em dados reais",
+        "Uma análise SWOT",
+        "Uma palavra-chave de cauda longa"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Uma loja quer pedir aos clientes que avaliem a empresa no Google. Qual atitude está de acordo com as boas práticas e as regras apresentadas no curso?",
+      "options": [
+        "Oferecer desconto apenas para quem der 5 estrelas",
+        "Pedir a amigos que publiquem avaliações positivas",
+        "Pedir aos clientes reais uma avaliação honesta, sem condicionar benefícios à nota",
+        "Apagar as avaliações negativas"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "Uma social media percebe que um post teve alcance de 1.000 contas e 1.500 impressões. O que isso significa?",
+      "options": [
+        "1.500 pessoas diferentes viram o post",
+        "1.000 pessoas diferentes viram o post, e ele foi exibido 1.500 vezes",
+        "O post teve 1.500 curtidas",
+        "O post foi compartilhado 1.000 vezes"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Ao exportar no Canva uma arte para o feed com bastante texto, qual opção é a mais indicada para manter nitidez?",
+      "options": [
+        "PNG",
+        "MP4",
+        "PDF Impressão para publicar no Instagram",
+        "GIF"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "Qual texto comercial está de acordo com a ética e o Código de Defesa do Consumidor?",
+      "options": [
+        "\"Últimas unidades!\" (com estoque cheio)",
+        "\"Emagreça 10 kg em 15 dias, garantido\"",
+        "\"Turma com 30 vagas; inscrições até 15/03 ou até preencher\" (informações verdadeiras)",
+        "\"O melhor curso do mundo, aprovado por todos\""
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "Uma eletricista que atende em domicílio quer aparecer no Google Maps. Qual orientação está correta?",
+      "options": [
+        "Criar perfis em vários endereços falsos para aparecer em mais bairros",
+        "Colocar \"Melhor Eletricista Barato\" no nome da empresa",
+        "Criar o Google Perfil da Empresa com o nome real e configurar a área de atendimento",
+        "Usar um endereço de escritório virtual onde não há atendimento"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "Uma campanha teve investimento de R$ 300,00 e gerou 15 vendas atribuídas. Qual é o CPA?",
+      "options": [
+        "R$ 4,50",
+        "R$ 15,00",
+        "R$ 20,00",
+        "R$ 45,00"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "Uma loja quer enviar promoções por e-mail. Qual prática é a correta?",
+      "options": [
+        "Comprar uma lista de 20 mil e-mails para ganhar tempo",
+        "Enviar apenas para contatos que autorizaram, com link visível de descadastramento",
+        "Enviar promoções várias vezes por dia para todos",
+        "Esconder o link de descadastramento"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Um profissional pediu a uma IA estatísticas sobre o mercado e recebeu números com uma citação de pesquisa. Qual é a conduta correta antes de publicar?",
+      "options": [
+        "Publicar, pois a IA não erra",
+        "Verificar os dados em fontes confiáveis e, se não forem confirmados, não usá-los",
+        "Arredondar os números para parecerem mais confiáveis",
+        "Retirar a fonte e manter os números"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Uma freelancer calculou custo total de R$ 800,00 para um serviço e deseja margem de 20% sobre o preço final. Qual é o preço calculado?",
+      "options": [
+        "R$ 960,00",
+        "R$ 1.000,00",
+        "R$ 820,00",
+        "R$ 1.600,00"
+      ],
+      "correctIndex": 1
+    }
   ]
 };

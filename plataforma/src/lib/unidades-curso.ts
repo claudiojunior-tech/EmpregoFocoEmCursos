@@ -3201,6 +3201,321 @@ export const UNIDADES: Record<string, { paginas: number; unidades: UnidadeEstudo
     "tipo": "encerramento"
    }
   ]
+ },
+ "auxiliar-faturamento": {
+  "paginas": 210,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 10,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Fundamentos do faturamento e rotinas profissionais",
+    "de": 11,
+    "ate": 21,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Cadastro de clientes, produtos, serviços e pedidos de vendas",
+    "de": 22,
+    "ate": 29,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 03 – Documentos fiscais eletrônicos e interpretação de notas fiscais",
+    "de": 30,
+    "ate": 41,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 04 – Classificação fiscal: CFOP, NCM, CEST, CST e CSOSN",
+    "de": 42,
+    "ate": 55,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Tributação brasileira e cálculos aplicados ao faturamento",
+    "de": 56,
+    "ate": 67,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 06 – Emissão de notas fiscais na prática e utilização de sistemas ERP",
+    "de": 68,
+    "ate": 88,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 07 – Cancelamentos, devoluções, carta de correção e rejeições fiscais",
+    "de": 89,
+    "ate": 101,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Integração com estoque, logística, financeiro e contabilidade",
+    "de": 102,
+    "ate": 107,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 09 – Reforma Tributária, legislação fiscal, LGPD e controles internos",
+    "de": 108,
+    "ate": 114,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Excel, inteligência artificial, empregabilidade e projeto final",
+    "de": 115,
+    "ate": 124,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Como ler e conferir uma nota fiscal do zero",
+    "de": 125,
+    "ate": 133,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Guias de cálculos, erros, comunicação, indicadores e IA",
+    "de": 134,
+    "ate": 178,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Entrevistas, simulados, currículos e programa de 30 dias",
+    "de": 179,
+    "ate": 192,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Projeto prático final, materiais complementares, glossário e considerações finais",
+    "de": 193,
+    "ate": 210,
+    "tipo": "encerramento"
+   }
+  ]
+ },
+ "lideranca-estacionamentos": {
+  "paginas": 151,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 9,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Fundamentos da liderança no segmento de estacionamentos",
+    "de": 10,
+    "ate": 20,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Gestão de pessoas, perfis comportamentais e inteligência emocional",
+    "de": 21,
+    "ate": 28,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 03 – Comunicação assertiva, oratória, feedback e gestão de conflitos",
+    "de": 29,
+    "ate": 39,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 04 – Recrutamento, seleção, integração e treinamento de manobristas",
+    "de": 40,
+    "ate": 47,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Gestão operacional, escalas e organização de equipes",
+    "de": 48,
+    "ate": 55,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 06 – Segurança operacional, prevenção de acidentes e gestão de ocorrências",
+    "de": 56,
+    "ate": 64,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 07 – Atendimento de excelência, gestão de clientes e contratos",
+    "de": 65,
+    "ate": 71,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Motivação, engajamento, avaliação de desempenho e formação de equipes",
+    "de": 72,
+    "ate": 79,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 09 – Legislação trabalhista, departamento pessoal, ética e segurança do trabalho",
+    "de": 80,
+    "ate": 87,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Indicadores de desempenho, controles do líder, inteligência artificial e gestão estratégica",
+    "de": 88,
+    "ate": 95,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Guia prático de situações reais de liderança",
+    "de": 96,
+    "ate": 114,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Guias de feedback, reuniões, indicadores e inteligência artificial",
+    "de": 115,
+    "ate": 131,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Modelos práticos, programa de 30 dias e plano de 90 dias",
+    "de": 132,
+    "ate": 139,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Projeto prático final, glossário, inglês e considerações finais",
+    "de": 140,
+    "ate": 151,
+    "tipo": "encerramento"
+   }
+  ]
+ },
+ "marketing-digital": {
+  "paginas": 207,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 10,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Fundamentos do marketing digital e comportamento do consumidor",
+    "de": 11,
+    "ate": 22,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Branding, identidade visual e posicionamento digital",
+    "de": 23,
+    "ate": 33,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 03 – Redes sociais e gestão profissional de social media",
+    "de": 34,
+    "ate": 42,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 04 – Marketing de conteúdo, Canva, CapCut e produção visual",
+    "de": 43,
+    "ate": 54,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Copywriting, persuasão, funil de vendas e WhatsApp Business",
+    "de": 55,
+    "ate": 66,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 06 – Tráfego orgânico, SEO, Google e marketing local",
+    "de": 67,
+    "ate": 75,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 07 – Tráfego pago, Meta Ads e Google Ads",
+    "de": 76,
+    "ate": 88,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 08 – E-commerce, marketplaces, e-mail marketing e automação",
+    "de": 89,
+    "ate": 98,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 09 – Inteligência artificial aplicada ao marketing digital",
+    "de": 99,
+    "ate": 106,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Métricas, Excel, planejamento e empreendedorismo digital",
+    "de": 107,
+    "ate": 116,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Guias de conteúdo, calendários editoriais e copywriting",
+    "de": 117,
+    "ate": 147,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Guias de Canva, CapCut, tráfego pago, métricas e IA",
+    "de": 148,
+    "ate": 173,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Prospecção, precificação, entrevistas, simulados e portfólio",
+    "de": 174,
+    "ate": 191,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Programa de 30 dias, projeto final, glossário e considerações finais",
+    "de": 192,
+    "ate": 207,
+    "tipo": "encerramento"
+   }
+  ]
  }
 };
 

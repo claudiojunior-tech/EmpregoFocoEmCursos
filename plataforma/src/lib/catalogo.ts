@@ -334,5 +334,35 @@ export const CATALOGO: CursoCatalogo[] = [
     "hours": 100,
     "description": "Aprenda telemarketing ativo e receptivo, SAC, atendimento humanizado, vendas e negociação, CRM e digitação, cobrança e retenção, metas e indicadores, NR-17, CDC e LGPD para atuar como Operador de Telemarketing.",
     "avaliacaoUrl": null
+  },
+  {
+    "slug": "auxiliar-faturamento",
+    "title": "Auxiliar de Faturamento",
+    "category": "Administração",
+    "icon": "fa-file-invoice-dollar",
+    "image": "/img/cursos/auxiliar-faturamento.jpg",
+    "hours": 100,
+    "description": "Aprenda rotinas de faturamento, pedidos e cadastros, emissão e conferência de notas fiscais (NF-e, NFS-e), CFOP, NCM e CST, tributos e cálculos, cancelamentos e carta de correção, integração com estoque e financeiro, Reforma Tributária e uso de ERP para atuar como Auxiliar de Faturamento.",
+    "avaliacaoUrl": null
+  },
+  {
+    "slug": "lideranca-estacionamentos",
+    "title": "Liderança e Gestão de Pessoas Aplicada a Estacionamentos e Manobristas",
+    "category": "Liderança e Carreira",
+    "icon": "fa-square-parking",
+    "image": "/img/cursos/lideranca-estacionamentos.jpg",
+    "hours": 100,
+    "description": "Formação para líderes, encarregados e supervisores de estacionamentos e serviços de valet: liderança de equipes de manobristas, comunicação e feedback, escalas e operação, segurança e gestão de ocorrências, atendimento ao cliente, avaliação de desempenho, legislação trabalhista e indicadores.",
+    "avaliacaoUrl": null
+  },
+  {
+    "slug": "marketing-digital",
+    "title": "Marketing Digital e Redes Sociais",
+    "category": "E-commerce e Digital",
+    "icon": "fa-bullhorn",
+    "image": "/img/cursos/marketing-digital.jpg",
+    "hours": 100,
+    "description": "Aprenda marketing digital do zero: comportamento do consumidor, branding, gestão de redes sociais, criação de conteúdo com Canva e CapCut, copywriting, WhatsApp Business, SEO e Google, tráfego pago no Meta Ads e Google Ads, e-commerce, inteligência artificial e métricas.",
+    "avaliacaoUrl": null
   }
 ];
