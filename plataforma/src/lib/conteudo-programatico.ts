@@ -1525,5 +1525,131 @@ export const CONTEUDO_PROGRAMATICO: Record<string, ModuloCurso[]> = {
       "titulo": "Atendimento digital, inteligência artificial e empregabilidade",
       "horas": "10 horas"
     }
+  ],
+  "auxiliar-faturamento": [
+    {
+      "titulo": "Fundamentos do faturamento e rotinas profissionais",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Cadastro de clientes, produtos, serviços e pedidos de vendas",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Documentos fiscais eletrônicos e interpretação de notas fiscais",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Classificação fiscal: CFOP, NCM, CEST, CST e CSOSN",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Tributação brasileira e cálculos aplicados ao faturamento",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Emissão de notas fiscais na prática e utilização de sistemas ERP",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Cancelamentos, devoluções, carta de correção e rejeições fiscais",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Integração com estoque, logística, financeiro e contabilidade",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Reforma Tributária, legislação fiscal, LGPD e controles internos",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Excel, inteligência artificial, empregabilidade e projeto final",
+      "horas": "10 horas"
+    }
+  ],
+  "lideranca-estacionamentos": [
+    {
+      "titulo": "Fundamentos da liderança no segmento de estacionamentos",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Gestão de pessoas, perfis comportamentais e inteligência emocional",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Comunicação assertiva, oratória, feedback e gestão de conflitos",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Recrutamento, seleção, integração e treinamento de manobristas",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Gestão operacional, escalas e organização de equipes",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Segurança operacional, prevenção de acidentes e gestão de ocorrências",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Atendimento de excelência, gestão de clientes e contratos",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Motivação, engajamento, avaliação de desempenho e formação de equipes",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Legislação trabalhista, departamento pessoal, ética e segurança do trabalho",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Indicadores de desempenho, controles do líder, inteligência artificial e gestão estratégica",
+      "horas": "10 horas"
+    }
+  ],
+  "marketing-digital": [
+    {
+      "titulo": "Fundamentos do marketing digital e comportamento do consumidor",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Branding, identidade visual e posicionamento digital",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Redes sociais e gestão profissional de social media",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Marketing de conteúdo, Canva, CapCut e produção visual",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Copywriting, persuasão, funil de vendas e WhatsApp Business",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Tráfego orgânico, SEO, Google e marketing local",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Tráfego pago, Meta Ads e Google Ads",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "E-commerce, marketplaces, e-mail marketing e automação",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Inteligência artificial aplicada ao marketing digital",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Métricas, Excel, planejamento e empreendedorismo digital",
+      "horas": "10 horas"
+    }
   ]
 };
