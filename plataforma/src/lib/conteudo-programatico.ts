@@ -1651,5 +1651,173 @@ export const CONTEUDO_PROGRAMATICO: Record<string, ModuloCurso[]> = {
       "titulo": "Métricas, Excel, planejamento e empreendedorismo digital",
       "horas": "10 horas"
     }
+  ],
+  "auxiliar-escritorio": [
+    {
+      "titulo": "Introdução à profissão e funcionamento de um escritório",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Organização de documentos, arquivos e protocolos",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Atendimento, comunicação empresarial e português profissional",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Informática, digitação e Microsoft Word",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Microsoft Excel e planilhas administrativas",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Rotinas administrativas, agendas, reuniões e controles internos",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Rotinas financeiras, documentos fiscais e faturamento",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Apoio ao RH, departamento pessoal e rotinas trabalhistas",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Sistemas empresariais, inteligência artificial, ética e segurança",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Produtividade, desenvolvimento profissional e preparação para o mercado de trabalho",
+      "horas": "10 horas"
+    }
+  ],
+  "gerente-posto": [
+    {
+      "titulo": "Introdução à gestão de postos de combustíveis",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Liderança de equipes e gestão de pessoas",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Departamento pessoal, escalas e legislação trabalhista",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Combustíveis, controle de estoque e recebimento de produtos",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Gestão financeira, fechamento de caixa e controle de resultados",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Gestão comercial, vendas, atendimento e loja de conveniência",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Compras, fornecedores, documentação fiscal e fiscalização",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Segurança do trabalho, normas regulamentadoras e prevenção de acidentes",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Gestão ambiental, manutenção, auditoria e procedimentos internos",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Excel, sistemas de gestão, inteligência artificial e desenvolvimento gerencial",
+      "horas": "10 horas"
+    }
+  ],
+  "gerente-supermercado": [
+    {
+      "titulo": "Introdução à gestão de supermercados",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Liderança de equipes e gestão de pessoas",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Departamento pessoal, escalas e legislação trabalhista",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Gestão operacional dos setores do supermercado",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Controle de estoque, inventários e prevenção de perdas",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Compras, fornecedores, logística e documentação fiscal",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Gestão financeira, fechamento de caixa e rentabilidade",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Gestão comercial, merchandising, marketing e atendimento",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Segurança alimentar, normas regulamentadoras, fiscalização e auditoria",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Excel, sistemas de gestão, inteligência artificial e gestão estratégica",
+      "horas": "10 horas"
+    }
+  ],
+  "recepcionista-hospitalar": [
+    {
+      "titulo": "Introdução à recepção hospitalar e organização dos serviços de saúde",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Atendimento humanizado, comunicação e acolhimento ao paciente",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Cadastro de pacientes, documentação e prontuários",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Agendamento de consultas, exames e procedimentos",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Convênios médicos, autorizações, guias TISS e terminologia TUSS",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Recepção de pronto atendimento, internação, alta e transferência",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Faturamento hospitalar, atendimento particular e controles financeiros",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Informática, Excel e sistemas de gestão hospitalar",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Ética, LGPD, biossegurança, segurança do paciente e legislação",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Inteligência emocional, produtividade, inteligência artificial e mercado de trabalho",
+      "horas": "10 horas"
+    }
   ]
 };

@@ -3491,5 +3491,413 @@ export const PROVAS: Record<string, QuestaoProva[]> = {
       ],
       "correctIndex": 1
     }
+  ],
+  "auxiliar-escritorio": [
+    {
+      "question": "O gerente pede: “Resolva aquele assunto do contrato”. Lucas, auxiliar de escritório, não sabe de qual contrato se trata. Qual é a atitude mais adequada?",
+      "options": [
+        "Escolher o contrato mais recente e enviá-lo ao cliente.",
+        "Aguardar que o gerente volte a cobrar.",
+        "Confirmar qual é o contrato, o que deve ser feito e para quando.",
+        "Pedir que outro colega assuma a tarefa."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "Um portador entrega um conjunto de guias e o auxiliar percebe que falta uma página. Como deve proceder?",
+      "options": [
+        "Registrar o recebimento com a situação “Pendente”, anotar o que falta e avisar o remetente.",
+        "Registrar como completo e avisar depois.",
+        "Descartar o conjunto, por estar incompleto.",
+        "Arquivar as guias sem registro até a página chegar."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "O auxiliar precisa enviar o mesmo comunicado a 50 clientes, sem que um veja o endereço de e-mail do outro. Qual campo deve usar para os clientes?",
+      "options": [
+        "Para.",
+        "CC.",
+        "Assunto.",
+        "CCO."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "question": "Bianca vai sair da mesa por alguns minutos e a tela mostra dados de clientes. Qual ação protege as informações sem fechar o trabalho?",
+      "options": [
+        "Pressionar Windows + D para mostrar a área de trabalho.",
+        "Pressionar Windows + L para bloquear o computador.",
+        "Pressionar Ctrl + P.",
+        "Diminuir o brilho da tela."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Em uma planilha, B2 tem o valor da conta (R$ 200,00) e C2, o valor pago (R$ 150,00). O que mostrará a fórmula =SE(C2>=B2;\"Pago\";\"Pendente\")?",
+      "options": [
+        "Pago.",
+        "50.",
+        "Pendente.",
+        "Verdadeiro."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "O escritório usa 1 resma de papel por dia, o fornecedor entrega em 3 dias úteis e a segurança é de 2 resmas. Qual é o estoque mínimo?",
+      "options": [
+        "5 resmas.",
+        "3 resmas.",
+        "6 resmas.",
+        "2 resmas."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "Chega um e-mail, em nome de um fornecedor, informando nova conta bancária e pedindo pagamento imediato. O que o auxiliar deve fazer?",
+      "options": [
+        "Encaminhar o pagamento para não atrasar.",
+        "Responder ao e-mail perguntando se é verdade.",
+        "Alterar o cadastro e avisar o Financeiro depois.",
+        "Não encaminhar o pagamento e confirmar pelo telefone oficial que já consta no cadastro."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "question": "Ao conferir um espelho de ponto, o auxiliar nota que falta a marcação de volta do intervalo de um colega. Qual é o procedimento correto?",
+      "options": [
+        "Preencher com o horário habitual do colega.",
+        "Registrar a ocorrência, solicitar a justificativa e encaminhar ao Departamento Pessoal.",
+        "Apagar as demais marcações do dia.",
+        "Ignorar, pois o colega estava presente."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Para usar uma ferramenta de inteligência artificial na revisão de um texto de trabalho, a prática correta é:",
+      "options": [
+        "Substituir dados pessoais e confidenciais por dados fictícios e conferir o resultado.",
+        "Enviar o documento original, com nomes e CPF, para maior precisão.",
+        "Usar a resposta sem ler, porque a ferramenta não erra.",
+        "Informar a senha do sistema para a ferramenta buscar o arquivo."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "Em um mês, foram recebidas 50 demandas e 45 foram concluídas no prazo. Qual é o índice de cumprimento de prazos?",
+      "options": [
+        "45%.",
+        "95%.",
+        "90%.",
+        "5%."
+      ],
+      "correctIndex": 2
+    }
+  ],
+  "gerente-posto": [
+    {
+      "question": "Renata chega ao posto e, no mesmo momento, descobre que um frentista faltou, que o caixa da noite tem diferença de R$ 18,00 e que um bico está pingando combustível. Qual deve ser a primeira providência?",
+      "options": [
+        "Conferir a diferença do caixa da noite.",
+        "Isolar o bico com segurança e acionar a assistência autorizada.",
+        "Publicar a vaga para contratar outro frentista.",
+        "Enviar o relatório mensal à direção."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Um frentista com ótimas vendas chegou atrasado quatro vezes em duas semanas. Qual é a conduta mais adequada do gerente?",
+      "options": [
+        "Ignorar, porque ele vende bem.",
+        "Chamar a atenção dele na frente dos clientes.",
+        "Conversar em particular, apresentar os fatos, ouvir a causa e combinar a correção com data de revisão.",
+        "Retirar o valor dos atrasos do caixa do turno."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "Um colaborador terminou o turno às 23h. Para respeitar o descanso mínimo entre duas jornadas, ele só poderá iniciar o próximo turno a partir de:",
+      "options": [
+        "10h do dia seguinte.",
+        "6h do dia seguinte.",
+        "7h do dia seguinte.",
+        "8h do dia seguinte."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "Um tanque abriu o dia com 10.000 litros, recebeu 5.000 e vendeu 3.500. A medição autorizada indicou 11.470 litros. Qual é a interpretação correta?",
+      "options": [
+        "Houve furto de 30 litros.",
+        "A medição deve ser alterada para 11.500 litros.",
+        "Sobraram 30 litros.",
+        "Há falta de 30 litros em relação ao teórico (0,26%), que deve ser registrada e acompanhada, sem concluir a causa."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "question": "No fechamento, o turno registrou R$ 2.500,00 em dinheiro, R$ 3.200,00 em Pix, R$ 8.500,00 em cartões e R$ 1.800,00 em vendas faturadas. É correto afirmar que:",
+      "options": [
+        "O faturamento foi de R$ 5.700,00.",
+        "O faturamento foi de R$ 16.000,00, e o recebimento imediato, de R$ 5.700,00.",
+        "O recebimento imediato foi de R$ 16.000,00.",
+        "O valor a receber é de R$ 8.500,00."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Na loja de conveniência, chegaram dois lotes de iogurte. O lote que chegou por último vence primeiro. Qual lote deve ser vendido antes?",
+      "options": [
+        "O que chegou primeiro, pelo PEPS.",
+        "O de maior quantidade.",
+        "O que vence primeiro, pelo PVPS.",
+        "O mais caro."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "Durante uma fiscalização, o agente pede um certificado que está no escritório de contabilidade. O gerente deve:",
+      "options": [
+        "Informar onde o documento está, providenciar o envio e registrar a pendência.",
+        "Dizer que o documento não é necessário.",
+        "Apresentar um documento parecido.",
+        "Impedir a continuidade da fiscalização."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "Um motorista quer abastecer com o motor ligado porque está com pressa. O frentista pede orientação ao gerente. O que ele deve orientar?",
+      "options": [
+        "Abastecer apenas a metade do tanque.",
+        "Abastecer rapidamente, com atenção.",
+        "Pedir que o motorista assine um termo.",
+        "Não iniciar o abastecimento até que o motor seja desligado, explicando o motivo com educação."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "question": "Após uma troca de óleo, restaram 20 litros de óleo lubrificante usado. Qual é o destino correto?",
+      "options": [
+        "Descartar no ralo com bastante detergente.",
+        "Armazenar em recipiente identificado e entregar a coletor autorizado, arquivando o certificado.",
+        "Colocar no lixo comum, em garrafa fechada.",
+        "Doar para queima."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "O gerente quer usar uma ferramenta de inteligência artificial para preparar uma avaliação de desempenho. Qual é o uso responsável?",
+      "options": [
+        "Inserir nome, salário e atestados do colaborador para obter um texto mais completo.",
+        "Enviar o texto gerado sem ler, para ganhar tempo.",
+        "Usar dados fictícios ou anônimos, revisar o resultado e tomar a decisão pessoalmente.",
+        "Deixar a ferramenta decidir quem será desligado."
+      ],
+      "correctIndex": 2
+    }
+  ],
+  "gerente-supermercado": [
+    {
+      "question": "Às 7h40, faltando 20 minutos para a abertura, a gerente encontra quatro situações: câmara de laticínios acima do padrão de temperatura, uma etiqueta de preço desatualizada, um fornecedor sem horário marcado e um relatório atrasado. Qual deve ser tratada primeiro?",
+      "options": [
+        "A etiqueta de preço, porque pode ser trocada rapidamente",
+        "O fornecedor, para não perder uma condição comercial",
+        "A câmara de laticínios, pelo risco à saúde do consumidor",
+        "O relatório, porque a direção aguarda os números"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "Um repositor deixou oito produtos sem etiqueta. Qual atitude do gerente segue o modelo de feedback corretivo ensinado no curso?",
+      "options": [
+        "Falar em particular, apresentar o fato e o impacto, combinar a correção e marcar uma data de revisão",
+        "Comentar o erro na frente da equipe para servir de exemplo",
+        "Dizer que ele é desatento e que sempre erra",
+        "Corrigir sozinho as etiquetas e não comentar nada"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "O gerente está montando a escala de uma equipe de mercearia. Considerando a regra geral apresentada na apostila, qual modelo está correto?",
+      "options": [
+        "Seis dias de 7h20 e uma folga por semana",
+        "Sete dias de 6 horas, sem folga na semana de promoção",
+        "Seis dias de 8 horas, com uma folga a cada quinze dias",
+        "Cinco dias de 8 horas, dois repousos semanais e 11 horas entre jornadas"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "question": "O encarregado informa que a proteção do moedor de carne está solta, e há clientes esperando no açougue. O que o gerente deve fazer?",
+      "options": [
+        "Autorizar o uso com cuidado até o fim do movimento",
+        "Interromper o uso, sinalizar o equipamento e acionar manutenção habilitada",
+        "Prender a proteção com fita e continuar o atendimento",
+        "Pedir ao funcionário mais experiente que opere a máquina"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Um produto vende, em média, 30 unidades por dia. O fornecedor entrega em 5 dias e a loja mantém 50 unidades de estoque de segurança. Com que quantidade em estoque o pedido deve ser feito?",
+      "options": [
+        "80 unidades",
+        "150 unidades",
+        "200 unidades",
+        "250 unidades"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "A nota fiscal indica 50 caixas, mas o conferente contou 48, e o motorista pede que o documento seja assinado logo. Qual é o procedimento correto?",
+      "options": [
+        "Registrar a divergência antes de assinar, comunicar o responsável e lançar a quantidade real conforme orientação do fiscal",
+        "Assinar o recebimento de 50 caixas e reclamar depois",
+        "Lançar 50 caixas no sistema para não atrasar o estoque",
+        "Descontar o valor das duas caixas do salário do conferente"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "Um produto custa R$ 10,00 e é vendido por R$ 15,00. Desconsiderando tributos e demais despesas, qual alternativa apresenta corretamente o markup sobre o custo e a margem bruta sobre a venda?",
+      "options": [
+        "Markup de 33,33% e margem de 50%",
+        "Markup de 50% e margem de 50%",
+        "Markup de 15% e margem de 5%",
+        "Markup de 50% e margem de 33,33%"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "question": "Na gôndola, o café está com etiqueta de R$ 9,90, mas o caixa registra R$ 12,90. O que o gerente deve orientar?",
+      "options": [
+        "Cobrar R$ 12,90, porque é o preço do sistema",
+        "Cobrar R$ 9,90 e corrigir a causa da divergência",
+        "Cobrar a média dos dois valores",
+        "Suspender a venda e pedir que o cliente volte depois"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Uma operadora ficou sabendo que receberia um prêmio pelo maior número de itens passados por minuto. De acordo com o conteúdo sobre a NR-17, essa prática é:",
+      "options": [
+        "Recomendada, porque reduz as filas",
+        "Permitida, se todos concordarem por escrito",
+        "Vedada, porque não se pode avaliar ou premiar operador de checkout pelo número de mercadorias ou compras",
+        "Obrigatória em lojas com mais de dez caixas"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "O gerente quer usar uma ferramenta de inteligência artificial para elaborar um relatório. Qual conduta está de acordo com a apostila?",
+      "options": [
+        "Usar dados fictícios ou autorizados, pedir que não invente informações e revisar o resultado",
+        "Copiar a folha de pagamento com nomes e salários para ganhar tempo",
+        "Aceitar as leis e os cálculos apresentados sem conferir",
+        "Deixar que a ferramenta decida quem deve ser demitido"
+      ],
+      "correctIndex": 0
+    }
+  ],
+  "recepcionista-hospitalar": [
+    {
+      "question": "Júlia está na recepção quando a filha de um paciente pergunta: \"O exame do meu pai deu alguma coisa grave?\". O resultado está disponível no sistema. O que Júlia deve fazer?",
+      "options": [
+        "Abrir o resultado e dizer se há valores fora do normal.",
+        "Acolher a filha e chamar a equipe de saúde responsável para conversar com ela.",
+        "Responder que está tudo bem, para que a família fique mais tranquila.",
+        "Imprimir o resultado e pedir que ela pesquise o significado na internet."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "No pronto atendimento, dona Lúcia, de 72 anos, é a próxima do guichê por prioridade legal. Atrás dela, um rapaz de 25 anos relata dor no peito. Qual é a conduta correta?",
+      "options": [
+        "Atender dona Lúcia e registrar o rapaz somente quando chegar a vez dele.",
+        "Pedir ao rapaz documento e carteirinha antes de avisar a equipe.",
+        "Decidir que o caso do rapaz é o mais grave e atribuir a ele uma cor de risco.",
+        "Acionar a equipe assistencial para o rapaz na hora e seguir com dona Lúcia no guichê."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "question": "Há dois pacientes chamados José Carlos da Silva na sala de espera. Como confirmar qual deles fará o exame agora?",
+      "options": [
+        "Pedir que diga nome completo, data de nascimento e nome da mãe.",
+        "Chamar \"José Carlos\" e atender quem se levantar primeiro.",
+        "Confirmar pelo número da cadeira ou do leito em que está.",
+        "Perguntar \"o senhor é o José Carlos da Silva?\" e seguir com quem disser que sim."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "O pedido médico traz a sigla \"EEG\". Antes de agendar, o recepcionista deve:",
+      "options": [
+        "Marcar eletrocardiograma, que é o exame mais comum.",
+        "Perguntar os sintomas do paciente para descobrir qual é o exame.",
+        "Confirmar o nome por extenso e entregar somente o preparo aprovado.",
+        "Orientar jejum e suspensão de medicamentos, por segurança do paciente."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "No portal, o plano de Paulo aparece como \"ATIVO\", mas a ressonância exige autorização prévia e ainda não há senha. O que isso significa?",
+      "options": [
+        "O plano está ativo, mas falta solicitar a autorização do exame.",
+        "O exame já está liberado, porque o plano está ativo no portal.",
+        "O exame foi negado e o paciente deve ser dispensado.",
+        "A recepção pode criar uma senha provisória até a resposta."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "Uma mãe chega com o filho com grande dificuldade para respirar e sem nenhum documento. Qual é a primeira ação?",
+      "options": [
+        "Abrir o cadastro com os dados que ela souber de memória.",
+        "Solicitar um depósito, por não haver carteirinha do convênio.",
+        "Acionar imediatamente a equipe assistencial e completar o cadastro depois.",
+        "Pedir que ela busque a certidão da criança em casa."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "No fechamento, o fundo de troco era de R$ 100,00 e entraram R$ 450,00 em dinheiro. Foram contados R$ 545,00 na gaveta. O que o operador deve concluir e fazer?",
+      "options": [
+        "Sobraram R$ 95,00; guardar para o próximo turno.",
+        "Faltam R$ 5,00; recontar, registrar e comunicar ao financeiro.",
+        "Está correto, porque o fundo não entra na conta da gaveta.",
+        "Faltam R$ 5,00; completar com dinheiro próprio e não informar."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Em uma planilha, a situação dos pacientes está nas células D2 a D7. Qual fórmula conta quantos têm a situação \"Faltou\"?",
+      "options": [
+        "=SOMA(D2:D7)",
+        "=MÉDIA(D2:D7;\"Faltou\")",
+        "=PROCV(D2:D7)",
+        "=CONT.SE(D2:D7;\"Faltou\")"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "question": "Um recepcionista percebe que enviou o comprovante de um paciente para o telefone errado. O que deve fazer?",
+      "options": [
+        "Apagar a mensagem e não comentar, para evitar preocupação na equipe.",
+        "Comunicar o incidente na hora à liderança e ao encarregado de dados.",
+        "Esperar para ver se alguém reclama.",
+        "Pedir ao paciente que troque de número de telefone."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Uma recepcionista quer usar uma ferramenta de inteligência artificial não contratada pelo hospital. Qual uso está de acordo com o que foi estudado?",
+      "options": [
+        "Colar o prontuário de um paciente para receber um resumo.",
+        "Inserir sintomas de um paciente para definir a prioridade do atendimento.",
+        "Pedir um modelo genérico de aviso de atraso, sem dados reais, e revisar o texto antes de usar.",
+        "Enviar a foto de um exame, trocando o nome pelas iniciais do paciente."
+      ],
+      "correctIndex": 2
+    }
   ]
 };
