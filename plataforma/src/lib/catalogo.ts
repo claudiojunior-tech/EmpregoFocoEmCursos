@@ -364,5 +364,45 @@ export const CATALOGO: CursoCatalogo[] = [
     "hours": 100,
     "description": "Aprenda marketing digital do zero: comportamento do consumidor, branding, gestão de redes sociais, criação de conteúdo com Canva e CapCut, copywriting, WhatsApp Business, SEO e Google, tráfego pago no Meta Ads e Google Ads, e-commerce, inteligência artificial e métricas.",
     "avaliacaoUrl": null
+  },
+  {
+    "slug": "auxiliar-escritorio",
+    "title": "Auxiliar de Escritório",
+    "category": "Administração",
+    "icon": "fa-folder-open",
+    "image": "/img/cursos/auxiliar-escritorio.jpg",
+    "hours": 100,
+    "description": "Aprenda as rotinas de um escritório: organização de documentos e protocolos, atendimento e comunicação, Word e Excel, agendas e reuniões, rotinas financeiras e de faturamento, apoio ao RH e DP, sistemas empresariais e inteligência artificial para atuar como Auxiliar de Escritório.",
+    "avaliacaoUrl": null
+  },
+  {
+    "slug": "gerente-posto",
+    "title": "Gerente de Posto de Combustível",
+    "category": "Liderança e Carreira",
+    "icon": "fa-gas-pump",
+    "image": "/img/cursos/gerente-posto.jpg",
+    "hours": 100,
+    "description": "Formação para gerentes e encarregados de postos de combustíveis: liderança de frentistas, escalas e legislação trabalhista, controle de estoque de combustíveis, fechamento de caixa, loja de conveniência, compras e fiscalização, segurança e NRs, gestão ambiental e indicadores.",
+    "avaliacaoUrl": null
+  },
+  {
+    "slug": "gerente-supermercado",
+    "title": "Gerente de Supermercado",
+    "category": "Liderança e Carreira",
+    "icon": "fa-cart-shopping",
+    "image": "/img/cursos/gerente-supermercado.jpg",
+    "hours": 100,
+    "description": "Formação para gerentes e encarregados de supermercados: liderança de equipes, escalas e legislação trabalhista, gestão dos setores da loja, estoque, inventário e prevenção de perdas, compras e recebimento, fechamento de caixa e rentabilidade, comercial e merchandising, segurança alimentar, NRs e indicadores.",
+    "avaliacaoUrl": null
+  },
+  {
+    "slug": "recepcionista-hospitalar",
+    "title": "Recepcionista Hospitalar",
+    "category": "Saúde e Cuidados",
+    "icon": "fa-hospital",
+    "image": "/img/cursos/recepcionista-hospitalar.jpg",
+    "hours": 100,
+    "description": "Aprenda a atuar na recepção de hospitais e clínicas: atendimento humanizado, cadastro de pacientes e prontuários, agendamento de consultas e exames, convênios, autorizações e guias TISS, pronto atendimento e internação, faturamento hospitalar, sistemas de gestão, LGPD e segurança do paciente.",
+    "avaliacaoUrl": null
   }
 ];

@@ -3516,6 +3516,426 @@ export const UNIDADES: Record<string, { paginas: number; unidades: UnidadeEstudo
     "tipo": "encerramento"
    }
   ]
+ },
+ "auxiliar-escritorio": {
+  "paginas": 321,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 13,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Introdução à profissão e funcionamento de um escritório",
+    "de": 14,
+    "ate": 25,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Organização de documentos, arquivos e protocolos",
+    "de": 26,
+    "ate": 41,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 03 – Atendimento, comunicação empresarial e português profissional",
+    "de": 42,
+    "ate": 58,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 04 – Informática, digitação e Microsoft Word",
+    "de": 59,
+    "ate": 70,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Microsoft Excel e planilhas administrativas",
+    "de": 71,
+    "ate": 96,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 06 – Rotinas administrativas, agendas, reuniões e controles internos",
+    "de": 97,
+    "ate": 107,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 07 – Rotinas financeiras, documentos fiscais e faturamento",
+    "de": 108,
+    "ate": 121,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Apoio ao RH, departamento pessoal e rotinas trabalhistas",
+    "de": 122,
+    "ate": 131,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 09 – Sistemas empresariais, inteligência artificial, ética e segurança",
+    "de": 132,
+    "ate": 143,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Produtividade, desenvolvimento profissional e preparação para o mercado de trabalho",
+    "de": 144,
+    "ate": 154,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Manual de procedimentos internos e banco de documentos",
+    "de": 155,
+    "ate": 225,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Guias de informática, português, matemática, comunicação e IA",
+    "de": 226,
+    "ate": 267,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Erros comuns, entrevistas, simulados e currículos",
+    "de": 268,
+    "ate": 291,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Programa de 30 dias, projeto final, glossário e considerações finais",
+    "de": 292,
+    "ate": 321,
+    "tipo": "encerramento"
+   }
+  ]
+ },
+ "gerente-posto": {
+  "paginas": 240,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 10,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Introdução à gestão de postos de combustíveis",
+    "de": 11,
+    "ate": 23,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Liderança de equipes e gestão de pessoas",
+    "de": 24,
+    "ate": 40,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 03 – Departamento pessoal, escalas e legislação trabalhista",
+    "de": 41,
+    "ate": 52,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 04 – Combustíveis, controle de estoque e recebimento de produtos",
+    "de": 53,
+    "ate": 67,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Gestão financeira, fechamento de caixa e controle de resultados",
+    "de": 68,
+    "ate": 79,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 06 – Gestão comercial, vendas, atendimento e loja de conveniência",
+    "de": 80,
+    "ate": 89,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 07 – Compras, fornecedores, documentação fiscal e fiscalização",
+    "de": 90,
+    "ate": 100,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Segurança do trabalho, normas regulamentadoras e prevenção de acidentes",
+    "de": 101,
+    "ate": 114,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 09 – Gestão ambiental, manutenção, auditoria e procedimentos internos",
+    "de": 115,
+    "ate": 126,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Excel, sistemas de gestão, inteligência artificial e desenvolvimento gerencial",
+    "de": 127,
+    "ate": 149,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Procedimentos operacionais, documentos e formulários",
+    "de": 150,
+    "ate": 182,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Gestão de frentistas, integração, matemática financeira e erros comuns",
+    "de": 183,
+    "ate": 199,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Inteligência artificial, entrevistas, simulados e currículos",
+    "de": 200,
+    "ate": 222,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Programa de 30 dias, plano de 90 dias, projeto final e glossário",
+    "de": 223,
+    "ate": 240,
+    "tipo": "encerramento"
+   }
+  ]
+ },
+ "gerente-supermercado": {
+  "paginas": 280,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 13,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Introdução à gestão de supermercados",
+    "de": 14,
+    "ate": 24,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Liderança de equipes e gestão de pessoas",
+    "de": 25,
+    "ate": 39,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 03 – Departamento pessoal, escalas e legislação trabalhista",
+    "de": 40,
+    "ate": 51,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 04 – Gestão operacional dos setores do supermercado",
+    "de": 52,
+    "ate": 65,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Controle de estoque, inventários e prevenção de perdas",
+    "de": 66,
+    "ate": 77,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 06 – Compras, fornecedores, logística e documentação fiscal",
+    "de": 78,
+    "ate": 91,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 07 – Gestão financeira, fechamento de caixa e rentabilidade",
+    "de": 92,
+    "ate": 101,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Gestão comercial, merchandising, marketing e atendimento",
+    "de": 102,
+    "ate": 112,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 09 – Segurança alimentar, normas regulamentadoras, fiscalização e auditoria",
+    "de": 113,
+    "ate": 128,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Excel, sistemas de gestão, inteligência artificial e gestão estratégica",
+    "de": 129,
+    "ate": 157,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Projeto prático final e procedimentos operacionais",
+    "de": 158,
+    "ate": 179,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Gestão de encarregados, integração e banco de documentos",
+    "de": 180,
+    "ate": 203,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Matemática financeira, situações reais e inteligência artificial",
+    "de": 204,
+    "ate": 238,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Entrevistas, simulados, glossário e considerações finais",
+    "de": 239,
+    "ate": 280,
+    "tipo": "encerramento"
+   }
+  ]
+ },
+ "recepcionista-hospitalar": {
+  "paginas": 246,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 8,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Introdução à recepção hospitalar e organização dos serviços de saúde",
+    "de": 9,
+    "ate": 18,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Atendimento humanizado, comunicação e acolhimento ao paciente",
+    "de": 19,
+    "ate": 26,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 03 – Cadastro de pacientes, documentação e prontuários",
+    "de": 27,
+    "ate": 36,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 04 – Agendamento de consultas, exames e procedimentos",
+    "de": 37,
+    "ate": 45,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Convênios médicos, autorizações, guias TISS e terminologia TUSS",
+    "de": 46,
+    "ate": 59,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 06 – Recepção de pronto atendimento, internação, alta e transferência",
+    "de": 60,
+    "ate": 68,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 07 – Faturamento hospitalar, atendimento particular e controles financeiros",
+    "de": 69,
+    "ate": 77,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Informática, Excel e sistemas de gestão hospitalar",
+    "de": 78,
+    "ate": 91,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 09 – Ética, LGPD, biossegurança, segurança do paciente e legislação",
+    "de": 92,
+    "ate": 101,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Inteligência emocional, produtividade, inteligência artificial e mercado de trabalho",
+    "de": 102,
+    "ate": 108,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Procedimentos operacionais e banco de documentos hospitalares",
+    "de": 109,
+    "ate": 160,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Guias de especialidades, convênios, atendimento e erros comuns",
+    "de": 161,
+    "ate": 192,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Informática, português, matemática, IA, entrevistas e simulados",
+    "de": 193,
+    "ate": 216,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Currículos, programa de 30 dias, projeto final, glossário e considerações finais",
+    "de": 217,
+    "ate": 246,
+    "tipo": "encerramento"
+   }
+  ]
  }
 };
 
