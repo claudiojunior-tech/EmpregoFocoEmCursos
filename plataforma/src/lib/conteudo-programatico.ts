@@ -1819,5 +1819,47 @@ export const CONTEUDO_PROGRAMATICO: Record<string, ModuloCurso[]> = {
       "titulo": "Inteligência emocional, produtividade, inteligência artificial e mercado de trabalho",
       "horas": "10 horas"
     }
+  ],
+  "encarregado-limpeza": [
+    {
+      "titulo": "Introdução à profissão de encarregado de limpeza",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Liderança de equipes e gestão de pessoas",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Departamento pessoal, escalas e dimensionamento de equipes",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Produtos químicos, materiais e técnicas de limpeza profissional",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Equipamentos, máquinas e tratamento de superfícies",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Planejamento operacional e higienização de diferentes ambientes",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Segurança do trabalho, EPIs, normas regulamentadoras e biossegurança",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Controle de materiais, estoque, custos e gestão de resíduos",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Gestão de contratos, inspeção de qualidade e atendimento ao cliente",
+      "horas": "10 horas"
+    },
+    {
+      "titulo": "Excel, tecnologia, inteligência artificial e desenvolvimento profissional",
+      "horas": "10 horas"
+    }
   ]
 };

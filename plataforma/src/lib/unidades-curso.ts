@@ -3936,6 +3936,111 @@ export const UNIDADES: Record<string, { paginas: number; unidades: UnidadeEstudo
     "tipo": "encerramento"
    }
   ]
+ },
+ "encarregado-limpeza": {
+  "paginas": 223,
+  "unidades": [
+   {
+    "titulo": "Apresentação do curso",
+    "de": 1,
+    "ate": 10,
+    "tipo": "intro"
+   },
+   {
+    "titulo": "Módulo 01 – Introdução à profissão de encarregado de limpeza",
+    "de": 11,
+    "ate": 21,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 02 – Liderança de equipes e gestão de pessoas",
+    "de": 22,
+    "ate": 35,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 03 – Departamento pessoal, escalas e dimensionamento de equipes",
+    "de": 36,
+    "ate": 47,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 04 – Produtos químicos, materiais e técnicas de limpeza profissional",
+    "de": 48,
+    "ate": 62,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 05 – Equipamentos, máquinas e tratamento de superfícies",
+    "de": 63,
+    "ate": 73,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 06 – Planejamento operacional e higienização de diferentes ambientes",
+    "de": 74,
+    "ate": 85,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 07 – Segurança do trabalho, EPIs, normas regulamentadoras e biossegurança",
+    "de": 86,
+    "ate": 96,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 08 – Controle de materiais, estoque, custos e gestão de resíduos",
+    "de": 97,
+    "ate": 105,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 09 – Gestão de contratos, inspeção de qualidade e atendimento ao cliente",
+    "de": 106,
+    "ate": 116,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Módulo 10 – Excel, tecnologia, inteligência artificial e desenvolvimento profissional",
+    "de": 117,
+    "ate": 135,
+    "tipo": "modulo",
+    "horas": "10 horas"
+   },
+   {
+    "titulo": "Projeto prático final e manual de procedimentos (POPs)",
+    "de": 136,
+    "ate": 155,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Documentos e formulários, integração, DDS e matemática aplicada",
+    "de": 156,
+    "ate": 180,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Situações profissionais, guia de IA, entrevistas e testes simulados",
+    "de": 181,
+    "ate": 206,
+    "tipo": "encerramento"
+   },
+   {
+    "titulo": "Currículos, programa de 30 dias, plano de 90 dias, glossário e considerações finais",
+    "de": 207,
+    "ate": 223,
+    "tipo": "encerramento"
+   }
+  ]
  }
 };
 

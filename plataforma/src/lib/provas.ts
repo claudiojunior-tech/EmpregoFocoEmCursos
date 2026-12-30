@@ -3899,5 +3899,107 @@ export const PROVAS: Record<string, QuestaoProva[]> = {
       ],
       "correctIndex": 2
     }
+  ],
+  "encarregado-limpeza": [
+    {
+      "question": "Às 7h15, uma auxiliar informa que o sanitário da recepção está sem papel, o cliente pede uma sala pronta para as 9h e há um piso molhado sem placa na entrada. Qual deve ser a primeira ação do encarregado?",
+      "options": [
+        "Preparar a sala, porque foi pedido do cliente.",
+        "Repor o papel, porque é tarefa diária.",
+        "Sinalizar e secar a entrada, porque há risco imediato para as pessoas.",
+        "Escrever o relatório do dia."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "Uma encarregada recém-promovida percebe que uma amiga da equipe chega atrasada com frequência. Qual conduta demonstra liderança adequada?",
+      "options": [
+        "Conversar em particular, apresentar os fatos, ouvir o motivo e combinar a mudança, como faria com qualquer pessoa.",
+        "Não comentar, para preservar a amizade.",
+        "Chamar a atenção dela na reunião, para mostrar autoridade.",
+        "Marcar o ponto por ela até a situação melhorar."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "Uma área de 2.800 m² será atendida com índice hipotético de 700 m² por trabalhador. Qual é a interpretação correta?",
+      "options": [
+        "São necessárias 7 pessoas, sem ajuste.",
+        "A estimativa inicial é de 4 pessoas, que precisa ser ajustada conforme ambientes, frequência, pausas e exigências do contrato.",
+        "São necessárias 2 pessoas, com hora extra diária.",
+        "O índice de 700 m² vale para qualquer lugar."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Durante a limpeza de um box, o desincrustante ácido não removeu a mancha e o auxiliar pensa em aplicar água sanitária por cima. O encarregado deve:",
+      "options": [
+        "Autorizar, se ele usar máscara.",
+        "Autorizar, se o box for grande.",
+        "Pedir que aplique os dois ao mesmo tempo, para economizar tempo.",
+        "Impedir, porque a combinação pode liberar gás tóxico, e orientar o uso conforme o rótulo e a FDS."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "question": "Na inspeção antes do uso, a lavadora de piso apresenta o cabo elétrico com um corte coberto por fita. O procedimento correto é:",
+      "options": [
+        "Usar somente em piso seco.",
+        "Retirar de uso, etiquetar, registrar e encaminhar à manutenção autorizada.",
+        "Colocar mais fita e continuar.",
+        "Pedir que o operador mais experiente use."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "A recepção de um hospital pede que o quarto seja liberado antes do tempo de contato do desinfetante previsto no protocolo. O encarregado deve:",
+      "options": [
+        "Cumprir o protocolo, informar o horário real de liberação e comunicar o setor responsável.",
+        "Liberar e completar a limpeza depois.",
+        "Assinar o checklist para não atrasar a internação.",
+        "Trocar o desinfetante por álcool, por conta própria."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "Um auxiliar precisa aplicar um produto corrosivo, mas os óculos de proteção indicados acabaram. Qual é a decisão correta?",
+      "options": [
+        "Permitir com óculos de grau.",
+        "Permitir se a tarefa durar menos de cinco minutos.",
+        "Suspender a tarefa, direcionar o auxiliar a uma atividade segura e solicitar a reposição.",
+        "Aplicar o produto no lugar dele."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "question": "O consumo de um item é de 6 unidades por dia, o fornecedor entrega em 5 dias e o estoque de segurança é de 12 unidades. Em que quantidade o pedido deve ser feito?",
+      "options": [
+        "Quando restarem 12 unidades.",
+        "Quando restarem 30 unidades.",
+        "Quando restarem 72 unidades.",
+        "Quando restarem 42 unidades."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "question": "O cliente pede que a equipe lave a fachada do prédio, serviço que não está no contrato. O encarregado deve:",
+      "options": [
+        "Mandar fazer, para evitar reclamação.",
+        "Explicar com cortesia, registrar o pedido, encaminhar ao supervisor e combinar um retorno.",
+        "Combinar um valor diretamente com o cliente.",
+        "Responder que o problema não é dele."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "O encarregado usou inteligência artificial para escrever um relatório mensal. Antes de enviar, ele deve:",
+      "options": [
+        "Enviar direto, porque a ferramenta não erra contas.",
+        "Incluir nomes e atestados para o texto ficar completo.",
+        "Conferir fatos e cálculos, retirar dados pessoais e corrigir o que não puder comprovar.",
+        "Pedir que a própria ferramenta garanta que está correto."
+      ],
+      "correctIndex": 2
+    }
   ]
 };
