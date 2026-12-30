@@ -404,5 +404,15 @@ export const CATALOGO: CursoCatalogo[] = [
     "hours": 100,
     "description": "Aprenda a atuar na recepção de hospitais e clínicas: atendimento humanizado, cadastro de pacientes e prontuários, agendamento de consultas e exames, convênios, autorizações e guias TISS, pronto atendimento e internação, faturamento hospitalar, sistemas de gestão, LGPD e segurança do paciente.",
     "avaliacaoUrl": null
+  },
+  {
+    "slug": "encarregado-limpeza",
+    "title": "Encarregado de Limpeza",
+    "category": "Liderança e Carreira",
+    "icon": "fa-broom",
+    "image": "/img/cursos/encarregado-limpeza.jpg",
+    "hours": 100,
+    "description": "Formação para encarregados e líderes de equipes de limpeza e conservação: liderança e gestão de pessoas, escalas e dimensionamento, produtos químicos e técnicas profissionais, equipamentos e tratamento de pisos, higienização de ambientes, segurança, EPIs e biossegurança, controle de materiais e custos, gestão de contratos e inspeção de qualidade.",
+    "avaliacaoUrl": null
   }
 ];
